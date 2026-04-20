@@ -16,6 +16,7 @@ tmp/
 ~$*
 
 # Assets to keep (WHITELISTED)
+!arnavi_hero*.png
 !arnavi_machines_new_hero*.png
 !kimla_home*.png
 !casadei_home*.png
