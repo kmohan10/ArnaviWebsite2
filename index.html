@@ -627,6 +627,9 @@
             background: var(--navy);
             padding: 0;
             scroll-margin-top: 100px;
+            min-height: calc(100vh - 100px);
+            display: flex;
+            flex-direction: column;
         }
 
         .finder-header {
@@ -717,6 +720,7 @@
             border-top: 2px solid var(--gold);
             display: none;
             background: rgba(232, 160, 34, 0.07);
+            flex: 1; /* Expand to fill the viewport */
         }
 
         .finder-result.show {
@@ -739,12 +743,14 @@
             width: 100%;
             display: flex;
             justify-content: flex-end;
-            margin-bottom: -10px; 
+            align-items: flex-end;
+            margin-bottom: 0px; 
+            height: 100%;
         }
         .finder-result-visual img {
             max-width: 100%;
             height: auto;
-            max-height: 250px;
+            max-height: 40vh; /* Grow up to 40% of viewport height */
             object-fit: contain;
             filter: drop-shadow(0 -10px 30px rgba(0,0,0,0.5));
         }
