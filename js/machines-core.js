@@ -34,11 +34,9 @@ const MACHINES = {
         tags: ['Sheet Metal', 'Aerospace', 'High Speed', 'Linear Drives'],
         badge: 'Flagship', badgeClass: 'premium',
         desc: 'The world\'s fastest fiber laser cutter with linear drives. Unprecedented dynamics via Renishaw absolute positioning (1nm resolution).',
-        img: 'https://www.arnavimachines.com/assets/img/gallery/Fiber%20laser%20cutters/laser-fiber-1530.jpg',
+        img: 'kimla_fiber_laser_premium_1776623353498.png',
         gallery: [
-            'https://www.arnavimachines.com/assets/img/gallery/Fiber%20laser%20cutters/laser-fiber-1530.jpg',
-            'https://www.arnavimachines.com/assets/img/gallery/Fiber%20laser%20cutters/laser-praca.jpg',
-            'https://www.arnavimachines.com/assets/img/gallery/Fiber%20laser%20cutters/laser-detale.jpg'
+            'kimla_fiber_laser_premium_1776623353498.png'
         ],
         overview: 'Kimla Fiber Laser Cutters with linear drives deliver unprecedented cutting performance — combining extreme speeds and accelerations with 1nm Renishaw absolute position measurement. Perfect for aerospace sheet metal, precision fabrication, and turret punch replacement.',
         specs: [
@@ -60,10 +58,9 @@ const MACHINES = {
         tags: ['Aerospace', 'Moulds', 'Composites', 'Large Format'],
         badge: 'Aerospace', badgeClass: 'premium',
         desc: 'Simultaneous 5-axis interpolation for large-size casting, thermoforming and laminate moulds. Harmonic Drive gears.',
-        img: 'https://www.arnavimachines.com/assets/img/gallery/5-axic/Frezarka-CNC-5osi.jpg',
+        img: 'kimla_5axis_cnc_premium_1776623368822.png',
         gallery: [
-            'https://www.arnavimachines.com/assets/img/gallery/5-axic/Frezarka-CNC-5osi.jpg',
-            'https://www.arnavimachines.com/assets/img/gallery/5-axic/hero-bg.jpeg'
+            'kimla_5axis_cnc_premium_1776623368822.png'
         ],
         overview: 'Kimla 5-Axis CNC Milling Machines are built for demanding applications like casting moulds, aerospace structures, and trimming of thermoformed parts. Proprietary Dynamic Vector Analysis control system.',
         specs: [
@@ -84,8 +81,8 @@ const MACHINES = {
         subtitle: 'Kimla StreamCut · Universal Cold-Cut',
         tags: ['Stone', 'Glass', 'Metal', '5-Axis Option'],
         desc: 'Cold-cut any material — stone, glass, ceramics, metal, composites — with no heat-affected zone.',
-        img: 'https://www.arnavimachines.com/assets/img/products/Waterjet-cutter.jpeg',
-        gallery: ['https://www.arnavimachines.com/assets/img/products/Waterjet-cutter.jpeg'],
+        img: 'kimla_waterjet_premium_1776623385078.png',
+        gallery: ['kimla_waterjet_premium_1776623385078.png'],
         overview: 'Kimla StreamCut waterjets combine universal cutting versatility with Kimla\'s signature precision. The Accustream 50HP pump offers the industry\'s lowest maintenance cost.',
         specs: [
             ['Pump', 'Accustream 50HP (USA)'],
