@@ -713,17 +713,40 @@
         }
 
         .finder-result {
-            padding: 24px 36px;
+            padding: 24px 36px 0 36px;
             border-top: 2px solid var(--gold);
             display: none;
             background: rgba(232, 160, 34, 0.07);
         }
 
         .finder-result.show {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            align-items: end;
+            gap: 40px;
+        }
+
+        .finder-result-content {
+            padding-bottom: 36px;
+            padding-top: 12px;
+        }
+
+        .finder-result-actions {
+            display: flex; gap: 16px; margin-top: 24px;
+        }
+
+        .finder-result-visual {
+            width: 100%;
             display: flex;
-            align-items: center;
-            gap: 24px;
-            flex-wrap: wrap;
+            justify-content: flex-end;
+            margin-bottom: -10px; 
+        }
+        .finder-result-visual img {
+            max-width: 100%;
+            height: auto;
+            max-height: 250px;
+            object-fit: contain;
+            filter: drop-shadow(0 -10px 30px rgba(0,0,0,0.5));
         }
 
         .finder-result-text {
@@ -2623,10 +2646,17 @@
             </div>
         </div>
         <div class="finder-result" id="finder-result">
-            <div class="finder-result-text" id="finder-result-text"></div>
-            <button class="btn btn-gold btn-sm" id="finder-result-btn" onclick="">View Machine →</button>
-            <button class="btn btn-outline btn-sm" onclick="navScrollTo('contact')"
-                style="border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.8)">Talk to an Expert</button>
+            <div class="finder-result-content">
+                <div class="finder-result-text" id="finder-result-text"></div>
+                <div class="finder-result-actions">
+                    <button class="btn btn-gold btn-sm" id="finder-result-btn" onclick="">View Machine →</button>
+                    <button class="btn btn-outline btn-sm" onclick="navScrollTo('contact')"
+                        style="border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.8)">Talk to an Expert</button>
+                </div>
+            </div>
+            <div class="finder-result-visual">
+                <img id="finder-result-img" src="" alt="Recommended Machine">
+            </div>
         </div>
     </section>
 

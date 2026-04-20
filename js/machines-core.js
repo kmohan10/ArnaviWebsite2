@@ -569,9 +569,12 @@ function runFinder() {
     
     const m = MACHINES[best.machine] || MACHINES['laser']; // safety net
     
+    const imgEl = document.getElementById('finder-result-img');
+    
     if (el && txt && btn) {
         txt.innerHTML = `<strong>Recommendation: ${m.name}</strong> — ${best.why}`;
         btn.onclick = () => openMachineModal(best.machine);
+        if (imgEl) imgEl.src = m.img;
         el.classList.add('show');
     }
 }
