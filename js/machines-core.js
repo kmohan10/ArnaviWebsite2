@@ -509,9 +509,14 @@ const finderMap = [
     { m: 'stone-glass', p: 'cutting', a: null, machine: 'waterjet', why: 'Kimla StreamCut Waterjet — the only technology that cuts stone, glass, and ceramics without cracking.' },
     { m: 'wood', p: 'cutting', a: null, machine: 'router', why: 'Kimla Industrial CNC Router — high-speed routing and cutting of wood, MDF, and panel materials.' },
     { m: 'wood', p: 'milling', a: null, machine: 'router', why: 'Kimla Industrial CNC Router — 3D shaping, profiling, and machining of wood and composite panels.' },
-    { m: 'wood', p: 'sanding', a: null, machine: 'houfek_buldog5', why: 'Houfek Industrial Sanding System — production-grade calibrating and finishing for panels at high throughput.' },
-    { m: 'wood', p: 'edgebanding', a: null, machine: 'casadei_compact', why: 'Casadei-Industria Edge Bander — Italian precision, compact footprint, professional finish quality.' },
-    { m: 'wood', p: 'sawing', a: null, machine: 'fimal_concept', why: 'Fimal Panel Saw — solid sliding table, electronic positioning, chip-free cutting for panel manufacturers.' },
+    { m: 'wood', p: 'sanding', a: 'bespoke', machine: 'houfek_pb', why: 'Houfek PB Oscillating Sander — perfect for low-volume bespoke furniture finishing and complex edges.' },
+    { m: 'wood', p: 'sanding', a: 'standard_wood', machine: 'houfek_buldog5', why: 'Houfek Buldog 5 — the industrial standard for consistent calibrating and finish sanding.' },
+    { m: 'wood', p: 'sanding', a: 'high_volume', machine: 'houfek_buldog5', why: 'Houfek Buldog 5 High-Throughput — configured with variable feed speeds for 24/7 industrial production.' },
+    { m: 'wood', p: 'edgebanding', a: 'bespoke', machine: 'casadei_compact', why: 'Casadei E550 CompactEdge — high-quality Italian edgebanding for custom workshops.' },
+    { m: 'wood', p: 'edgebanding', a: 'high_volume', machine: 'casadei_industrial', why: 'Casadei ALA Series — heavy-duty industrial edgebanding for mass furniture production lines.' },
+    { m: 'wood', p: 'sawing', a: 'bespoke', machine: 'fimal_sliding', why: 'Fimal S-Series Sliding Table Saw — legendary Paoloni stability for precise custom panel cutting.' },
+    { m: 'wood', p: 'sawing', a: 'standard_wood', machine: 'fimal_concept', why: 'Fimal Concept 350 — hybrid beam saw technology for 50% faster production than sliding saws.' },
+    { m: 'wood', p: 'sawing', a: 'high_volume', machine: 'fimal_industrial', why: 'Fimal Industrial Cutting Center — automated panel optimization and loading for continuous throughput.' },
     { m: 'mixed', p: null, a: null, machine: 'waterjet', why: 'Kimla StreamCut Waterjet — cuts virtually any material without heat. The most versatile cutting technology.' },
     { m: null, p: 'cutting', a: 'micron', machine: 'laser', why: 'For micron-level sheet metal accuracy, Kimla Fiber Laser with linear drives and 1nm Renishaw positioning is the right choice.' },
     { m: null, p: 'milling', a: 'micron', machine: '5axis', why: 'For aerospace-grade milling accuracy, Kimla 5-Axis with Harmonic Drive heads is the recommended solution.' },
@@ -521,6 +526,30 @@ function selectChip(el, type, value) {
     document.querySelectorAll(`#chips-${type} .chip`).forEach(c => c.classList.remove('selected'));
     el.classList.add('selected');
     finderState[type] = value;
+
+    // Context-aware Step 3
+    if (type === 'material') {
+        const step3Label = document.getElementById('step3-label');
+        const chipsAccuracy = document.getElementById('chips-accuracy');
+        const chipsVolume = document.getElementById('chips-volume');
+
+        if (step3Label && chipsAccuracy && chipsVolume) {
+            if (value === 'wood') {
+                step3Label.textContent = 'Step 3 — What is your production volume?';
+                chipsAccuracy.classList.add('hidden');
+                chipsVolume.classList.remove('hidden');
+                // Reset accuracy if we matched wood but had metal accuracy selected
+                if (['micron', 'high'].includes(finderState.accuracy)) finderState.accuracy = null;
+            } else {
+                step3Label.textContent = 'Step 3 — What accuracy do you need?';
+                chipsAccuracy.classList.remove('hidden');
+                chipsVolume.classList.add('hidden');
+                // Reset accuracy if we matched metal but had wood volume selected
+                if (['bespoke', 'high_volume'].includes(finderState.accuracy)) finderState.accuracy = null;
+            }
+        }
+    }
+    
     runFinder();
 }
 
