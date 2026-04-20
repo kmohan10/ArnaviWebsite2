@@ -573,7 +573,7 @@
             color: var(--gray-600);
             font-weight: 500;
             opacity: 0.8;
-            white-space: nowrap;
+            /* Allow wrapping on mobile */
         }
 
         .hero-brand-pill:hover {
@@ -591,18 +591,38 @@
         @media (max-width: 900px) {
             #hero {
                 height: auto;
-                padding: 160px 0 80px;
+                padding: 140px 0 60px;
             }
 
             .hero-inner {
                 grid-template-columns: 1fr;
-                gap: 80px;
+                gap: 60px;
                 text-align: center;
-                padding: 0 24px;
+                padding: 0 20px;
+            }
+
+            .hero-brand-pill {
+                height: auto;
+                min-height: 72px;
+                padding: 12px 20px;
+                gap: 14px;
+                justify-content: flex-start;
+                text-align: left;
+            }
+
+            .hero-brand-pill span {
+                white-space: normal;
+                font-size: 13px;
+                line-height: 1.3;
+            }
+
+            .hero-brand-pill:hover {
+                transform: none;
             }
 
             .hero-sub {
-                margin: 0 auto 40px;
+                margin: 0 auto 32px;
+                font-size: 16px;
             }
 
             .hero-actions,
@@ -611,11 +631,54 @@
             }
 
             .hero-stats {
-                gap: 32px;
+                gap: 24px;
             }
 
             .hero-image-card {
-                height: 320px;
+                height: auto;
+                max-height: 280px;
+                padding: 20px;
+            }
+
+            /* Finder Mobile Fix */
+            .finder-steps {
+                grid-template-columns: 1fr;
+            }
+            .finder-step {
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            }
+            .finder-step:last-child {
+                border-bottom: none;
+            }
+            .finder-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            .finder-header p {
+                margin-left: 0;
+            }
+            
+            .nav-logo-text {
+                font-size: 22px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .nav-logo-text {
+                font-size: 18px;
+            }
+            .hero-h1 {
+                font-size: 40px;
+            }
+            .hero-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+            .btn {
+                width: 100%;
+                text-align: center;
             }
         }
 
