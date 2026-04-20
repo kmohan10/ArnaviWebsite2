@@ -126,10 +126,20 @@
 @media (max-width: 900px) {
     .modal-2col { grid-template-columns: 1fr; }
     .modal-features { grid-template-columns: 1fr; }
-    .modal-header { padding: 20px 25px; }
-    .modal-body { padding: 25px; }
-    .modal-tabs { padding: 0 25px; white-space: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    .modal-cta-bar { flex-direction: column; gap: 20px; text-align: center; }
+    .modal-header { padding: 15px 20px; }
+    .modal-body { padding: 20px; }
+    .modal-tabs { padding: 0 20px; white-space: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .modal-tab { padding: 12px 0; margin-right: 25px; font-size: 11px; }
+    .modal-cta-bar { 
+        flex-direction: column; 
+        gap: 15px; 
+        text-align: center; 
+        padding: 15px 20px;
+    }
+    .modal-cta-text { font-size: 12px; }
+    .modal-cta-text strong { font-size: 13px; margin-bottom: 2px; }
+    .modal-cta-actions { gap: 8px; width: 100%; justify-content: center; }
+    .btn-sm { padding: 8px 12px; font-size: 10px; }
 }
 
 /* Global Buttons for Modal */
