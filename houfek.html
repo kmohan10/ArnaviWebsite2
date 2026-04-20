@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Houfek Industrial Sanding Systems | Arnavi Machines India</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Official Indian partner for Houfek. High-performance wide belt sanders and industrial CNC centers from the Czech Republic. Solid engineering for India.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/modal-core.css">
+    <style>
+        :root {
+            --houfek-orange: #e65100;
+            --houfek-grey: #333333;
+            --houfek-dark: #0f0f10;
+            --houfek-slate: #1a1a1b;
+            --navy: #0b1c2d;
+            --navy-light: #162a3d;
+            --gold: #e8a022;
+            --blue: #2478c5;
+            --white: #ffffff;
+            --text-white: #ffffff;
+            --text-grey: #94a3b8;
+            --font-main: 'Inter', sans-serif;
+            --font-display: 'Barlow Condensed', sans-serif;
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family: var(--font-main); background: var(--houfek-dark); color: var(--text-white); overflow-x: hidden; }
+
+        /* ─── HEADER ─── */
+        .header {
+            position: fixed;
+            top: 0; width: 100%; z-index: 1000;
+            padding: 10px 40px;
+            background: rgba(11, 28, 45, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--houfek-orange);
+        }
+
+        .header-left { display: flex; align-items: center; gap: 20px; text-decoration: none; }
+        .arnavi-logo img { height: 82px; width: auto; }
+        
+        .brand-text { 
+            font-family: var(--font-display); 
+            font-size: 32px; 
+            font-weight: 900; 
+            color: var(--white); 
+            line-height: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .brand-text span.dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            margin-left: 2px;
+        }
+        .brand-text span.subtext { 
+            color: rgba(255,255,255,0.7); 
+            display: block; 
+            font-size: 11px; 
+            letter-spacing: 1px; 
+            font-weight: 500; 
+            margin-top: 4px;
+            text-transform: none;
+        }
+
+        .header-right { display: flex; align-items: center; gap: 25px; }
+        .partner-seal { display: flex; align-items: center; gap: 15px; padding-left: 20px; border-left: 1px solid rgba(255,255,255,0.1); }
+        .partner-seal span { font-size: 11px; font-weight: 800; color: var(--text-grey); text-transform: uppercase; letter-spacing: 1px; text-align: right; line-height: 1.2; }
+        
+        .partner-logo img { 
+            height: 82px; 
+            width: auto; 
+            filter: brightness(0) invert(1); /* Invert logo to white */
+        }
+
+        .nav { display: flex; gap: 30px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .nav a { color: var(--text-grey); text-decoration: none; transition: 0.2s; }
+        .nav a:hover { color: var(--houfek-orange); }
+
+        /* ─── HERO ─── */
+        .hero {
+            padding: 180px 5% 100px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            background: #000000;
+            min-height: 85vh;
+        }
+
+        .hero-img { border-radius: 12px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.1); }
+        .hero-img img { width: 100%; display: block; }
+
+        .hero-label { 
+            display: inline-block; padding: 6px 16px; background: rgba(230, 81, 0, 0.1); 
+            border: 1px solid var(--houfek-orange); color: var(--houfek-orange);
+            font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px;
+            border-radius: 20px; margin-bottom: 24px;
+        }
+
+        h1 { font-family: var(--font-display); font-size: 72px; line-height: 1; margin-bottom: 24px; color: var(--white); text-transform: uppercase; }
+        h1 span { color: var(--houfek-orange); }
+        p.lead { font-size: 19px; color: var(--text-grey); margin-bottom: 40px; line-height: 1.6; }
+
+        /* ─── PRODUCTS ─── */
+        .section { padding: 100px 5%; }
+        .section-header { margin-bottom: 60px; text-align: center; }
+        .section-header h2 { font-family: var(--font-display); font-size: 48px; text-transform: uppercase; color: var(--white); }
+
+        .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+        
+        .product-card {
+            background: var(--houfek-slate);
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.4s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover { border-color: var(--houfek-orange); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+
+        .product-img { height: 320px; padding: 20px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .product-img img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.5s; }
+        .product-card:hover .product-img img { transform: scale(1.05); }
+
+        .product-body { padding: 30px; border-top: 1px solid rgba(255,255,255,0.05); flex: 1; display: flex; flex-direction: column; }
+        .product-tag { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--houfek-orange); letter-spacing: 2px; margin-bottom: 12px; }
+        .product-title { font-family: var(--font-display); font-size: 26px; margin-bottom: 15px; color: var(--white); }
+        .product-desc { font-size: 14px; color: var(--text-grey); line-height: 1.6; margin-bottom: 25px; }
+        
+        .btn-tech { 
+            margin-top: auto; display: inline-flex; align-items: center; gap: 8px; 
+            color: var(--text-grey); font-weight: 700; text-decoration: none; 
+            font-size: 13px; text-transform: uppercase; letter-spacing: 1px;
+            transition: 0.2s;
+            background: transparent; border: none; padding: 0; cursor: pointer; font-family: inherit;
+        }
+        .btn-tech:hover { color: var(--gold); transform: translateX(5px); }
+
+        footer { padding: 60px 40px; background: var(--houfek-grey); color: #fff; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+        .footer-logo { font-family: var(--font-display); font-weight: 800; font-size: 20px; }
+        .footer-logo span { color: var(--houfek-orange); }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="header-left">
+            <div class="brand-text">ARNAVI<span class="dot"></span><span class="subtext">Machines Pvt. Ltd.</span></div>
+        </a>
+        <div class="header-right">
+            <nav class="nav">
+                <a href="index.html#machines">Machines</a>
+                <a href="index.html#contact?source=houfek" style="color: var(--gold);">Book Technical Consultation</a>
+            </nav>
+            <div class="partner-seal">
+                <span>Authorized Indian<br>Partner</span>
+                <div class="partner-logo">
+                    <img src="logo_houfek.png" alt="Houfek Czech Republic">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-label">Czech Engineering Partner</div>
+            <h1>The Art of <span>Sanding</span></h1>
+            <p class="lead">From robust wide belt sanders to complex CNC machining centers, Houfek translates decades of Central European mechanical tradition into high-performance industrial assets for the Indian market.</p>
+            <a href="#products" class="nav" style="color: var(--houfek-orange); font-size: 16px;">Explore the Range &darr;</a>
+        </div>
+        <div class="hero-img">
+            <img src="houfek_wide_belt_sander_premium_1776623455272.png" alt="Houfek Bulldog">
+        </div>
+    </section>
+
+    <section class="section" id="products">
+        <div class="section-header">
+            <h2>Industrial Range</h2>
+        </div>
+
+        <div class="product-grid">
+            <!-- Bulldog Sander -->
+            <article class="product-card">
+                <div class="product-img">
+                    <img src="houfek_wide_belt_sander_premium_1776623455272.png" alt="Bulldog Sander">
+                </div>
+                <div class="product-body">
+                    <div class="product-tag">Wide Belt Series</div>
+                    <h3 class="product-title">Bulldog 5</h3>
+                    <p class="product-desc">The flagship industrial sander. Robust frame, precise calibration, and fine finishing modules for high-capacity woodworking production.</p>
+                    <div class="product-footer" style="margin-top:auto; padding-top:20px;">
+                        <button onclick="openMachineModal('houfek_buldog5')" class="btn-tech">
+                            VIEW TECHNICAL SPECIFICATIONS &rarr;
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- MAXX CNC -->
+            <article class="product-card">
+                <div class="product-img">
+                    <img src="houfek_maxx5_cnc_premium_1776623471982.png" alt="MAXX CNC">
+                </div>
+                <div class="product-body">
+                    <div class="product-tag">Heavy Duty CNC</div>
+                    <h3 class="product-title">MAXX 5 Machining</h3>
+                    <p class="product-desc">A heavy-duty 5-axis machining center designed for massive component processing with extreme mechanical rigidity and lifelong accuracy.</p>
+                    <div class="product-footer" style="margin-top:auto; padding-top:20px;">
+                        <button onclick="openMachineModal('houfek_maxx5')" class="btn-tech">
+                            VIEW TECHNICAL SPECIFICATIONS &rarr;
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Oscillating Sander -->
+            <article class="product-card">
+                <div class="product-img">
+                    <img src="houfek_oscillating_sander_premium_1776623486769.png" alt="Oscillating Sander">
+                </div>
+                <div class="product-body">
+                    <div class="product-tag">Edge Solutions</div>
+                    <h3 class="product-title">PB Oscillating Belt</h3>
+                    <p class="product-desc">Precision edge sanding for complex geometries. Featuring high-grade oscillating mechanisms for a flawless surface finish on every edge.</p>
+                    <div class="product-footer" style="margin-top:auto; padding-top:20px;">
+                        <button onclick="openMachineModal('houfek_pb')" class="btn-tech">
+                            VIEW TECHNICAL SPECIFICATIONS &rarr;
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <footer style="background: var(--navy); padding: 48px 32px 24px;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px;">
+                <div>
+                    <div style="font-family: var(--font-display); font-size: 32px; font-weight: 900; color: #fff;">ARNAVI<span class="dot" style="display:inline-block; width:6px; height:6px; background:var(--gold); margin-left:2px;"></span></div>
+                    <p style="color: rgba(255, 255, 255, 0.55); font-size: 13px; line-height: 1.7; margin-top: 12px;">Exclusive Indian partner for world-leading CNC manufacturers. We combine European engineering precision with dedicated local technical support and application expertise.</p>
+                </div>
+                <div>
+                    <h4 style="font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--gold); margin-bottom: 16px; text-transform: uppercase;">Solutions</h4>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
+                        <li><a href="kimla.html" style="color: rgba(255, 255, 255, 0.55); font-size: 13px; text-decoration: none;">Fiber Laser Cutters</a></li>
+                        <li><a href="houfek.html" style="color: rgba(255, 255, 255, 0.55); font-size: 13px; text-decoration: none;">Sanding Systems</a></li>
+                        <li><a href="casadei.html" style="color: rgba(255, 255, 255, 0.55); font-size: 13px; text-decoration: none;">Edge Banding</a></li>
+                        <li><a href="fimal.html" style="color: rgba(255, 255, 255, 0.55); font-size: 13px; text-decoration: none;">Panel Saws</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--gold); margin-bottom: 16px; text-transform: uppercase;">Support</h4>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
+                        <li><a href="index.html#contact" style="color: rgba(255, 255, 255, 0.55); font-size: 13px; text-decoration: none;">Inquiry</a></li>
+                        <li><a href="index.html#about" style="color: rgba(255, 255, 255, 0.55); font-size: 13px; text-decoration: none;">About Arnavi</a></li>
+                        <li><a href="index.html#articles" style="color: rgba(255, 255, 255, 0.55); font-size: 13px; text-decoration: none;">Knowledge Zone</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--gold); margin-bottom: 16px; text-transform: uppercase;">Direct</h4>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
+                        <li style="color: rgba(255, 255, 255, 0.55); font-size: 13px;">+91 98860 99002</li>
+                        <li style="color: rgba(255, 255, 255, 0.55); font-size: 13px;">info@arnavimachines.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 20px; display: flex; justify-content: space-between; color: rgba(255, 255, 255, 0.4); font-size: 12px;">
+                <p>&copy; 2026 Arnavi Machines Pvt. Ltd. All rights reserved.</p>
+                <p>Designed with European Precision in India</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/machines-core.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof injectModalHTML === 'function') injectModalHTML();
+        });
+    </script>
+</body>
+</html>

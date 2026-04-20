@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fimal Industrial Panel Saws | Arnavi Machines India</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Official Indian partner for Fimal. Exceptional sliding table saws, the revolutionary Concept 350, and industrial panel cutting solutions from Italy.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/modal-core.css">
+    <style>
+        :root {
+            --fimal-red: #d32f2f;
+            --fimal-slate: #2c3e50;
+            --fimal-black: #1a1a1b;
+            --navy: #0b1c2d;
+            --navy-light: #162a3d;
+            --gold: #e8a022;
+            --blue: #2478c5;
+            --white: #ffffff;
+            --text-white: #ffffff;
+            --text-grey: #94a3b8;
+            --font-main: 'Montserrat', sans-serif;
+            --font-display: 'Barlow Condensed', sans-serif;
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family: var(--font-main); background: var(--fimal-black); color: var(--text-white); overflow-x: hidden; }
+
+        /* ─── HEADER ─── */
+        .header {
+            position: fixed;
+            top: 0; width: 100%; z-index: 1000;
+            padding: 10px 40px;
+            background: rgba(11, 28, 45, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--fimal-red);
+        }
+
+        .header-left { display: flex; align-items: center; gap: 20px; text-decoration: none; }
+        .arnavi-logo img { height: 82px; width: auto; }
+        .brand-text { 
+            font-family: var(--font-display); 
+            font-size: 32px; 
+            font-weight: 900; 
+            color: var(--white); 
+            line-height: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .brand-text span.dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            margin-left: 2px;
+        }
+        .brand-text span.subtext { 
+            color: rgba(255,255,255,0.7); 
+            display: block; 
+            font-size: 11px; 
+            letter-spacing: 1px; 
+            font-weight: 500; 
+            margin-top: 4px;
+            text-transform: none;
+        }
+
+        .header-right { display: flex; align-items: center; gap: 25px; }
+        .partner-seal { display: flex; align-items: center; gap: 15px; padding-left: 20px; border-left: 1px solid rgba(255,255,255,0.1); }
+        .partner-seal span { font-size: 11px; font-weight: 800; color: var(--text-grey); text-transform: uppercase; letter-spacing: 1px; text-align: right; line-height: 1.2; }
+        .partner-logo img { height: 82px; width: auto; }
+
+        .nav { display: flex; gap: 40px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+        .nav a { color: var(--text-grey); text-decoration: none; transition: 0.3s; }
+        .nav a:hover { color: var(--white); }
+
+        /* ─── HERO ─── */
+        .hero {
+            height: 95vh;
+            display: flex;
+            align-items: center;
+            padding: 0 8%;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.3)), 
+                        url('fimal_concept350_premium_1776623654188.png');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: ''; position: absolute; top:0; left:0; width:100%; height:100%;
+            background: radial-gradient(circle at 30% 50%, rgba(44, 62, 80, 0.6), transparent);
+        }
+
+        .hero-content { max-width: 800px; position: relative; z-index: 5; }
+        .hero-tagline { 
+            color: var(--fimal-red); font-weight: 900; letter-spacing: 8px; 
+            text-transform: uppercase; font-size: 14px; margin-bottom: 30px; 
+        }
+
+        h1 { font-size: clamp(50px, 9vw, 100px); font-weight: 900; line-height: 0.9; text-transform: uppercase; margin-bottom: 35px; }
+        p.lead { font-size: 22px; color: var(--text-grey); margin-bottom: 50px; line-height: 1.6; max-width: 650px; }
+
+        /* ─── PRODUCTS ─── */
+        .section { padding: 120px 8%; background: #000; }
+        .section-title { font-size: 50px; font-weight: 900; text-transform: uppercase; margin-bottom: 80px; letter-spacing: -1px; }
+
+        .product-list { display: grid; grid-template-columns: 1fr; gap: 80px; }
+        
+        .product-row {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .product-row.reverse { grid-template-columns: 1fr 1.2fr; }
+        .product-row.reverse .product-info { order: -1; }
+
+        .product-img-box {
+            position: relative;
+            border-left: 10px solid var(--fimal-red);
+            padding-left: 30px;
+        }
+        .product-img-box img { width: 100%; border-radius: 4px; filter: grayscale(20%); transition: 0.5s; }
+        .product-row:hover .product-img-box img { filter: grayscale(0%); }
+
+        .product-info h3 { font-size: 40px; font-weight: 900; text-transform: uppercase; margin-bottom: 25px; }
+        .product-info p { font-size: 17px; color: var(--text-grey); line-height: 1.8; margin-bottom: 35px; }
+        
+        .btn-spec { 
+            display: inline-block; padding: 18px 45px; border: 2px solid var(--gold);
+            color: var(--text-white); font-weight: 900; text-decoration: none; 
+            text-transform: uppercase; letter-spacing: 2px; font-size: 14px;
+            transition: 0.3s;
+            background: transparent; cursor: pointer; font-family: inherit;
+        }
+        .btn-spec:hover { background: var(--gold); color: var(--navy); transform: translateX(10px); }
+
+        footer { padding: 100px 60px; border-top: 1px solid rgba(255,255,255,0.05); background: #111; display: flex; justify-content: space-between; align-items: flex-end; }
+        .footer-brand { position: relative; }
+        .footer-brand h2 { font-weight: 900; font-size: 32px; letter-spacing: 1px; }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="header-left">
+            <div class="brand-text">ARNAVI<span class="dot"></span><span class="subtext">Machines Pvt. Ltd.</span></div>
+        </a>
+        
+        <div class="header-right">
+            <nav class="nav">
+                <a href="index.html#machines">Our Machines</a>
+                <a href="index.html#contact?source=fimal" style="color: var(--gold);">Book Technical Consultation</a>
+            </nav>
+            <div class="partner-seal">
+                <span>Authorized Indian<br>Partner</span>
+                <div class="partner-logo">
+                    <img src="logo_fimal.png" alt="Fimal Italy">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-tagline">BEYOND THE ORDINARY</div>
+            <h1>Legendary<br><span>Precision</span></h1>
+            <p class="lead">From the heart of Italian industrial woodworking heritage comes Fimal. We don't just build saws—we build high-performance cutting centers that defy convention.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">The Collection</h2>
+
+        <div class="product-list">
+            <!-- Concept 350 -->
+            <div class="product-row">
+                <div class="product-img-box">
+                    <img src="fimal_concept350_premium_1776623654188.png" alt="Concept 350">
+                </div>
+                <div class="product-info">
+                    <h3>Concept 350</h3>
+                    <p>The revolutionary hybrid between a sliding table saw and an industrial panel saw. Experience the flexibility of a traditional machine with the performance of a high-end beam saw. A true game-changer for the Indian furniture industry.</p>
+                    <button onclick="openMachineModal('fimal_concept')" class="btn-spec">
+                        VIEW TECHNICAL SPECIFICATIONS &rarr;
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sliding Table Saw -->
+            <div class="product-row reverse">
+                <div class="product-img-box">
+                    <img src="fimal_sliding_saw_premium_1776623669337.png" alt="Sliding Table Saw">
+                </div>
+                <div class="product-info">
+                    <h3>S-Series Sliding Table</h3>
+                    <p>Building on the Paoloni tradition of excellence. Our sliding table saws feature extreme mechanical stability, micro-metric adjustment, and a life-cycle that spans decades.</p>
+                    <button onclick="openMachineModal('fimal_sliding')" class="btn-spec">
+                        VIEW TECHNICAL SPECIFICATIONS &rarr;
+                    </button>
+                </div>
+            </div>
+
+            <!-- Industrial Center -->
+            <div class="product-row">
+                <div class="product-img-box">
+                    <img src="fimal_industrial_center_premium_1776623685077.png" alt="Industrial Cutting Center">
+                </div>
+                <div class="product-info">
+                    <h3>Industrial Centers</h3>
+                    <p>Mass production without compromise. Our panel cutting centers offer integrated logistics and software for optimized production flow in high-volume environments.</p>
+                    <button onclick="openMachineModal('fimal_industrial')" class="btn-spec">
+                        VIEW TECHNICAL SPECIFICATIONS &rarr;
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="background: var(--navy); padding: 48px 32px 24px;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px;">
+                <div>
+                    <div style="font-family: var(--font-display); font-size: 32px; font-weight: 800; color: #fff;">ARNAVI<span style="color: var(--gold);">.</span></div>
+                    <p style="color: rgba(255, 255, 255, 0.55); font-size: 13px; line-height: 1.7; margin-top: 12px;">Exclusive Indian partner for world-leading CNC manufacturers. We combine European engineering precision with dedicated local technical support and application expertise.</p>
+                </div>
+                <div>
+                    <h4 style="font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--gold); margin-bottom: 16px; text-transform: uppercase;">Solutions</h4>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
+                        <li><a href="kimla.html" style="color: rgba(255, 255, 255, 0.55); font-size: 13px; text-decoration: none;">Fiber Laser Cutters</a></li>
+                        <li><a href="houfek.html" style="color: rgba(255, 255, 255, 0.55); font-size: 13px; text-decoration: none;">Sanding Systems</a></li>
+                        <li><a href="casadei.html" style="color: rgba(255, 255, 255, 0.55); font-size: 13px; text-decoration: none;">Edge Banding</a></li>
+                        <li><a href="fimal.html" style="color: rgba(255, 255, 255, 0.55); font-size: 13px; text-decoration: none;">Panel Saws</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--gold); margin-bottom: 16px; text-transform: uppercase;">Support</h4>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
+                        <li><a href="index.html#contact" style="color: rgba(255, 255, 255, 0.55); font-size: 13px; text-decoration: none;">Inquiry</a></li>
+                        <li><a href="index.html#about" style="color: rgba(255, 255, 255, 0.55); font-size: 13px; text-decoration: none;">About Arnavi</a></li>
+                        <li><a href="index.html#articles" style="color: rgba(255, 255, 255, 0.55); font-size: 13px; text-decoration: none;">Knowledge Zone</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--gold); margin-bottom: 16px; text-transform: uppercase;">Direct</h4>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
+                        <li style="color: rgba(255, 255, 255, 0.55); font-size: 13px;">+91 98860 99002</li>
+                        <li style="color: rgba(255, 255, 255, 0.55); font-size: 13px;">info@arnavimachines.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 20px; display: flex; justify-content: space-between; color: rgba(255, 255, 255, 0.4); font-size: 12px;">
+                <p>&copy; 2026 Arnavi Machines Pvt. Ltd. All rights reserved.</p>
+                <p>Designed with European Precision in India</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/machines-core.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof injectModalHTML === 'function') injectModalHTML();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Documentation & Plans
+*.docx
+*.pptx
+*.xlsx
+*.pdf
+AI_MARKETING_TEAM_PLAN.md
+Arnavi_Infrastructure_Plan.html
+hubspot_arnavi_lead_tracker.html
+arnavi_website_v1.html
+
+# System & Verification Files
+tmp/
+*.png
+!logo_*.png
+!media_*.png
+~$*
+
+# Assets to keep
+# We keep logo_*.png but exclude the large generated verification screenshots
+arnavi_*_verification*.png
+kimla_home*.png
+casadei_home*.png
+fimal_home*.png
+houfek_home*.png
+*_premium_*.png

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kimla Fiber Laser & CNC Machining Systems | Arnavi Machines India</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Official Indian partner for Kimla. Explore world-record speeds in Fiber Laser cutting, 5-Axis milling, and Waterjet systems. 25+ years of European precision.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/modal-core.css">
+    <style>
+        :root {
+            --kimla-red: #e12b2a;
+            --kimla-dark: #121213;
+            --kimla-black: #000000;
+            --kimla-grey: #2a2a2c;
+            --navy: #0b1c2d;
+            --navy-light: #162a3d;
+            --gold: #e8a022;
+            --blue: #2478c5;
+            --white: #ffffff;
+            --text-white: #ffffff;
+            --text-dim: #999999;
+            --font-main: 'Inter', sans-serif;
+            --font-display: 'Barlow Condensed', sans-serif;
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family: var(--font-main); background: var(--kimla-black); color: var(--text-white); overflow-x: hidden; }
+
+        /* ─── HEADER ─── */
+        .header {
+            position: fixed;
+            top: 0; width: 100%; z-index: 1000;
+            padding: 10px 40px;
+            background: rgba(11, 28, 45, 0.95);
+            backdrop-filter: blur(15px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--kimla-red);
+        }
+
+        .header-left { display: flex; align-items: center; gap: 20px; text-decoration: none; }
+        .arnavi-logo img { height: 82px; width: auto; }
+        .brand-text { 
+            font-family: var(--font-display); 
+            font-size: 32px; 
+            font-weight: 900; 
+            color: var(--white); 
+            line-height: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .brand-text span.dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            margin-left: 2px;
+        }
+        .brand-text span.subtext { 
+            color: rgba(255,255,255,0.7); 
+            display: block; 
+            font-size: 11px; 
+            letter-spacing: 1px; 
+            font-weight: 500; 
+            margin-top: 4px;
+            text-transform: none;
+        }
+
+        .header-right { display: flex; align-items: center; gap: 25px; }
+        .partner-seal { display: flex; align-items: center; gap: 15px; padding-left: 20px; border-left: 1px solid rgba(255,255,255,0.1); }
+        .partner-seal span { font-size: 11px; font-weight: 800; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; text-align: right; line-height: 1.2; }
+        .partner-logo img { height: 82px; width: auto; }
+
+        .nav { display: flex; gap: 32px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; }
+        .nav a { color: var(--text-dim); text-decoration: none; transition: 0.2s; }
+        .nav a:hover { color: var(--kimla-red); }
+
+        /* ─── HERO ─── */
+        .hero {
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            background: linear-gradient(90deg, #000 30%, transparent 100%), 
+                        url('kimla_fiber_laser_premium_1776623353498.png');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 200px;
+            background: linear-gradient(transparent, #000);
+        }
+
+        .hero-inner { max-width: 800px; position: relative; z-index: 2; }
+        .hero-label { 
+            color: var(--kimla-red); font-weight: 800; letter-spacing: 5px; 
+            text-transform: uppercase; font-size: 14px; margin-bottom: 20px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .hero-label::before { content: ''; width: 40px; height: 2px; background: var(--kimla-red); }
+
+        h1 { font-family: var(--font-display); font-size: clamp(48px, 8vw, 96px); line-height: 0.95; text-transform: uppercase; margin-bottom: 30px; letter-spacing: -2px; }
+        p.lead { font-size: 18px; color: var(--text-dim); margin-bottom: 40px; line-height: 1.7; max-width: 600px; }
+
+        /* ─── MACHINE GRID ─── */
+        .section { padding: 100px 5%; background: var(--kimla-black); }
+        .section-header { margin-bottom: 60px; }
+        .section-header h2 { font-family: var(--font-display); font-size: 42px; text-transform: uppercase; margin-bottom: 10px; }
+        .section-header .line { width: 60px; height: 4px; background: var(--kimla-red); }
+
+        .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        
+        .product-card {
+            background: var(--kimla-dark);
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover { transform: translateY(-10px); border-color: var(--kimla-red); }
+
+        .product-img { height: 280px; overflow: hidden; background: #000; }
+        .product-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.8s; opacity: 0.8; }
+        .product-card:hover .product-img img { transform: scale(1.1); opacity: 1; }
+
+        .product-body { padding: 30px; flex: 1; display: flex; flex-direction: column; }
+        .product-tag { color: var(--kimla-red); font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 15px; }
+        .product-title { font-family: var(--font-display); font-size: 28px; margin-bottom: 15px; text-transform: uppercase; }
+        .product-desc { font-size: 14px; color: var(--text-dim); line-height: 1.6; margin-bottom: auto; }
+        
+        .product-footer { margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); }
+        .btn-tech { 
+            display: inline-flex; align-items: center; gap: 8px; color: var(--text-white); 
+            text-decoration: none; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+            transition: color 0.2s;
+            background: transparent; border: none; padding: 0; cursor: pointer; font-family: inherit;
+        }
+        .btn-tech:hover { color: var(--gold); }
+        .btn-tech i { font-size: 16px; }
+
+        /* ─── FOOTER ─── */
+        footer { padding: 60px 40px; border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--text-dim); }
+        .footer-logo { font-family: var(--font-display); font-weight: 800; color: #fff; font-size: 20px; }
+        .footer-logo span { color: var(--kimla-red); }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="header-left">
+            <div class="brand-text">ARNAVI<span class="dot"></span><span class="subtext">Machines Pvt. Ltd.</span></div>
+        </a>
+        <div class="header-right">
+            <nav class="nav">
+                <a href="index.html#machines">Machines</a>
+                <a href="index.html#contact?source=kimla" style="color: var(--gold);">Book Technical Consultation</a>
+            </nav>
+            <div class="partner-seal">
+                <span>Authorized Indian<br>Partner</span>
+                <div class="partner-logo">
+                    <img src="logo_kimla.png" alt="Kimla Poland">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-label">Official Indian Partner</div>
+            <h1>Kimla<br><span>Fiber Laser</span></h1>
+            <p class="lead">Unmatched speeds. World-record acceleration. Discover the European engineering that is redefining industrial cutting efficiency in India.</p>
+        </div>
+    </section>
+
+    <section class="section" id="products">
+        <div class="section-header">
+            <h2>The Machines</h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="product-grid">
+            <!-- Fiber Laser -->
+            <article class="product-card">
+                <div class="product-img">
+                    <img src="kimla_fiber_laser_premium_1776623353498.png" alt="Fiber Laser">
+                </div>
+                <div class="product-body">
+                    <div class="product-tag">High Performance</div>
+                    <h3 class="product-title">Flashcut Fiber Laser</h3>
+                    <p class="product-desc">World's fastest fiber laser cutter with linear drives and 1nm Renishaw resolution.</p>
+                    <div class="product-footer">
+                        <button onclick="openMachineModal('laser')" class="btn-tech">
+                            VIEW TECHNICAL SPECIFICATIONS <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 5-Axis CNC -->
+            <article class="product-card">
+                <div class="product-img">
+                    <img src="kimla_5axis_cnc_premium_1776623368822.png" alt="5-Axis CNC">
+                </div>
+                <div class="product-body">
+                    <div class="product-tag">Aerospace Precision</div>
+                    <h3 class="product-title">5-Axis CNC Center</h3>
+                    <p class="product-desc">Advanced 5-axis milling for large format aerospace and industrial mould manufacturing.</p>
+                    <div class="product-footer">
+                        <button onclick="openMachineModal('5axis')" class="btn-tech">
+                            VIEW TECHNICAL SPECIFICATIONS <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Waterjet -->
+            <article class="product-card">
+                <div class="product-img">
+                    <img src="kimla_waterjet_premium_1776623385078.png" alt="Waterjet Systems">
+                </div>
+                <div class="product-body">
+                    <div class="product-tag">Cold Cutting Mastery</div>
+                    <h3 class="product-title">High-Speed Waterjet</h3>
+                    <p class="product-desc">Precision cold-cutting with USA Accustream pumps. Ideal for stone, glass, and metals.</p>
+                    <div class="product-footer">
+                        <button onclick="openMachineModal('waterjet')" class="btn-tech">
+                            VIEW TECHNICAL SPECIFICATIONS <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <footer style="background: var(--navy); padding: 48px 32px 24px;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px;">
+                <div>
+                    <div style="font-family: var(--font-display); font-size: 32px; font-weight: 800; color: #fff;">ARNAVI<span style="color: var(--gold);">.</span></div>
+                    <p style="color: rgba(255, 255, 255, 0.55); font-size: 13px; line-height: 1.7; margin-top: 12px;">Exclusive Indian partner for world-leading CNC manufacturers. We combine European engineering precision with dedicated local technical support and application expertise.</p>
+                </div>
+                <div>
+                    <h4 style="font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--gold); margin-bottom: 16px; text-transform: uppercase;">Solutions</h4>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
+                        <li><a href="kimla.html" style="color: rgba(255, 255, 255, 0.55); font-size: 13px; text-decoration: none;">Fiber Laser Cutters</a></li>
+                        <li><a href="houfek.html" style="color: rgba(255, 255, 255, 0.55); font-size: 13px; text-decoration: none;">Sanding Systems</a></li>
+                        <li><a href="casadei.html" style="color: rgba(255, 255, 255, 0.55); font-size: 13px; text-decoration: none;">Edge Banding</a></li>
+                        <li><a href="fimal.html" style="color: rgba(255, 255, 255, 0.55); font-size: 13px; text-decoration: none;">Panel Saws</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--gold); margin-bottom: 16px; text-transform: uppercase;">Support</h4>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
+                        <li><a href="index.html#contact" style="color: rgba(255, 255, 255, 0.55); font-size: 13px; text-decoration: none;">Inquiry</a></li>
+                        <li><a href="index.html#about" style="color: rgba(255, 255, 255, 0.55); font-size: 13px; text-decoration: none;">About Arnavi</a></li>
+                        <li><a href="index.html#articles" style="color: rgba(255, 255, 255, 0.55); font-size: 13px; text-decoration: none;">Knowledge Zone</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--gold); margin-bottom: 16px; text-transform: uppercase;">Direct</h4>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
+                        <li style="color: rgba(255, 255, 255, 0.55); font-size: 13px;">+91 98860 99002</li>
+                        <li style="color: rgba(255, 255, 255, 0.55); font-size: 13px;">info@arnavimachines.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 20px; display: flex; justify-content: space-between; color: rgba(255, 255, 255, 0.4); font-size: 12px;">
+                <p>&copy; 2026 Arnavi Machines Pvt. Ltd. All rights reserved.</p>
+                <p>Designed with European Precision in India</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/machines-core.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Machines-core.js might not inject modal if it finds it's not the main page,
+            // but we call it here to be safe
+            if (typeof injectModalHTML === 'function') injectModalHTML();
+        });
+    </script>
+</body>
+</html>
