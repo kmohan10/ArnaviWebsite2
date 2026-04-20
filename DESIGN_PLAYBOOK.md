@@ -46,3 +46,23 @@ This document outlines the best practices and established patterns implemented a
 
 ### Maintenance
 - **CSS Extraction:** Shared styles must be moved to central CSS files rather than duplicated in inline `<style>` tags to ensure future ease of maintenance and token efficiency.
+
+## 5. Future Optimizations & Roadmap
+
+To ensure long-term scalability and token efficiency, the following optimizations are scheduled:
+
+### CSS Consolidation
+- **Goal:** Move repetitive brand-page CSS into a single `brand-core.css`.
+- **Benefit:** Reduces page weight by 30-40% and simplifies global UI changes (like header/footer tweaks).
+
+### HTML Templating
+- **Goal:** Investigate 11ty, Vite, or a simple JS-based component system for the 4 brand sub-pages.
+- **Benefit:** Removes HTML duplication across the Kimla, Houfek, Casadei, and Fimal pages, significantly lowering the repository's token overhead.
+
+### Global Logic Centralization
+- **Goal:** Expand `js/machines-core.js` to handle brand-specific themes (colors, logos, seals) dynamically based on the current URL.
+- **Benefit:** Centralizes all product and branding logic into one manageable engine.
+
+### Resource Optimization
+- **Goal:** Implement Lazy Loading for machine images and convert high-res assets to WebP format.
+- **Benefit:** Improves Lighthouse performance scores and provides a faster "time-to-interact" on mobile data.
