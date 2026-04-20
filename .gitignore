@@ -15,11 +15,10 @@ tmp/
 !media_*.png
 ~$*
 
-# Assets to keep
-# We keep logo_*.png but exclude the large generated verification screenshots
-arnavi_*_verification*.png
-kimla_home*.png
-casadei_home*.png
-fimal_home*.png
-houfek_home*.png
-*_premium_*.png
+# Assets to keep (WHITELISTED)
+!arnavi_machines_new_hero*.png
+!kimla_home*.png
+!casadei_home*.png
+!fimal_home*.png
+!houfek_home*.png
+!*_premium_*.png
