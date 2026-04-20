@@ -132,14 +132,14 @@
     .modal-tab { padding: 12px 0; margin-right: 25px; font-size: 11px; }
     .modal-cta-bar { 
         flex-direction: column; 
-        gap: 15px; 
+        gap: 10px; 
         text-align: center; 
-        padding: 15px 20px;
+        padding: 10px 20px;
     }
-    .modal-cta-text { font-size: 12px; }
-    .modal-cta-text strong { font-size: 13px; margin-bottom: 2px; }
-    .modal-cta-actions { gap: 8px; width: 100%; justify-content: center; }
-    .btn-sm { padding: 8px 12px; font-size: 10px; }
+    .modal-cta-text { font-size: 11px; }
+    .modal-cta-text strong { font-size: 12px; margin-bottom: 0px; }
+    .modal-cta-actions { gap: 6px; width: 100%; justify-content: center; }
+    .btn-sm { padding: 6px 10px; font-size: 10px; }
 }
 
 /* Global Buttons for Modal */
