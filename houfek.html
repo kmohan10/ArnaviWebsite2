@@ -154,19 +154,123 @@
         .product-title { font-family: var(--font-display); font-size: 26px; margin-bottom: 15px; color: var(--white); }
         .product-desc { font-size: 14px; color: var(--text-grey); line-height: 1.6; margin-bottom: 25px; }
         
-        .btn-tech { 
-            margin-top: auto; display: inline-flex; align-items: center; gap: 8px; 
-            color: var(--text-grey); font-weight: 700; text-decoration: none; 
-            font-size: 13px; text-transform: uppercase; letter-spacing: 1px;
-            transition: 0.2s;
-            background: transparent; border: none; padding: 0; cursor: pointer; font-family: inherit;
+        .footer-grid-main {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
         }
-        .btn-tech:hover { color: var(--gold); transform: translateX(5px); }
 
-        footer { padding: 60px 40px; background: var(--houfek-grey); color: #fff; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
-        .footer-logo { font-family: var(--font-display); font-weight: 800; font-size: 20px; }
-        .footer-logo span { color: var(--houfek-orange); }
+        /* ─── MOBILE RESPONSIVENESS ─── */
+        @media (max-width: 900px) {
+            .header {
+                padding: 15px 5%;
+                height: auto;
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+                text-align: left;
+            }
 
+            .header-right {
+                width: 100%;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .nav {
+                flex-direction: column;
+                gap: 12px;
+                width: 100%;
+            }
+
+            .nav a {
+                padding: 10px 0;
+                display: block;
+                border-bottom: 1px solid rgba(255,255,255,0.05);
+                width: 100%;
+            }
+
+            .partner-seal {
+                padding-left: 0;
+                border-left: none;
+                flex-direction: row-reverse;
+                justify-content: flex-end;
+                width: 100%;
+                margin-top: 10px;
+                gap: 10px;
+            }
+
+            .partner-seal span {
+                text-align: left;
+                font-size: 10px;
+            }
+
+            .partner-logo img {
+                height: 50px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 140px 5% 60px;
+            }
+
+            .hero-img {
+                order: -1;
+                max-width: 100%;
+            }
+
+            h1 {
+                font-size: clamp(32px, 10vw, 48px);
+                line-height: 1.1;
+            }
+
+            p.lead {
+                font-size: 16px;
+                margin-bottom: 30px;
+            }
+
+            .section {
+                padding: 60px 20px;
+            }
+
+            .section-header h2 {
+                font-size: 28px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .product-img {
+                height: 240px;
+            }
+
+            .product-body {
+                padding: 24px;
+            }
+
+            .btn-tech {
+                width: 100%;
+                justify-content: space-between;
+                padding: 15px 0;
+            }
+
+            .footer-grid-main {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            footer {
+                padding: 40px 20px;
+                flex-direction: column;
+                gap: 20px;
+                text-align: left;
+            }
+        }
     </style>
 </head>
 <body>
@@ -262,7 +366,7 @@
 
     <footer style="background: var(--navy); padding: 48px 32px 24px;">
         <div style="max-width: 1200px; margin: 0 auto;">
-            <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px;">
+            <div class="footer-grid-main">
                 <div>
                     <div style="font-family: var(--font-display); font-size: 32px; font-weight: 900; color: #fff;">ARNAVI<span class="dot" style="display:inline-block; width:6px; height:6px; background:var(--gold); margin-left:2px;"></span></div>
                     <p style="color: rgba(255, 255, 255, 0.55); font-size: 13px; line-height: 1.7; margin-top: 12px;">Exclusive Indian partner for world-leading CNC manufacturers. We combine European engineering precision with dedicated local technical support and application expertise.</p>
@@ -292,7 +396,7 @@
                     </ul>
                 </div>
             </div>
-            <div style="border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 20px; display: flex; justify-content: space-between; color: rgba(255, 255, 255, 0.4); font-size: 12px;">
+            <div style="border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 20px; display: flex; justify-content: space-between; color: rgba(255, 255, 255, 0.4); font-size: 12px; flex-wrap: wrap; gap: 10px;">
                 <p>&copy; 2026 Arnavi Machines Pvt. Ltd. All rights reserved.</p>
                 <p>Designed with European Precision in India</p>
             </div>
