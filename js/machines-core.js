@@ -528,24 +528,46 @@ function selectChip(el, type, value) {
 }
 
 function runFinder() {
-    if (!finderState.material && !finderState.process && !finderState.accuracy) return;
-    let best = null;
-    for (const rule of finderMap) {
-        const mMatch = !rule.m || rule.m === finderState.material;
-        const pMatch = !rule.p || rule.p === finderState.process;
-        const aMatch = !rule.a || rule.a === finderState.accuracy;
-        if (mMatch && pMatch && aMatch) { best = rule; break; }
-    }
-    if (!best && finderState.material) {
-        const fallback = finderMap.find(r => r.m === finderState.material);
-        if (fallback) best = fallback;
-    }
-    if (!best) { best = { machine: 'laser', why: 'Based on your selection, the Kimla Fiber Laser is our most versatile recommendation. Our team can refine this further.' }; }
-    
-    const m = MACHINES[best.machine];
     const el = document.getElementById('finder-result');
     const txt = document.getElementById('finder-result-text');
     const btn = document.getElementById('finder-result-btn');
+    
+    // Wait until all 3 steps have a selection
+    if (!finderState.material || !finderState.process || !finderState.accuracy) {
+        if (el) el.classList.remove('show');
+        return;
+    }
+
+    let best = null;
+    let highscore = -1;
+
+    // Score all rules to find the best match mathematically
+    for (const rule of finderMap) {
+        let score = 0;
+        let isDisqualified = false;
+        
+        // Exact match gets highest points
+        if (rule.m === finderState.material) score += 10;
+        else if (rule.m) isDisqualified = true; // Rule specifically requires another material
+
+        if (rule.p === finderState.process) score += 10;
+        else if (rule.p) isDisqualified = true; // Rule specifically requires another process
+
+        if (rule.a === finderState.accuracy) score += 5;
+        else if (rule.a) isDisqualified = false; // Accuracy mismatch is okay but scores less
+
+        if (!isDisqualified && score > highscore) {
+            highscore = score;
+            best = rule;
+        }
+    }
+
+    // Absolute fallback for unmatched combinations
+    if (!best) { 
+        best = { machine: 'laser', why: 'Based on your unique configuration, we recommend a personalized technical consultation. Contact our team to match your specific requirements.' }; 
+    }
+    
+    const m = MACHINES[best.machine] || MACHINES['laser']; // safety net
     
     if (el && txt && btn) {
         txt.innerHTML = `<strong>Recommendation: ${m.name}</strong> — ${best.why}`;
