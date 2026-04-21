@@ -1,0 +1,45 @@
+# Skill: Arnavi Machines Design System & UI Architecture
+
+This skill defines the technical and aesthetic standards for the Arnavi Machines codebase. Adhere to these rules to maintain consistency, preserve mobile responsiveness, and optimize token efficiency.
+
+## 1. Aesthetic Context
+- **Theme:** Ultra-premium industrial dark mode.
+- **Backgrounds:** `#0B1C2D` (Primary Navy), `#000000` (Deep Black), `#1A1A1A` (Section Off-black).
+- **Primary Accents:** 
+  - Gold: `#E8A022` (CTAs and highlights)
+  - Brand-specific: Kimla Red (`#E12B2A`), Houfek Orange (`#FF6B00`), Casadei Red (`#8B1A1A`).
+- **Typography:** 
+  - Headlines: `Barlow Condensed` (Heavy weights: 700-900).
+  - Body: `Inter` or `Barlow`.
+  - Contrast: Minimum 7:1 for all technical text.
+
+## 2. Responsive Architecture (Critical)
+Always implement these patterns for mobile (< 900px):
+
+### Compact Header (Height Target < 120px)
+- **Top Bar:** Arnavi Logo (Left), Mini-Manufacturer Logo (Right, Max-Height 30px).
+- **Nav Row:** Navigation links in a single horizontal row below the logos.
+- **Spacing:** Minimize vertical padding to `8px - 12px`.
+
+### Content Stacking
+- **Grids:** Force all 2-column and 3-column product grids into `grid-template-columns: 1fr`.
+- **Spacing:** Scale lateral padding from 5% (desktop) to `20px` (mobile).
+
+### Product Modal Optimization
+- **Chrome Compaction:** Reduce modal header and CTA ribbon height.
+- **CTA Ribbon (Bottom):** Fixed height ~100px. Padding: `10px 20px`. Gap: `10px`. 
+- **Font Scaling:** Reduce heading fonts inside modals by `25-40%` on mobile.
+
+## 3. Engineering Patterns
+
+### Cache Control
+- **Versioning:** Always append `?v=[MAJOR].[MINOR]` (e.g., `?v=1.2`) to the `modal-core.css` and `machines-core.js` links in HTML to bypass browser caching after UI changes.
+
+### Code Organization
+- **Repetition avoidance:** Extract redundant CSS from manufacturer sub-pages into global CSS files.
+- **Data-Driven UI:** Use `MACHINES` object in `machines-core.js` for all product details and technical specs. Do not hardcode product data in HTML files.
+
+## 4. Operational Guidelines for AI
+- **Before Editing:** Read `SKILL.md` to ensure any new feature fits the existing aesthetic and responsive rules.
+- **Token Efficiency:** Prefer modifying centralized JS logic over updating duplicate HTML/CSS across all 4 sub-pages.
+- **UI Testing:** Always verify responsiveness using the browser agent at `375px` width before finalizing.
