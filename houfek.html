@@ -11,7 +11,7 @@
     <!-- Social Sharing (Open Graph) -->
     <meta property="og:title" content="Houfek Industrial Sanding & CNC | Arnavi Machines India">
     <meta property="og:description" content="Official Indian partner for Houfek. Premium wide belt sanders and oscillating grinders for high-end finishing.">
-    <meta property="og:image" content="https://www.arnavimachines.com/houfek_buldog5_premium_1776623412345.png">
+    <meta property="og:image" content="https://www.arnavimachines.com/assets/img/houfek_buldog5_premium_1776623412345.png">
     <meta property="og:url" content="https://www.arnavimachines.com/houfek.html">
     <meta property="og:type" content="website">
 
@@ -19,7 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Houfek Sanding Systems | Arnavi Machines">
     <meta name="twitter:description" content="High-performance industrial sanding and grinding systems from the Czech Republic.">
-    <meta name="twitter:image" content="https://www.arnavimachines.com/houfek_buldog5_premium_1776623412345.png">
+    <meta name="twitter:image" content="https://www.arnavimachines.com/assets/img/houfek_buldog5_premium_1776623412345.png">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,258 +27,34 @@
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="css/modal-core.css?v=1.2">
+    <link rel="stylesheet" href="css/brand-layouts.css">
     <style>
         :root {
-            --houfek-orange: #e65100;
-            --houfek-grey: #333333;
-            --houfek-dark: #0f0f10;
-            --houfek-slate: #1a1a1b;
-            --navy: #0b1c2d;
-            --navy-light: #162a3d;
-            --gold: #e8a022;
-            --blue: #2478c5;
-            --white: #ffffff;
-            --text-white: #ffffff;
-            --text-grey: #94a3b8;
-            --font-main: 'Inter', sans-serif;
-            --font-display: 'Barlow Condensed', sans-serif;
+            --brand-color: #e65100;
+            --brand-dark: #0f0f10;
         }
 
-        * { margin:0; padding:0; box-sizing:border-box; }
-        body { font-family: var(--font-main); background: var(--houfek-dark); color: var(--text-white); overflow-x: hidden; }
-
-        /* ─── HEADER ─── */
-        .header {
-            position: fixed;
-            top: 0; width: 100%; z-index: 1000;
-            padding: 10px 40px;
-            background: rgba(11, 28, 45, 0.95);
-            backdrop-filter: blur(10px);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 2px solid var(--houfek-orange);
-        }
-
-        .header-left { display: flex; align-items: center; gap: 20px; text-decoration: none; }
-        .arnavi-logo img { height: 82px; width: auto; }
-        
-        .brand-text { 
-            font-family: var(--font-display); 
-            font-size: 32px; 
-            font-weight: 900; 
-            color: var(--white); 
-            line-height: 0.9;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        .brand-text span.dot {
-            display: inline-block;
-            width: 6px;
-            height: 6px;
-            background: var(--gold);
-            margin-left: 2px;
-        }
-        .brand-text span.subtext { 
-            color: rgba(255,255,255,0.7); 
-            display: block; 
-            font-size: 11px; 
-            letter-spacing: 1px; 
-            font-weight: 500; 
-            margin-top: 4px;
-            text-transform: none;
-        }
-
-        .header-right { display: flex; align-items: center; gap: 25px; }
-        .partner-seal { display: flex; align-items: center; gap: 15px; padding-left: 20px; border-left: 1px solid rgba(255,255,255,0.1); }
-        .partner-seal span { font-size: 11px; font-weight: 800; color: var(--text-grey); text-transform: uppercase; letter-spacing: 1px; text-align: right; line-height: 1.2; }
-        
-        .partner-logo img { 
-            height: 82px; 
-            width: auto; 
-            filter: brightness(0) invert(1); /* Invert logo to white */
-        }
-
-        .nav { display: flex; gap: 30px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
-        .nav a { color: var(--text-grey); text-decoration: none; transition: 0.2s; }
-        .nav a:hover { color: var(--houfek-orange); }
-
-        /* ─── HERO ─── */
-        .hero {
-            padding: 180px 5% 100px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
-            align-items: center;
-            background: #000000;
-            min-height: 85vh;
-        }
-
-        .hero-img { border-radius: 12px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.1); }
-        .hero-img img { width: 100%; display: block; }
-
+        /* Override brand colors */
+        .header { border-bottom: 2px solid var(--brand-color); }
+        .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; background: #000; min-height: 85vh; padding-top: 180px; }
+        .hero-img { border-radius: 12px; overflow: hidden; }
         .hero-label { 
             display: inline-block; padding: 6px 16px; background: rgba(230, 81, 0, 0.1); 
-            border: 1px solid var(--houfek-orange); color: var(--houfek-orange);
-            font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px;
-            border-radius: 20px; margin-bottom: 24px;
+            border: 1px solid var(--brand-color); color: var(--brand-color);
+            font-size: 11px; font-weight: 800; border-radius: 20px;
         }
+        h1 span { color: var(--brand-color); }
+        .product-tag { color: var(--brand-color); }
+        .product-card { background: #1a1a1b; }
+        .product-card:hover { border-color: var(--brand-color); }
+        .nav a:hover { color: var(--brand-color); }
+        .btn-tech { color: var(--white); background: transparent; border: none; font-weight: 700; cursor: pointer; }
+        .btn-tech:hover { color: var(--brand-color); }
 
-        h1 { font-family: var(--font-display); font-size: 72px; line-height: 1; margin-bottom: 24px; color: var(--white); text-transform: uppercase; }
-        h1 span { color: var(--houfek-orange); }
-        p.lead { font-size: 19px; color: var(--text-grey); margin-bottom: 40px; line-height: 1.6; }
-
-        /* ─── PRODUCTS ─── */
-        .section { padding: 100px 5%; }
-        .section-header { margin-bottom: 60px; text-align: center; }
-        .section-header h2 { font-family: var(--font-display); font-size: 48px; text-transform: uppercase; color: var(--white); }
-
-        .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
-        
-        .product-card {
-            background: var(--houfek-slate);
-            border: 1px solid rgba(255,255,255,0.05);
-            transition: all 0.4s;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .product-card:hover { border-color: var(--houfek-orange); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
-
-        .product-img { height: 320px; padding: 20px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-        .product-img img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.5s; }
-        .product-card:hover .product-img img { transform: scale(1.05); }
-
-        .product-body { padding: 30px; border-top: 1px solid rgba(255,255,255,0.05); flex: 1; display: flex; flex-direction: column; }
-        .product-tag { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--houfek-orange); letter-spacing: 2px; margin-bottom: 12px; }
-        .product-title { font-family: var(--font-display); font-size: 26px; margin-bottom: 15px; color: var(--white); }
-        .product-desc { font-size: 14px; color: var(--text-grey); line-height: 1.6; margin-bottom: 25px; }
-        
-        .footer-grid-main {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 40px;
-            margin-bottom: 40px;
-        }
-
-        /* ─── MOBILE RESPONSIVENESS ─── */
         @media (max-width: 900px) {
-            .header {
-                padding: 12px 5%;
-                height: auto;
-                flex-direction: column;
-                gap: 12px;
-                align-items: flex-start;
-            }
-
-            .header-right {
-                width: 100%;
-                flex-direction: row;
-                justify-content: space-between;
-                align-items: center;
-                border-top: 1px solid rgba(255,255,255,0.08);
-                padding-top: 12px;
-            }
-
-            .nav {
-                flex-direction: row;
-                gap: 15px;
-                width: auto;
-            }
-
-            .nav a {
-                padding: 0;
-                border-bottom: none;
-                width: auto;
-                font-size: 11px;
-                letter-spacing: 0.5px;
-            }
-
-            .partner-seal {
-                padding-left: 0;
-                border-left: none;
-                flex-direction: row;
-                justify-content: flex-end;
-                width: auto;
-                margin-top: 0;
-                gap: 0;
-            }
-
-            .partner-seal span {
-                display: none;
-            }
-
-            .partner-logo {
-                background: transparent;
-                padding: 0;
-                border: none;
-            }
-
-            .partner-logo img {
-                height: 30px;
-                width: auto;
-            }
-
-            .hero {
-                grid-template-columns: 1fr;
-                gap: 30px;
-                padding: 140px 5% 50px;
-            }
-
-            .hero-img {
-                order: -1;
-                max-width: 100%;
-            }
-
-            h1 {
-                font-size: clamp(32px, 10vw, 48px);
-                line-height: 1.1;
-            }
-
-            p.lead {
-                font-size: 16px;
-                margin-bottom: 30px;
-            }
-
-            .section {
-                padding: 60px 20px;
-            }
-
-            .section-header h2 {
-                font-size: 28px;
-            }
-
-            .product-grid {
-                grid-template-columns: 1fr;
-                gap: 24px;
-            }
-
-            .product-img {
-                height: 240px;
-            }
-
-            .product-body {
-                padding: 24px;
-            }
-
-            .btn-tech {
-                width: 100%;
-                justify-content: space-between;
-                padding: 15px 0;
-                color: var(--white);
-            }
-
-            .footer-grid-main {
-                grid-template-columns: 1fr;
-                gap: 30px;
-            }
-
-            footer {
-                padding: 40px 20px;
-                flex-direction: column;
-                gap: 20px;
-                text-align: left;
-            }
+            .hero { grid-template-columns: 1fr; padding-top: 140px; }
+            .hero-img { order: -1; }
+            .btn-tech { width: 100%; justify-content: space-between; padding: 15px 0; }
         }
     </style>
 </head>
@@ -296,7 +72,7 @@
             <div class="partner-seal">
                 <span>Authorized Indian<br>Partner</span>
                 <div class="partner-logo">
-                    <img src="logo_houfek.png" alt="Houfek Czech Republic">
+                    <img src="assets/img/logo_houfek.png" alt="Houfek Czech Republic">
                 </div>
             </div>
         </div>
@@ -310,7 +86,7 @@
             <a href="#products" class="nav" style="color: var(--houfek-orange); font-size: 16px;">Explore the Range &darr;</a>
         </div>
         <div class="hero-img">
-            <img src="houfek_wide_belt_sander_premium_1776623455272.png" alt="Houfek Bulldog">
+            <img src="assets/img/houfek_wide_belt_sander_premium_1776623455272.png" alt="Houfek Bulldog">
         </div>
     </section>
 
@@ -323,7 +99,7 @@
             <!-- Bulldog Sander -->
             <article class="product-card">
                 <div class="product-img">
-                    <img src="houfek_wide_belt_sander_premium_1776623455272.png" alt="Bulldog Sander">
+                    <img src="assets/img/houfek_wide_belt_sander_premium_1776623455272.png" alt="Bulldog Sander">
                 </div>
                 <div class="product-body">
                     <div class="product-tag">Wide Belt Series</div>
@@ -340,7 +116,7 @@
             <!-- MAXX CNC -->
             <article class="product-card">
                 <div class="product-img">
-                    <img src="houfek_maxx5_cnc_premium_1776623471982.png" alt="MAXX CNC">
+                    <img src="assets/img/houfek_maxx5_cnc_premium_1776623471982.png" alt="MAXX CNC">
                 </div>
                 <div class="product-body">
                     <div class="product-tag">Heavy Duty CNC</div>
@@ -357,7 +133,7 @@
             <!-- Oscillating Sander -->
             <article class="product-card">
                 <div class="product-img">
-                    <img src="houfek_oscillating_sander_premium_1776623486769.png" alt="Oscillating Sander">
+                    <img src="assets/img/houfek_oscillating_sander_premium_1776623486769.png" alt="Oscillating Sander">
                 </div>
                 <div class="product-body">
                     <div class="product-tag">Edge Solutions</div>

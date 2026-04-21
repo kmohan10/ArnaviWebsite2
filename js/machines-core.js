@@ -34,9 +34,9 @@ const MACHINES = {
         tags: ['Sheet Metal', 'Aerospace', 'High Speed', 'Linear Drives'],
         badge: 'Flagship', badgeClass: 'premium',
         desc: 'The world\'s fastest fiber laser cutter with linear drives. Unprecedented dynamics via Renishaw absolute positioning (1nm resolution).',
-        img: 'kimla_fiber_laser_premium_1776623353498.png',
+        img: 'assets/img/kimla_fiber_laser_premium_1776623353498.png',
         gallery: [
-            'kimla_fiber_laser_premium_1776623353498.png'
+            'assets/img/kimla_fiber_laser_premium_1776623353498.png'
         ],
         overview: 'Kimla Fiber Laser Cutters with linear drives deliver unprecedented cutting performance — combining extreme speeds and accelerations with 1nm Renishaw absolute position measurement. Perfect for aerospace sheet metal, precision fabrication, and turret punch replacement.',
         specs: [
@@ -58,9 +58,9 @@ const MACHINES = {
         tags: ['Aerospace', 'Moulds', 'Composites', 'Large Format'],
         badge: 'Aerospace', badgeClass: 'premium',
         desc: 'Simultaneous 5-axis interpolation for large-size casting, thermoforming and laminate moulds. Harmonic Drive gears.',
-        img: 'kimla_5axis_cnc_premium_1776623368822.png',
+        img: 'assets/img/kimla_5axis_cnc_premium_1776623368822.png',
         gallery: [
-            'kimla_5axis_cnc_premium_1776623368822.png'
+            'assets/img/kimla_5axis_cnc_premium_1776623368822.png'
         ],
         overview: 'Kimla 5-Axis CNC Milling Machines are built for demanding applications like casting moulds, aerospace structures, and trimming of thermoformed parts. Proprietary Dynamic Vector Analysis control system.',
         specs: [
@@ -81,8 +81,8 @@ const MACHINES = {
         subtitle: 'Kimla StreamCut · Universal Cold-Cut',
         tags: ['Stone', 'Glass', 'Metal', '5-Axis Option'],
         desc: 'Cold-cut any material — stone, glass, ceramics, metal, composites — with no heat-affected zone.',
-        img: 'kimla_waterjet_premium_1776623385078.png',
-        gallery: ['kimla_waterjet_premium_1776623385078.png'],
+        img: 'assets/img/kimla_waterjet_premium_1776623385078.png',
+        gallery: ['assets/img/kimla_waterjet_premium_1776623385078.png'],
         overview: 'Kimla StreamCut waterjets combine universal cutting versatility with Kimla\'s signature precision. The Accustream 50HP pump offers the industry\'s lowest maintenance cost.',
         specs: [
             ['Pump', 'Accustream 50HP (USA)'],
@@ -145,8 +145,8 @@ const MACHINES = {
         subtitle: 'Houfek · Surface Calibration & Finishing',
         tags: ['Wood', 'MDF', 'Industrial Sanding'],
         desc: 'Heavy-duty industrial calibrating and sanding machine. Optoelectronic belt tracking and pneumatic tensioning.',
-        img: 'houfek_wide_belt_sander_premium_1776623455272.png',
-        gallery: ['houfek_wide_belt_sander_premium_1776623455272.png'],
+        img: 'assets/img/houfek_wide_belt_sander_premium_1776623455272.png',
+        gallery: ['assets/img/houfek_wide_belt_sander_premium_1776623455272.png'],
         overview: 'The Buldog 5 is engineered for high-throughput production lines. It combines massive steel construction with electronic precision to deliver consistent Ra surface quality.',
         specs: [
             ['Working Width', '630 | 910 | 1100 | 1300 mm'],
@@ -166,8 +166,8 @@ const MACHINES = {
         subtitle: 'Houfek · Large Format CNC Precision',
         tags: ['CNC Milling', 'Wood', 'Composites'],
         desc: 'Advanced 5-axis machining center for complex 3D shapes. Rigid gantry design for high-accuracy industrial output.',
-        img: 'houfek_maxx5_cnc_premium_1776623471982.png',
-        gallery: ['houfek_maxx5_cnc_premium_1776623471982.png'],
+        img: 'assets/img/houfek_maxx5_cnc_premium_1776623471982.png',
+        gallery: ['assets/img/houfek_maxx5_cnc_premium_1776623471982.png'],
         overview: 'The MAXX represents Houfek\'s top-tier CNC capability. Designed for high-end furniture manufacturing, casting moulds, and composite trimming with simultaneous 5-axis motion.',
         specs: [
             ['Axes', '5-Axis Simultaneous'],
@@ -187,8 +187,8 @@ const MACHINES = {
         subtitle: 'Houfek · Edge Solutions',
         tags: ['Edge Sanding', 'Oscillation', 'Czech Republic'],
         desc: 'Professional edge sanding solution with oscillating mechanism for high-grade surface finish on complex geometries.',
-        img: 'houfek_oscillating_sander_premium_1776623486769.png',
-        gallery: ['houfek_oscillating_sander_premium_1776623486769.png'],
+        img: 'assets/img/houfek_oscillating_sander_premium_1776623486769.png',
+        gallery: ['assets/img/houfek_oscillating_sander_premium_1776623486769.png'],
         overview: 'The PB Series is designed for precise edge sanding of solid wood and veneered parts. The oscillating mechanism ensures an even wear on the sanding belt and a superior finish on the workpiece.',
         specs: [
             ['Belt Width', '150 | 200 mm'],
@@ -210,8 +210,8 @@ const MACHINES = {
         subtitle: 'Casadei · Premium Italian Edgebanding',
         tags: ['Edgebanding', 'Italian', 'Space-Saving'],
         desc: 'Industrial automation in a 3.7m footprint. Integrated pre-milling and corner rounding stages.',
-        img: 'casadei_compact_edgebander_premium_1776623556387.png',
-        gallery: ['casadei_compact_edgebander_premium_1776623556387.png'],
+        img: 'assets/img/casadei_compact_edgebander_premium_1776623556387.png',
+        gallery: ['assets/img/casadei_compact_edgebander_premium_1776623556387.png'],
         overview: 'The E550 is designed for manufacturers who refuse to compromise quality for floor space. It includes heavy-duty pre-milling diamond tools for a perfect glue line.',
         specs: [
             ['Panel Thickness', '8 - 50 mm'],
@@ -231,8 +231,8 @@ const MACHINES = {
         subtitle: 'Casadei · High-Volume Edgebanding',
         tags: ['Edgebanding', 'Mass Production', 'Industrial'],
         desc: 'Built for 24/7 manufacturing cycles. Extreme feed speeds and heavy-duty milling units.',
-        img: 'casadei_industrial_edgebander_premium_1776623571453.png',
-        gallery: ['casadei_industrial_edgebander_premium_1776623571453.png'],
+        img: 'assets/img/casadei_industrial_edgebander_premium_1776623571453.png',
+        gallery: ['assets/img/casadei_industrial_edgebander_premium_1776623571453.png'],
         overview: 'The ALA Series represents Casadei\'s response to the demands of mass production. It features modular configurations to handle multiple finishing units and glue systems (EVA/PUR).',
         specs: [
             ['Feed Speed', 'Up to 18 m/min'],
@@ -255,8 +255,8 @@ const MACHINES = {
         tags: ['Panel Cutting', 'Italian', 'Efficiency'],
         badge: 'Unique', badgeClass: 'premium',
         desc: 'Hybrid technology combining the precision of a beam saw with the flexibility of a sliding saw. 50% space saving.',
-        img: 'fimal_concept350_premium_1776623654188.png',
-        gallery: ['fimal_concept350_premium_1776623654188.png'],
+        img: 'assets/img/fimal_concept350_premium_1776623654188.png',
+        gallery: ['assets/img/fimal_concept350_premium_1776623654188.png'],
         overview: 'The Concept 350 is a game-changer for mid-to-large shops. It eliminates the physical exertion of a sliding saw by using an automatic pressure beam and motorized pusher.',
         specs: [
             ['Cutting Length', '3200 | 3800 mm'],
@@ -276,8 +276,8 @@ const MACHINES = {
         subtitle: 'Fimal · Paoloni Tradition · Precision Cutting',
         tags: ['Sliding Saw', 'Italian', 'Traditional'],
         desc: 'The benchmark of Italian sliding table saws. Engineered for mechanical stability and lifetime precision.',
-        img: 'fimal_sliding_saw_premium_1776623669337.png',
-        gallery: ['fimal_sliding_saw_premium_1776623669337.png'],
+        img: 'assets/img/fimal_sliding_saw_premium_1776623669337.png',
+        gallery: ['assets/img/fimal_sliding_saw_premium_1776623669337.png'],
         overview: 'Building on the legendary Paoloni mechanical tradition, Fimal S-Series saws offer industry-leading stability. The multi-chamber sliding table design ensures vertical rigidity for heavy panel processing.',
         specs: [
             ['Carriage Length', '3200 | 3800 mm'],
@@ -297,8 +297,8 @@ const MACHINES = {
         subtitle: 'Fimal · High Volume · Panel Optimization',
         tags: ['Industrial', 'Mass Production', 'Italian'],
         desc: 'Automated panel cutting solutions for high-volume manufacturing lines. Integrated logistics and software.',
-        img: 'fimal_industrial_center_premium_1776623685077.png',
-        gallery: ['fimal_industrial_center_premium_1776623685077.png'],
+        img: 'assets/img/fimal_industrial_center_premium_1776623685077.png',
+        gallery: ['assets/img/fimal_industrial_center_premium_1776623685077.png'],
         overview: 'Fimal Industrial Centers are designed for furniture production lines that require continuous output. Optimized for integrated software flow and automated material handling.',
         specs: [
             ['Max Blade Projection', 'Up to 135 mm'],

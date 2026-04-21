@@ -11,7 +11,7 @@
     <!-- Social Sharing (Open Graph) -->
     <meta property="og:title" content="Casadei Industria Edge Banding Systems | Arnavi Machines India">
     <meta property="og:description" content="Official Indian partner for Casadei Industria. High-precision Italian edge banders and woodworking machinery.">
-    <meta property="og:image" content="https://www.arnavimachines.com/casadei_woodworking_workshop_premium_1776623585358.png">
+    <meta property="og:image" content="https://www.arnavimachines.com/assets/img/casadei_woodworking_workshop_premium_1776623585358.png">
     <meta property="og:url" content="https://www.arnavimachines.com/casadei.html">
     <meta property="og:type" content="website">
 
@@ -19,7 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Casadei Edge Banding | Arnavi Machines">
     <meta name="twitter:description" content="Premium Italian woodworking and edge banding solutions for the Indian market.">
-    <meta name="twitter:image" content="https://www.arnavimachines.com/casadei_woodworking_workshop_premium_1776623585358.png">
+    <meta name="twitter:image" content="https://www.arnavimachines.com/assets/img/casadei_woodworking_workshop_premium_1776623585358.png">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,247 +27,32 @@
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="css/modal-core.css?v=1.2">
+    <link rel="stylesheet" href="css/brand-layouts.css">
     <style>
         :root {
-            --casadei-red: #8b1a1a;
-            --casadei-dark: #0f0f10;
-            --casadei-slate: #1a1a1b;
-            --navy: #0b1c2d;
-            --navy-light: #162a3d;
-            --gold: #e8a022;
-            --blue: #2478c5;
-            --white: #ffffff;
-            --text-white: #ffffff;
-            --text-grey: #94a3b8;
-            --font-main: 'Inter', sans-serif;
-            --font-display: 'Barlow Condensed', sans-serif;
+            --brand-color: #8b1a1a;
+            --brand-dark: #0f0f10;
         }
 
-        * { margin:0; padding:0; box-sizing:border-box; }
-        body { font-family: var(--font-main); background: var(--casadei-dark); color: var(--text-white); overflow-x: hidden; }
-
-        /* ─── HEADER ─── */
-        .header {
-            position: fixed;
-            top: 0; width: 100%; z-index: 1000;
-            padding: 10px 40px;
-            background: rgba(11, 28, 45, 0.95);
-            backdrop-filter: blur(10px);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 2px solid var(--casadei-red);
-        }
-
-        .header-left { display: flex; align-items: center; gap: 20px; text-decoration: none; }
-        .arnavi-logo img { height: 82px; width: auto; }
-        
-        .brand-text { 
-            font-family: var(--font-display); 
-            font-size: 32px; 
-            font-weight: 900; 
-            color: var(--white); 
-            line-height: 0.9;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        .brand-text span.dot {
-            display: inline-block;
-            width: 6px;
-            height: 6px;
-            background: var(--gold);
-            margin-left: 2px;
-        }
-        .brand-text span.subtext { 
-            color: rgba(255,255,255,0.7); 
-            display: block; 
-            font-size: 11px; 
-            letter-spacing: 1px; 
-            font-weight: 500; 
-            margin-top: 4px;
-            text-transform: none;
-        }
-
-        .header-right { display: flex; align-items: center; gap: 25px; }
-        .partner-seal { display: flex; align-items: center; gap: 15px; padding-left: 20px; border-left: 1px solid rgba(255,255,255,0.1); }
-        .partner-seal span { font-size: 11px; font-weight: 800; color: var(--text-grey); text-transform: uppercase; letter-spacing: 1px; text-align: right; line-height: 1.2; }
-        .partner-logo img { height: 82px; width: auto; }
-
-        .nav { display: flex; gap: 30px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
-        .nav a { color: var(--text-grey); text-decoration: none; transition: 0.3s; }
-        .nav a:hover { color: var(--white); }
-
-        /* ─── HERO ─── */
-        .hero {
-            padding: 180px 50px 100px;
-            min-height: 90vh;
-            display: flex;
-            align-items: center;
+        /* Override brand colors */
+        .header { border-bottom: 2px solid var(--brand-color); }
+        .hero { 
+            padding: 180px 5% 100px; min-height: 90vh; display: flex; align-items: center;
             background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), 
-                        url('casadei_woodworking_workshop_premium_1776623585358.png');
-            background-size: cover;
-            background-position: center;
+                        url('assets/img/casadei_woodworking_workshop_premium_1776623585358.png');
+            background-size: cover; background-position: center;
         }
+        .hero-label { font-family: var(--font-display); font-style: italic; font-weight: 700; color: var(--brand-color); font-size: 24px; }
+        .product-tag { color: var(--brand-color); }
+        .product-body { border-top: 5px solid var(--brand-color); }
+        .product-card:hover { border-color: var(--brand-color); box-shadow: 0 30px 60px rgba(139, 26, 26, 0.3); }
+        .nav a:hover { color: var(--white); }
+        .btn-tech { color: var(--text-grey); background: transparent; border: none; font-weight: 700; cursor: pointer; }
+        .btn-tech:hover { color: var(--brand-color); }
 
-        .hero-inner { max-width: 900px; }
-        .hero-label { 
-            font-family: var(--font-display); font-style: italic; font-weight: 700;
-            color: var(--casadei-red); font-size: 24px; margin-bottom: 20px;
-        }
-
-        h1 { font-family: var(--font-display); font-size: clamp(40px, 6vw, 84px); font-weight: 900; line-height: 1.1; margin-bottom: 30px; color: var(--white); text-transform: uppercase; }
-        p.lead { font-size: 20px; color: var(--text-grey); margin-bottom: 40px; line-height: 1.7; max-width: 700px; }
-
-        /* ─── PRODUCTS ─── */
-        .section { padding: 120px 50px; background: var(--casadei-dark); }
-        .section-header { margin-bottom: 80px; text-align: center; }
-        .section-header h2 { font-family: var(--font-display); font-size: 52px; color: var(--white); text-transform: uppercase; }
-
-        .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; max-width: 1400px; margin: 0 auto; }
-        
-        .product-card {
-            background: var(--casadei-slate);
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-            border: 1px solid rgba(255,255,255,0.05);
-            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .product-card:hover { transform: translateY(-15px); border-color: var(--casadei-red); box-shadow: 0 30px 60px rgba(139, 26, 26, 0.3); }
-
-        .product-img { height: 450px; overflow: hidden; position: relative; background: #fff; }
-        .product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s; }
-        .product-card:hover .product-img img { transform: scale(1.08); }
-
-        .product-body { padding: 45px; border-top: 5px solid var(--casadei-red); flex: 1; display: flex; flex-direction: column; }
-        .product-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--casadei-red); letter-spacing: 3px; margin-bottom: 20px; }
-        .product-title { font-family: var(--font-display); font-size: 36px; margin-bottom: 20px; color: var(--white); }
-        .product-desc { font-size: 16px; color: var(--text-grey); line-height: 1.8; margin-bottom: 35px; }
-        
-        .footer-grid-main {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 40px;
-            margin-bottom: 40px;
-            text-align: left;
-        }
-
-        /* ─── MOBILE RESPONSIVENESS ─── */
         @media (max-width: 900px) {
-            .header {
-                padding: 12px 5%;
-                height: auto;
-                flex-direction: column;
-                gap: 12px;
-                align-items: flex-start;
-            }
-
-            .header-right {
-                width: 100%;
-                flex-direction: row;
-                justify-content: space-between;
-                align-items: center;
-                border-top: 1px solid rgba(255,255,255,0.08);
-                padding-top: 12px;
-            }
-
-            .nav {
-                flex-direction: row;
-                gap: 15px;
-                width: auto;
-            }
-
-            .nav a {
-                padding: 0;
-                border-bottom: none;
-                width: auto;
-                font-size: 11px;
-                letter-spacing: 0.5px;
-            }
-
-            .partner-seal {
-                padding-left: 0;
-                border-left: none;
-                flex-direction: row;
-                justify-content: flex-end;
-                width: auto;
-                margin-top: 0;
-                gap: 0;
-            }
-
-            .partner-seal span {
-                display: none;
-            }
-
-            .partner-logo {
-                background: transparent;
-                padding: 0;
-                border: none;
-            }
-
-            .partner-logo img {
-                height: 30px;
-                width: auto;
-            }
-
-            .hero {
-                padding: 140px 5% 50px;
-                height: auto;
-                min-height: auto;
-            }
-
-            h1 {
-                font-size: clamp(32px, 10vw, 42px);
-                line-height: 1.1;
-                margin-bottom: 20px;
-            }
-
-            p.lead {
-                font-size: 16px;
-                margin-bottom: 30px;
-            }
-
-            .section {
-                padding: 60px 20px;
-            }
-
-            .section-header h2 {
-                font-size: 28px;
-                margin-bottom: 30px;
-            }
-
-            .product-grid {
-                grid-template-columns: 1fr;
-                gap: 24px;
-            }
-
-            .product-img {
-                height: 240px;
-            }
-
-            .product-body {
-                padding: 24px;
-            }
-
-            .btn-tech {
-                width: 100%;
-                justify-content: space-between;
-                padding: 15px 0;
-                color: var(--text-grey);
-            }
-
-            .footer-grid-main {
-                grid-template-columns: 1fr;
-                gap: 30px;
-            }
-
-            footer {
-                padding: 40px 20px;
-                flex-direction: column;
-                gap: 20px;
-                text-align: left;
-            }
+            .hero { padding-top: 140px; }
+            .btn-tech { width: 100%; justify-content: space-between; padding: 15px 0; color: var(--text-grey) !important; }
         }
     </style>
 </head>
@@ -285,7 +70,7 @@
             <div class="partner-seal">
                 <span>Authorized Indian<br>Partner</span>
                 <div class="partner-logo">
-                    <img src="logo_casadei.png" alt="Casadei Italy">
+                    <img src="assets/img/logo_casadei.png" alt="Casadei Italy">
                 </div>
             </div>
         </div>
@@ -308,7 +93,7 @@
             <!-- Compact Series -->
             <article class="product-card">
                 <div class="product-img">
-                    <img src="casadei_compact_edgebander_premium_1776623556387.png" alt="Compact Edgebander">
+                    <img src="assets/img/casadei_compact_edgebander_premium_1776623556387.png" alt="Compact Edgebander">
                 </div>
                 <div class="product-body">
                     <div class="product-tag">Entry Level / Small Shops</div>
@@ -325,7 +110,7 @@
             <!-- Industrial Series -->
             <article class="product-card">
                 <div class="product-img">
-                    <img src="casadei_industrial_edgebander_premium_1776623571453.png" alt="Industrial Edgebander">
+                    <img src="assets/img/casadei_industrial_edgebander_premium_1776623571453.png" alt="Industrial Edgebander">
                 </div>
                 <div class="product-body">
                     <div class="product-tag">Industrial High Volume</div>

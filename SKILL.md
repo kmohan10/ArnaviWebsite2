@@ -63,3 +63,32 @@ To ensure long-term scalability and token efficiency, the following optimization
 ### Resource Optimization
 - **Goal:** Implement Lazy Loading for machine images and convert high-res assets to WebP format.
 - **Benefit:** Improves performance scores and provides a faster experience on mobile.
+
+## 6. Context & Token Management Rules
+
+To maintain high performance and avoid context-window saturation, follow this usage matrix:
+
+### File Usage Matrix
+| File Tier | Content Type | Usage Frequency | Read Instruction |
+| :--- | :--- | :--- | :--- |
+| **Global Shell** | `index.html` | High | Read only relevant section IDs. |
+| **Project Truth** | `SKILL.md` | Start of Session | Always read first to sync standards. |
+| **Logic Engine** | `js/machines-core.js` | As Needed | Read only specific brand data nodes. |
+| **Core Layouts** | `css/brand-layouts.css` | Rare | Assume established; read only for breakpoints. |
+| **Brand Pages** | `kimla.html`, etc. | Targeted | Read top 150 lines only (CSS Overrides/Hero). |
+
+### Rules for Efficient Context Usage
+1. **The 150-Line Rule:** When editing manufacturer pages (Kimla, Houfek, etc.), only read the first 150 lines. The rest is standard product grid HTML which should only be touched via `machines-core.js` logic.
+2. **Path Integrity:** Always use `assets/img/` prefix for new assets. Never leave loose images in the root.
+3. **Modal Identification:** Machine IDs in `machines-core.js` MUST NOT include path prefixes (e.g., use `laser`, not `assets/img/laser`). Path prefixes are for the `img` and `gallery` properties only.
+4. **CSS Priority:** 
+   - Global structure -> `css/brand-layouts.css`
+   - Modal specifics -> `css/modal-core.css`
+   - Brand color overrides -> Inline `<style>` block in head (Max 50 lines).
+5. **No Placeholders:** All demonstrated images must be generated or correctly referenced from `assets/img/`.
+
+### AI Continuity Strategy (For Session Handoffs)
+When ending a session, the following must be archived:
+- **Major Architecture Changes:** Updated in `SKILL.md` Section 5 (Roadmap).
+- **Asset Migration:** Verified and updated in Section 6.
+- **Immediate Debt:** List active TARGET_CONTENT mismatches or broken IDs in the session summary.

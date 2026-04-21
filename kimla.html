@@ -11,7 +11,7 @@
     <!-- Social Sharing (Open Graph) -->
     <meta property="og:title" content="Kimla Fiber Laser & CNC Machining Systems | Arnavi Machines India">
     <meta property="og:description" content="Official Indian partner for Kimla. World-record speeds in Fiber Laser cutting and high-precision 5-Axis milling.">
-    <meta property="og:image" content="https://www.arnavimachines.com/kimla_fiber_laser_premium_1776623353498.png">
+    <meta property="og:image" content="https://www.arnavimachines.com/assets/img/kimla_fiber_laser_premium_1776623353498.png">
     <meta property="og:url" content="https://www.arnavimachines.com/kimla.html">
     <meta property="og:type" content="website">
 
@@ -19,7 +19,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Kimla Fiber Laser & CNC | Arnavi Machines">
     <meta name="twitter:description" content="Explore Kimla world-record speed Fiber Lasers and 5-Axis Milling systems in India.">
-    <meta name="twitter:image" content="https://www.arnavimachines.com/kimla_fiber_laser_premium_1776623353498.png">
+    <meta name="twitter:image" content="https://www.arnavimachines.com/assets/img/kimla_fiber_laser_premium_1776623353498.png">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,269 +27,27 @@
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="css/modal-core.css?v=1.2">
+    <link rel="stylesheet" href="css/brand-layouts.css">
     <style>
         :root {
-            --kimla-red: #e12b2a;
-            --kimla-dark: #121213;
-            --kimla-black: #000000;
-            --kimla-grey: #2a2a2c;
-            --navy: #0b1c2d;
-            --navy-light: #162a3d;
-            --gold: #e8a022;
-            --blue: #2478c5;
-            --white: #ffffff;
-            --text-white: #ffffff;
-            --text-dim: #999999;
-            --font-main: 'Inter', sans-serif;
-            --font-display: 'Barlow Condensed', sans-serif;
+            --brand-color: #e12b2a;
+            --brand-dark: #121213;
         }
 
-        * { margin:0; padding:0; box-sizing:border-box; }
-        body { font-family: var(--font-main); background: var(--kimla-black); color: var(--text-white); overflow-x: hidden; }
-
-        /* ─── HEADER ─── */
-        .header {
-            position: fixed;
-            top: 0; width: 100%; z-index: 1000;
-            padding: 10px 40px;
-            background: rgba(11, 28, 45, 0.95);
-            backdrop-filter: blur(15px);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 2px solid var(--kimla-red);
-        }
-
-        .header-left { display: flex; align-items: center; gap: 20px; text-decoration: none; }
-        .arnavi-logo img { height: 82px; width: auto; }
-        .brand-text { 
-            font-family: var(--font-display); 
-            font-size: 32px; 
-            font-weight: 900; 
-            color: var(--white); 
-            line-height: 0.9;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        .brand-text span.dot {
-            display: inline-block;
-            width: 6px;
-            height: 6px;
-            background: var(--gold);
-            margin-left: 2px;
-        }
-        .brand-text span.subtext { 
-            color: rgba(255,255,255,0.7); 
-            display: block; 
-            font-size: 11px; 
-            letter-spacing: 1px; 
-            font-weight: 500; 
-            margin-top: 4px;
-            text-transform: none;
-        }
-
-        .header-right { display: flex; align-items: center; gap: 25px; }
-        .partner-seal { display: flex; align-items: center; gap: 15px; padding-left: 20px; border-left: 1px solid rgba(255,255,255,0.1); }
-        .partner-seal span { font-size: 11px; font-weight: 800; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; text-align: right; line-height: 1.2; }
-        .partner-logo img { height: 82px; width: auto; }
-
-        .nav { display: flex; gap: 32px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; }
-        .nav a { color: var(--text-dim); text-decoration: none; transition: 0.2s; }
-        .nav a:hover { color: var(--kimla-red); }
-
-        /* ─── HERO ─── */
-        .hero {
-            height: 90vh;
-            display: flex;
-            align-items: center;
-            padding: 0 5%;
-            background: linear-gradient(90deg, #000 30%, transparent 100%), 
-                        url('kimla_fiber_laser_premium_1776623353498.png');
-            background-size: cover;
-            background-position: center;
-            position: relative;
-        }
-
-        .hero::after {
-            content: '';
-            position: absolute;
-            bottom: 0; left: 0; width: 100%; height: 200px;
-            background: linear-gradient(transparent, #000);
-        }
-
-        .hero-inner { max-width: 800px; position: relative; z-index: 2; }
-        .hero-label { 
-            color: var(--kimla-red); font-weight: 800; letter-spacing: 5px; 
-            text-transform: uppercase; font-size: 14px; margin-bottom: 20px;
-            display: flex; align-items: center; gap: 10px;
-        }
-        .hero-label::before { content: ''; width: 40px; height: 2px; background: var(--kimla-red); }
-
-        h1 { font-family: var(--font-display); font-size: clamp(48px, 8vw, 96px); line-height: 0.95; text-transform: uppercase; margin-bottom: 30px; letter-spacing: -2px; }
-        p.lead { font-size: 18px; color: var(--text-dim); margin-bottom: 40px; line-height: 1.7; max-width: 600px; }
-
-        /* ─── MACHINE GRID ─── */
-        .section { padding: 100px 5%; background: var(--kimla-black); }
-        .section-header { margin-bottom: 60px; }
-        .section-header h2 { font-family: var(--font-display); font-size: 42px; text-transform: uppercase; margin-bottom: 10px; }
-        .section-header .line { width: 60px; height: 4px; background: var(--kimla-red); }
-
-        .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        /* Override brand colors */
+        .header { border-bottom: 2px solid var(--brand-color); }
+        .hero { background-image: linear-gradient(90deg, #000 30%, transparent 100%), url('assets/img/kimla_fiber_laser_premium_1776623353498.png'); }
+        .hero-label { color: var(--brand-color); }
+        .hero-label::before { background: var(--brand-color); }
+        .section-header .line { background: var(--brand-color); }
+        .product-tag { color: var(--brand-color); }
+        .product-card:hover { border-color: var(--brand-color); }
+        .nav a:hover { color: var(--brand-color); }
         
-        .product-card {
-            background: var(--kimla-dark);
-            border: 1px solid rgba(255,255,255,0.05);
-            transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .product-card:hover { transform: translateY(-10px); border-color: var(--kimla-red); }
-
-        .product-img { height: 280px; overflow: hidden; background: #000; }
-        .product-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.8s; opacity: 0.8; }
-        .product-card:hover .product-img img { transform: scale(1.1); opacity: 1; }
-
-        .product-body { padding: 30px; flex: 1; display: flex; flex-direction: column; }
-        .product-tag { color: var(--kimla-red); font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 15px; }
-        .product-title { font-family: var(--font-display); font-size: 28px; margin-bottom: 15px; text-transform: uppercase; }
-        .product-desc { font-size: 14px; color: var(--text-dim); line-height: 1.6; margin-bottom: auto; }
-        
-        .product-footer { margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); }
-        .btn-tech { 
-            display: inline-flex; align-items: center; gap: 8px; color: var(--text-white); 
-            text-decoration: none; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
-            transition: color 0.2s;
-            background: transparent; border: none; padding: 0; cursor: pointer; font-family: inherit;
-        }
+        /* ─── KIMLA SPECIFIC ─── */
+        body { background: #000; }
+        .product-card { background: var(--brand-dark); }
         .btn-tech:hover { color: var(--gold); }
-        .btn-tech i { font-size: 16px; }
-
-        .footer-grid-main {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 40px;
-            margin-bottom: 40px;
-        }
-
-        /* ─── MOBILE RESPONSIVENESS ─── */
-        @media (max-width: 900px) {
-            .header {
-                padding: 12px 5%;
-                height: auto;
-                flex-direction: column;
-                gap: 12px;
-                align-items: flex-start;
-            }
-
-            .header-right {
-                width: 100%;
-                flex-direction: row;
-                justify-content: space-between;
-                align-items: center;
-                border-top: 1px solid rgba(255,255,255,0.08);
-                padding-top: 12px;
-            }
-
-            .nav {
-                flex-direction: row;
-                gap: 15px;
-                width: auto;
-            }
-
-            .nav a {
-                padding: 0;
-                border-bottom: none;
-                width: auto;
-                font-size: 11px;
-                letter-spacing: 0.5px;
-            }
-
-            .partner-seal {
-                padding-left: 0;
-                border-left: none;
-                flex-direction: row;
-                justify-content: flex-end;
-                width: auto;
-                margin-top: 0;
-                gap: 0;
-            }
-
-            .partner-seal span {
-                display: none;
-            }
-
-            .partner-logo {
-                background: transparent;
-                padding: 0;
-                border: none;
-            }
-
-            .partner-logo img {
-                height: 30px;
-                width: auto;
-            }
-
-            /* Adjust Hero to compensate for shorter header */
-            .hero {
-                height: auto;
-                min-height: 70vh;
-                padding: 140px 5% 60px;
-                background-position: center;
-            }
-
-            h1 {
-                font-size: clamp(32px, 10vw, 48px);
-                line-height: 1.1;
-                margin-bottom: 20px;
-            }
-
-            p.lead {
-                font-size: 16px;
-                margin-bottom: 30px;
-            }
-
-            .section {
-                padding: 60px 20px;
-            }
-
-            .section-header h2 {
-                font-size: 28px;
-            }
-
-            .product-grid {
-                grid-template-columns: 1fr;
-                gap: 24px;
-            }
-
-            .product-img {
-                height: 240px;
-            }
-
-            .product-body {
-                padding: 24px;
-            }
-
-            .btn-tech {
-                width: 100%;
-                justify-content: space-between;
-                padding: 15px 0;
-                color: var(--text-white);
-            }
-
-            .footer-grid-main {
-                grid-template-columns: 1fr;
-                gap: 30px;
-            }
-
-            footer {
-                padding: 40px 20px;
-                flex-direction: column;
-                gap: 20px;
-                text-align: left;
-            }
-        }
     </style>
 </head>
 <body>
@@ -306,7 +64,7 @@
             <div class="partner-seal">
                 <span>Authorized Indian<br>Partner</span>
                 <div class="partner-logo">
-                    <img src="logo_kimla.png" alt="Kimla Poland">
+                    <img src="assets/img/logo_kimla.png" alt="Kimla Poland">
                 </div>
             </div>
         </div>
@@ -330,7 +88,7 @@
             <!-- Fiber Laser -->
             <article class="product-card">
                 <div class="product-img">
-                    <img src="kimla_fiber_laser_premium_1776623353498.png" alt="Fiber Laser">
+                    <img src="assets/img/kimla_fiber_laser_premium_1776623353498.png" alt="Fiber Laser">
                 </div>
                 <div class="product-body">
                     <div class="product-tag">High Performance</div>
@@ -347,7 +105,7 @@
             <!-- 5-Axis CNC -->
             <article class="product-card">
                 <div class="product-img">
-                    <img src="kimla_5axis_cnc_premium_1776623368822.png" alt="5-Axis CNC">
+                    <img src="assets/img/kimla_5axis_cnc_premium_1776623368822.png" alt="5-Axis CNC">
                 </div>
                 <div class="product-body">
                     <div class="product-tag">Aerospace Precision</div>
@@ -364,7 +122,7 @@
             <!-- Waterjet -->
             <article class="product-card">
                 <div class="product-img">
-                    <img src="kimla_waterjet_premium_1776623385078.png" alt="Waterjet Systems">
+                    <img src="assets/img/kimla_waterjet_premium_1776623385078.png" alt="Waterjet Systems">
                 </div>
                 <div class="product-body">
                     <div class="product-tag">Cold Cutting Mastery</div>
