@@ -43,3 +43,23 @@ Always implement these patterns for mobile (< 900px):
 - **Before Editing:** Read `SKILL.md` to ensure any new feature fits the existing aesthetic and responsive rules.
 - **Token Efficiency:** Prefer modifying centralized JS logic over updating duplicate HTML/CSS across all 4 sub-pages.
 - **UI Testing:** Always verify responsiveness using the browser agent at `375px` width before finalizing.
+
+## 5. Future Optimizations & Roadmap
+
+To ensure long-term scalability and token efficiency, the following optimizations are scheduled:
+
+### CSS Consolidation
+- **Goal:** Move repetitive brand-page CSS into a single `brand-core.css`.
+- **Benefit:** Reduces page weight by 30-40% and simplifies global UI changes.
+
+### HTML Templating
+- **Goal:** Investigate a simple JS-based component system or templating engine for the brand sub-pages.
+- **Benefit:** Removes HTML duplication across the 4 manufacturer pages, lowering the repository's token overhead.
+
+### Global Logic Centralization
+- **Goal:** Expand `js/machines-core.js` to handle brand-specific themes (colors, logos, seals) dynamically based on the current URL.
+- **Benefit:** Centralizes all product and branding logic into one manageable engine.
+
+### Resource Optimization
+- **Goal:** Implement Lazy Loading for machine images and convert high-res assets to WebP format.
+- **Benefit:** Improves performance scores and provides a faster experience on mobile.
