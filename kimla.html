@@ -36,18 +36,34 @@
 
         /* Override brand colors */
         .header { border-bottom: 2px solid var(--brand-color); }
-        .hero { 
-            padding: 160px 5% 100px;
-            background-image: linear-gradient(90deg, #000 30%, transparent 100%), url('assets/img/kimla_fiber_laser_premium_1776623353498.png');
-            display: flex; align-items: center; justify-content: flex-start;
+        .hero {
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            background: linear-gradient(90deg, #000 30%, transparent 100%), 
+                        url('assets/img/kimla_fiber_laser_premium_1776623353498.png');
+            background-size: cover;
+            background-position: center;
+            position: relative;
         }
-        .hero-inner { max-width: 800px; z-index: 10; }
-        .hero-label { color: var(--brand-color); margin-bottom: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: 14px; }
-        .hero-label::before { content: ""; display: inline-block; width: 30px; height: 2px; background: var(--brand-color); vertical-align: middle; margin-right: 15px; }
-        .section-header .line { background: var(--brand-color); }
-        .product-tag { color: var(--brand-color); }
-        .product-card:hover { border-color: var(--brand-color); }
-        .nav a:hover { color: var(--brand-color); }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 200px;
+            background: linear-gradient(transparent, #000);
+        }
+
+        .hero-inner { max-width: 800px; position: relative; z-index: 2; }
+        .hero-label { 
+            color: var(--brand-color); font-weight: 800; letter-spacing: 5px; 
+            text-transform: uppercase; font-size: 14px; margin-bottom: 20px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .hero-label::before { content: ''; width: 40px; height: 2px; background: var(--brand-color); }
+
+        h1 { font-family: var(--font-display); font-size: clamp(48px, 8vw, 96px); line-height: 0.95; text-transform: uppercase; margin-bottom: 30px; letter-spacing: -2px; }
         
         /* ─── KIMLA SPECIFIC ─── */
         body { background: #000; }
