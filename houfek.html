@@ -37,17 +37,20 @@
         /* Override brand colors */
         .header { border-bottom: 2px solid var(--brand-color); }
         .hero {
-            padding: 180px 5% 100px;
+            padding: 160px 8% 80px;
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 50px;
+            gap: 80px;
             align-items: center;
-            background: #000000;
+            background: #000;
             min-height: 85vh;
         }
 
-        .hero-img { border-radius: 12px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.1); }
-        .hero-img img { width: 100%; display: block; }
+        .hero-img { 
+            border-radius: 12px; overflow: hidden; 
+            max-height: 500px; display: flex; align-items: center; justify-content: center;
+        }
+        .hero-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
         .hero-label { 
             display: inline-block; padding: 6px 16px; background: rgba(230, 81, 0, 0.1); 
@@ -84,7 +87,7 @@
             </nav>
             <div class="partner-seal">
                 <span>Authorized Indian<br>Partner</span>
-                <div class="partner-logo">
+                <div class="partner-logo logo-white">
                     <img src="assets/img/logo_houfek.png" alt="Houfek Czech Republic">
                 </div>
             </div>
@@ -191,6 +194,7 @@
                     <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
                         <li style="color: rgba(255, 255, 255, 0.55); font-size: 13px;">+91 98860 99002</li>
                         <li style="color: rgba(255, 255, 255, 0.55); font-size: 13px;">info@arnavimachines.com</li>
+                        <li><a href="https://www.linkedin.com/company/arnavi-machines/" target="_blank" style="color: rgba(255, 255, 255, 0.55); font-size: 13px; text-decoration: none;">LinkedIn — Arnavi Machines</a></li>
                     </ul>
                 </div>
             </div>

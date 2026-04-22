@@ -54,8 +54,10 @@ html, body {
     padding-left: 20px; border-left: 1px solid rgba(255,255,255,0.1);
 }
 .partner-seal span { font-size: 11px; font-weight: 800; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; text-align: right; line-height: 1.2; }
-.partner-logo { height: 82px; display: flex; align-items: center; filter: brightness(0) invert(1); }
+.partner-logo { height: 60px; display: flex; align-items: center; } /* Adjusted from 82px for better fit */
 .partner-logo img { height: 100%; width: auto; object-fit: contain; }
+.logo-white { filter: brightness(0) invert(1); }
+.logo-color { filter: none; }
 
 /* ─── HERO SECTION ─── */
 .hero {

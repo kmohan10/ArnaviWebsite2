@@ -37,24 +37,28 @@
         /* Override brand colors */
         .header { border-bottom: 2px solid var(--brand-color); }
         .hero {
-            padding: 180px 5% 100px;
-            min-height: 90vh;
-            display: flex;
+            padding: 160px 8% 80px;
+            min-height: 85vh;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 80px;
             align-items: center;
-            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), 
+            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.7)), 
                         url('assets/img/casadei_woodworking_workshop_premium_1776623585358.png');
             background-size: cover;
             background-position: center;
         }
 
-        .hero-inner { max-width: 900px; }
+        .hero-inner { max-width: 800px; }
         .hero-label { 
             font-family: var(--font-display); font-style: italic; font-weight: 700;
             color: var(--brand-color); font-size: 24px; margin-bottom: 20px;
         }
 
         h1 { font-family: var(--font-display); font-size: clamp(40px, 6vw, 84px); font-weight: 900; line-height: 1.1; margin-bottom: 30px; color: var(--white); text-transform: uppercase; }
-        .product-tag { color: var(--brand-color); }
+        
+        .hero-support-img { border-radius: 8px; overflow: hidden; box-shadow: 0 50px 100px rgba(0,0,0,0.5); opacity: 0.9; }
+        .hero-support-img img { width: 100%; display: block; filter: grayscale(20%); }        .product-tag { color: var(--brand-color); }
         .product-body { border-top: 5px solid var(--brand-color); }
         .product-card:hover { border-color: var(--brand-color); box-shadow: 0 30px 60px rgba(139, 26, 26, 0.3); }
         .nav a:hover { color: var(--white); }
@@ -80,7 +84,7 @@
             </nav>
             <div class="partner-seal">
                 <span>Authorized Indian<br>Partner</span>
-                <div class="partner-logo">
+                <div class="partner-logo logo-white">
                     <img src="assets/img/logo_casadei.png" alt="Casadei Italy">
                 </div>
             </div>
@@ -92,6 +96,9 @@
             <div class="hero-label">The Italian Soul of Woodworking</div>
             <h1>Think Compact.<br>Edge Easy.</h1>
             <p class="lead">From San Marino to India—Casadei Industria represents the perfect synergy of space-saving design and uncompromising edge quality. Discover why premium manufacturers choose the red band.</p>
+        </div>
+        <div class="hero-support-img">
+            <img src="assets/img/casadei_industrial_edgebander_premium_1776623571453.png" alt="Casadei Edgebander">
         </div>
     </section>
 
@@ -166,6 +173,7 @@
                     <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
                         <li style="color: rgba(255, 255, 255, 0.55); font-size: 13px;">+91 98860 99002</li>
                         <li style="color: rgba(255, 255, 255, 0.55); font-size: 13px;">info@arnavimachines.com</li>
+                        <li><a href="https://www.linkedin.com/company/arnavi-machines/" target="_blank" style="color: rgba(255, 255, 255, 0.55); font-size: 13px; text-decoration: none;">LinkedIn — Arnavi Machines</a></li>
                     </ul>
                 </div>
             </div>
