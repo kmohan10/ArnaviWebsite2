@@ -827,14 +827,13 @@ function buildMachineGrid() {
     if (!grid) return;
 
     grid.innerHTML = Object.values(MACHINES).map(m => {
-        // Fix for Casadei logo naming mismatch
-        const logoName = m.brand === 'CASADEI-INDUSTRIA' ? 'logo_casadei.png' : `logo_${m.brand.toLowerCase()}.png`;
+        const logoPath = m.brand === 'CASADEI-INDUSTRIA' ? 'assets/img/logo_casadei.png' : `assets/img/logo_${m.brand.toLowerCase()}.png`;
         
         return `
             <div class="machine-card animate-on-scroll">
                 <div class="machine-card-image" style="position: relative; overflow: hidden;">
                     <img src="${m.img}" alt="${m.name}" style="width: 100%; height: 200px; object-fit: cover;">
-                    <img class="machine-card-logo" src="${logoName}" alt="${m.brand}">
+                    <img class="machine-card-logo" src="${logoPath}" alt="${m.brand}">
                     <div class="machine-brand-tag" style="display:none">${m.brand}</div>
                     <div class="compare-trigger" onclick="event.stopPropagation()">
                         <label class="compare-label">
