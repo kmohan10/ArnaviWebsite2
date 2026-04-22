@@ -36,12 +36,14 @@
 
         /* Override brand colors */
         .header { border-bottom: 2px solid var(--brand-color); }
-        .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; background: #000; min-height: 85vh; padding-top: 180px; }
-        .hero-img { border-radius: 12px; overflow: hidden; }
+        .hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 80px; background: #000; min-height: 80vh; padding: 160px 8% 80px; align-items: center; }
+        .hero-content { max-width: 700px; }
+        .hero-img { border-radius: 12px; overflow: hidden; transform: scale(0.9); box-shadow: 0 50px 100px rgba(0,0,0,0.5); }
         .hero-label { 
             display: inline-block; padding: 6px 16px; background: rgba(230, 81, 0, 0.1); 
             border: 1px solid var(--brand-color); color: var(--brand-color);
             font-size: 11px; font-weight: 800; border-radius: 20px;
+            margin-bottom: 20px;
         }
         h1 span { color: var(--brand-color); }
         .product-tag { color: var(--brand-color); }
