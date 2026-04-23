@@ -95,6 +95,7 @@ h1 { font-family: var(--font-display); font-size: clamp(48px, 8vw, 80px); line-h
 .product-title { font-family: var(--font-display); font-size: 28px; margin-bottom: 15px; text-transform: uppercase; }
 .product-desc { font-size: 14px; color: var(--text-dim); line-height: 1.6; margin-bottom: auto; }
 .product-footer { margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); }
+.btn-tech { color: var(--white); background: transparent; border: none; font-weight: 700; cursor: pointer; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; transition: 0.3s; }
 
 /* ─── FOOTER ─── */
 footer { padding: 80px 5%; background: #050A14; border-top: 1px solid rgba(255,255,255,0.05); }
