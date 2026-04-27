@@ -1,94 +1,79 @@
-# Skill: Arnavi Machines Design System & UI Architecture
+# Arnavi Machines Design System & Project Guidelines
 
-This skill defines the technical and aesthetic standards for the Arnavi Machines codebase. Adhere to these rules to maintain consistency, preserve mobile responsiveness, and optimize token efficiency.
+This document defines the architectural and design standards for the Arnavi Machines website, inspired by premium industrial and high-tech agency aesthetics.
 
-## 1. Aesthetic Context
-- **Theme:** Ultra-premium industrial dark mode.
-- **Backgrounds:** `#0B1C2D` (Primary Navy), `#000000` (Deep Black), `#1A1A1A` (Section Off-black).
-- **Primary Accents:** 
-  - Gold: `#E8A022` (CTAs and highlights)
-  - Brand-specific: Kimla Red (`#E12B2A`), Houfek Orange (`#FF6B00`), Casadei Red (`#8B1A1A`).
-- **Typography:** 
-  - Headlines: `Barlow Condensed` (Heavy weights: 700-900).
-  - Body: `Inter` or `Barlow`.
-  - Contrast: Minimum 7:1 for all technical text.
+## 1. Visual Identity & Aesthetics (Retailogy Inspired)
 
-## 2. Responsive Architecture (Critical)
-Always implement these patterns for mobile (< 900px):
+The design has shifted to a **Clean, Agency-Style High-Tech** aesthetic, inspired by Retailogy. It focuses on clarity, vibrant blue tones, and structured storytelling.
 
-### Compact Header (Height Target < 120px)
-- **Top Bar:** Arnavi Logo (Left), Mini-Manufacturer Logo (Right, Max-Height 30px).
-- **Nav Row:** Navigation links in a single horizontal row below the logos.
-- **Spacing:** Minimize vertical padding to `8px - 12px`.
+### Color Palette
+- **Primary Blue**: `#1B5BA4` (Core brand blue for headings and accents)
+- **Secondary Blue**: `#13447A` (Darker blue for footers and button hovers)
+- **Soft Background**: `#F0F7FF` (Extremely light blue tint for section alternation)
+- **Neutral White**: `#FFFFFF` (Main page background)
+- **Text Primary**: `#2D2D2D` (Dark charcoal for body text)
+- **Text Muted**: `#666666` (Subtle metadata)
+- **Border**: `#EAEAEA` (Thin, clean separators)
 
-### Content Stacking
-- **Grids:** Force all 2-column and 3-column product grids into `grid-template-columns: 1fr`.
-- **Spacing:** Scale lateral padding from 5% (desktop) to `20px` (mobile).
+### Typography
+- **Headings**: `Inter` or `Montserrat`, Sans-serif. Bold, structured, not necessarily uppercase.
+- **Body**: `Inter`, Sans-serif. 400-500 weight, 1.7 line-height.
 
-### Product Modal Optimization
-- **Chrome Compaction:** Reduce modal header and CTA ribbon height.
-- **CTA Ribbon (Bottom):** Fixed height ~100px. Padding: `10px 20px`. Gap: `10px`. 
-- **Font Scaling:** Reduce heading fonts inside modals by `25-40%` on mobile.
+### Design Elements (Retailogy Patterns)
+- **Circular Stats**: Use circular progress/icon indicators for key metrics.
+- **Timeline Layout**: Alternating vertical timeline for "History" or "Methodology" sections.
+- **Solid Blue Blocks**: High-contrast mission sections with white text on a primary blue background.
+- **Bullets**: Custom blue circular bullets for feature lists.
+- **Buttons**: Sharp corners (4px radius), primary blue background, white text.
 
-## 3. Engineering Patterns
+## 2. Core Components Structure
 
-### Cache Control
-- **Versioning:** Always append `?v=[MAJOR].[MINOR]` (e.g., `?v=1.2`) to the `modal-core.css` and `machines-core.js` links in HTML to bypass browser caching after UI changes.
+### A. Navigation
+- Sticky header with glassmorphism effect.
+- Arnavi Machines logo on the left.
+- Centered links: Brands, Solutions, Service, About, Insights.
+- "Get a Quote" as a high-visibility Action Blue button.
 
-### Code Organization
-- **Repetition avoidance:** Extract redundant CSS from manufacturer sub-pages into global CSS files.
-- **Data-Driven UI:** Use `MACHINES` object in `machines-core.js` for all product details and technical specs. Do not hardcode product data in HTML files.
+### B. High-Impact Hero Section
+- Background: High-quality KIMLA Fiber Laser or 5-Axis CNC imagery.
+- Foreground: Large, bold typography.
+- Headline: "Precision. Innovation. European Excellence."
+- Dual CTAs: "View Machine Catalog" and "Professional Service".
 
-## 4. Operational Guidelines for AI
-- **Before Editing:** Read `SKILL.md` to ensure any new feature fits the existing aesthetic and responsive rules.
-- **Token Efficiency:** Prefer modifying centralized JS logic over updating duplicate HTML/CSS across all 4 sub-pages.
-- **UI Testing:** Always verify responsiveness using the browser agent at `375px` width before finalizing.
+### C. Industrial Trust Bar (The "Big 5" Brands)
+- Grayscale logos of: **KIMLA** (Poland), **CASADEI-INDUSTRIA** (Italy), **REMA**, **HOUFEK**, **TWINGO**.
+- Highlight: "Authorized India Partner" tags for Kimla and Casadei.
 
-## 5. Future Optimizations & Roadmap
+### D. Industry Vertical Showcase
+- Interactive blocks for:
+    - **Sheet Metal Processing** (Lasers, Waterjets)
+    - **Aerospace & Tech** (5-Axis Milling)
+    - **Furniture & Wood** (Edge Banders, Panel Saws, Sanders)
 
-To ensure long-term scalability and token efficiency, the following optimizations are scheduled:
+### E. Global Service & Infrastructure
+- Map/Visual representing resident engineers across India.
+- Key Stats: 300+ Machines Support, 24/7 Remote Tech Support.
 
-### CSS Consolidation
-- **Goal:** Move repetitive brand-page CSS into a single `brand-core.css`.
-- **Benefit:** Reduces page weight by 30-40% and simplifies global UI changes.
+### F. Machine Series Catalog
+- Filterable grid: Milling, Cutting, Woodworking.
+- Clean cards with high-res PNG silhouettes and "View Specs" modals.
 
-### HTML Templating
-- **Goal:** Investigate a simple JS-based component system or templating engine for the brand sub-pages.
-- **Benefit:** Removes HTML duplication across the 4 manufacturer pages, lowering the repository's token overhead.
+### G. Global Footer
+- Light grey background (`#F8F9FA`) or Dark Charcoal (`#1A1D21`) for high contrast anchor.
+- 4-column layout: Company, Services, Brand Partners, Newsletter.
+- Social links: LinkedIn (Primary), Instagram, Facebook.
 
-### Global Logic Centralization
-- **Goal:** Expand `js/machines-core.js` to handle brand-specific themes (colors, logos, seals) dynamically based on the current URL.
-- **Benefit:** Centralizes all product and branding logic into one manageable engine.
+## 3. Technical Standards
 
-### Resource Optimization
-- **Goal:** Implement Lazy Loading for machine images and convert high-res assets to WebP format.
-- **Benefit:** Improves performance scores and provides a faster experience on mobile.
+- **Responsive Design**: Mobile-first approach. All desktop layouts must gracefully stack for tablet and mobile.
+- **Performance**: Use compressed WebP images. Lazy load all assets below the fold.
+- **Animation**: Use CSS transitions for all hover states. Implement `ScrollReveal` for section entry animations.
+- **CSS Architecture**: Use `index.css` for global variables and `brand-layouts.css` for shared components.
 
-## 6. Context & Token Management Rules
+## 4. Implementation Rules
 
-To maintain high performance and avoid context-window saturation, follow this usage matrix:
-
-### File Usage Matrix
-| File Tier | Content Type | Usage Frequency | Read Instruction |
-| :--- | :--- | :--- | :--- |
-| **Global Shell** | `index.html` | High | Read only relevant section IDs. |
-| **Project Truth** | `SKILL.md` | Start of Session | Always read first to sync standards. |
-| **Logic Engine** | `js/machines-core.js` | As Needed | Read only specific brand data nodes. |
-| **Core Layouts** | `css/brand-layouts.css` | Rare | Assume established; read only for breakpoints. |
-| **Brand Pages** | `kimla.html`, etc. | Targeted | Read top 150 lines only (CSS Overrides/Hero). |
-
-### Rules for Efficient Context Usage
-1. **The 150-Line Rule:** When editing manufacturer pages (Kimla, Houfek, etc.), only read the first 150 lines. The rest is standard product grid HTML which should only be touched via `machines-core.js` logic.
-2. **Path Integrity:** Always use `assets/img/` prefix for new assets. Never leave loose images in the root.
-3. **Modal Identification:** Machine IDs in `machines-core.js` MUST NOT include path prefixes (e.g., use `laser`, not `assets/img/laser`). Path prefixes are for the `img` and `gallery` properties only.
-4. **CSS Priority:** 
-   - Global structure -> `css/brand-layouts.css`
-   - Modal specifics -> `css/modal-core.css`
-   - Brand color overrides -> Inline `<style>` block in head (Max 50 lines).
-5. **No Placeholders:** All demonstrated images must be generated or correctly referenced from `assets/img/`.
-
-### AI Continuity Strategy (For Session Handoffs)
-When ending a session, the following must be archived:
-- **Major Architecture Changes:** Updated in `SKILL.md` Section 5 (Roadmap).
-- **Asset Migration:** Verified and updated in Section 6.
-- **Immediate Debt:** List active TARGET_CONTENT mismatches or broken IDs in the session summary.
+1.  **Read RULES.md First**: At the start of every session or new machine-related task, read [RULES.md](file:///d:/Krishna/Arnavi%20Machines/Arnavi%20Website%20V2/RULES.md) to establish contextual boundaries.
+2.  **No Placeholders**: Always use `generate_image` or high-quality assets.
+3.  **KIMLA Focus**: Kimla is the flagship brand; its "Linear Drive Technology" should be a key technical callout.
+4.  **Modern Formats**: Use Semantic HTML5 tags.
+5.  **Accessibility**: Ensure contrast ratios meet WCAG AA standards.

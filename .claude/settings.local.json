@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git tag *)",
+      "Bash(git push *)",
+      "WebFetch(domain:arnavimachines.com)",
+      "Bash(curl -L -o \"d:/Krishna/Arnavi Machines/assets/img/arnavi_logo.png\" \"https://www.arnavimachines.com/assets/img/logo-new.png\")",
+      "PowerShell(Invoke-WebRequest -Uri \"https://www.arnavimachines.com/assets/img/logo-new.png\" -OutFile \"d:\\\\Krishna\\\\Arnavi Machines\\\\assets\\\\img\\\\arnavi_logo.png\" -UseBasicParsing)",
+      "PowerShell(if \\($?\\) { \"Downloaded logo-new.png OK\" } else { \"Failed\" })",
+      "WebFetch(domain:www.arnavimachines.com)",
+      "PowerShell([System.IO.File]::Copy\\(\"C:\\\\Users\\\\anibo\\\\.claude\\\\projects\\\\d--Krishna-Arnavi-Machines\\\\1a26bd1a-313c-4862-a71d-47bc0c02a25c\\\\tool-results\\\\webfetch-1776938765150-79co34.png\", \"D:\\\\Krishna\\\\Arnavi Machines\\\\assets\\\\img\\\\arnavi_logo.png\", $true\\); \"SUCCESS\")"
+    ]
+  }
+}
