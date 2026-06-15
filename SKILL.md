@@ -1,79 +1,68 @@
-# Arnavi Machines Design System & Project Guidelines
+# Arnavi Machines — Global Design System
 
-This document defines the architectural and design standards for the Arnavi Machines website, inspired by premium industrial and high-tech agency aesthetics.
+> Quick reference. Full architecture in `PROJECT.md`.
 
-## 1. Visual Identity & Aesthetics (Retailogy Inspired)
+## Colors (CSS Variables)
+```css
+--primary-blue: #0D47A1   /* Headers, CTA buttons */
+--secondary-blue: #0A3D91 /* Button hover */
+--blue: #1976D2            /* Links, accents */
+--blue-bright: #42A5F5    /* Highlights */
+--navy: #081521            /* Dark sections bg */
+--gold: #FFC107            /* Accent, trust numbers */
+--white: #FFFFFF
+--off-white: #F8FAFC
+--gray-100: #F1F5F9
+--gray-600: #475569        /* Body text */
+```
 
-The design has shifted to a **Clean, Agency-Style High-Tech** aesthetic, inspired by Retailogy. It focuses on clarity, vibrant blue tones, and structured storytelling.
+## Fonts (Google Fonts)
+- **Headings**: `Montserrat` 700/800 — uppercase, tight tracking
+- **Body**: `Inter` 400/500/600
 
-### Color Palette
-- **Primary Blue**: `#1B5BA4` (Core brand blue for headings and accents)
-- **Secondary Blue**: `#13447A` (Darker blue for footers and button hovers)
-- **Soft Background**: `#F0F7FF` (Extremely light blue tint for section alternation)
-- **Neutral White**: `#FFFFFF` (Main page background)
-- **Text Primary**: `#2D2D2D` (Dark charcoal for body text)
-- **Text Muted**: `#666666` (Subtle metadata)
-- **Border**: `#EAEAEA` (Thin, clean separators)
+## Theme
+**Light background, blue accents.** Dark navy only for trust bar and footer.  
+Do NOT revert to full dark mode.
 
-### Typography
-- **Headings**: `Inter` or `Montserrat`, Sans-serif. Bold, structured, not necessarily uppercase.
-- **Body**: `Inter`, Sans-serif. 400-500 weight, 1.7 line-height.
+## Component Patterns
 
-### Design Elements (Retailogy Patterns)
-- **Circular Stats**: Use circular progress/icon indicators for key metrics.
-- **Timeline Layout**: Alternating vertical timeline for "History" or "Methodology" sections.
-- **Solid Blue Blocks**: High-contrast mission sections with white text on a primary blue background.
-- **Bullets**: Custom blue circular bullets for feature lists.
-- **Buttons**: Sharp corners (4px radius), primary blue background, white text.
+### Machine Card
+```html
+<div class="machine-card animate-on-scroll">
+  <div class="machine-card-img"> <!-- image + logo overlay --> </div>
+  <div class="machine-card-content" onclick="openMachineModal('{id}')">
+    <div class="machine-tags"> <!-- tag pills --> </div>
+    <h3>{name}</h3>
+    <p>{desc}</p>
+    <!-- VIEW SPECS button + WhatsApp Us button -->
+  </div>
+</div>
+```
 
-## 2. Core Components Structure
+### Brand Card (homepage)
+```html
+<div class="brand-card animate-on-scroll" onclick="location.href='Manufacturer/{BRAND}/index.html'">
+  <img src="Manufacturer/{BRAND}/logo.png">
+  <div class="brand-card-info">{tagline}</div>
+</div>
+```
 
-### A. Navigation
-- Sticky header with glassmorphism effect.
-- Arnavi Machines logo on the left.
-- Centered links: Brands, Solutions, Service, About, Insights.
-- "Get a Quote" as a high-visibility Action Blue button.
+### Animation
+```css
+/* Cards are visible by default (progressive enhancement) */
+.animate-on-scroll { opacity: 1; transform: translateY(0); }
 
-### B. High-Impact Hero Section
-- Background: High-quality KIMLA Fiber Laser or 5-Axis CNC imagery.
-- Foreground: Large, bold typography.
-- Headline: "Precision. Innovation. European Excellence."
-- Dual CTAs: "View Machine Catalog" and "Professional Service".
+/* JS adds this to <body> after load, THEN cards animate in */
+body.js-animations .animate-on-scroll { opacity: 0; transform: translateY(30px); }
+body.js-animations .animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+```
 
-### C. Industrial Trust Bar (The "Big 5" Brands)
-- Grayscale logos of: **KIMLA** (Poland), **CASADEI-INDUSTRIA** (Italy), **REMA**, **HOUFEK**, **TWINGO**.
-- Highlight: "Authorized India Partner" tags for Kimla and Casadei.
-
-### D. Industry Vertical Showcase
-- Interactive blocks for:
-    - **Sheet Metal Processing** (Lasers, Waterjets)
-    - **Aerospace & Tech** (5-Axis Milling)
-    - **Furniture & Wood** (Edge Banders, Panel Saws, Sanders)
-
-### E. Global Service & Infrastructure
-- Map/Visual representing resident engineers across India.
-- Key Stats: 300+ Machines Support, 24/7 Remote Tech Support.
-
-### F. Machine Series Catalog
-- Filterable grid: Milling, Cutting, Woodworking.
-- Clean cards with high-res PNG silhouettes and "View Specs" modals.
-
-### G. Global Footer
-- Light grey background (`#F8F9FA`) or Dark Charcoal (`#1A1D21`) for high contrast anchor.
-- 4-column layout: Company, Services, Brand Partners, Newsletter.
-- Social links: LinkedIn (Primary), Instagram, Facebook.
-
-## 3. Technical Standards
-
-- **Responsive Design**: Mobile-first approach. All desktop layouts must gracefully stack for tablet and mobile.
-- **Performance**: Use compressed WebP images. Lazy load all assets below the fold.
-- **Animation**: Use CSS transitions for all hover states. Implement `ScrollReveal` for section entry animations.
-- **CSS Architecture**: Use `index.css` for global variables and `brand-layouts.css` for shared components.
-
-## 4. Implementation Rules
-
-1.  **Read RULES.md First**: At the start of every session or new machine-related task, read [RULES.md](file:///d:/Krishna/Arnavi%20Machines/Arnavi%20Website%20V2/RULES.md) to establish contextual boundaries.
-2.  **No Placeholders**: Always use `generate_image` or high-quality assets.
-3.  **KIMLA Focus**: Kimla is the flagship brand; its "Linear Drive Technology" should be a key technical callout.
-4.  **Modern Formats**: Use Semantic HTML5 tags.
-5.  **Accessibility**: Ensure contrast ratios meet WCAG AA standards.
+## File Responsibilities
+| File | Purpose |
+|------|---------|
+| `index.html` | Homepage — style, content, inline script all in one file |
+| `index.css` | Additional global CSS (not all styles; many are inline in index.html) |
+| `css/brand-layouts.css` | Shared layout for all manufacturer brand pages |
+| `css/modal-core.css` | Machine specs modal styling |
+| `js/machines-core.js` | All JS: modal, grid builder, nav, animations |
+| `js/machines-data.js` | Auto-generated from machines.json — DO NOT EDIT |

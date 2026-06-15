@@ -185,8 +185,8 @@ h1, h2, h3, h4 {
   padding-bottom: 0;
   background:
     linear-gradient(105deg, rgba(0,0,0,0.80) 0%, rgba(0,0,0,0.50) 100%),
-    url('images/hero-bg.jpg') center / cover no-repeat,
-    #0D0A09;
+    url('img/casadei_home_1776623181211.png') center / cover no-repeat,
+    #050505;
   position: relative;
   overflow: hidden;
 }

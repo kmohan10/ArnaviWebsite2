@@ -16,7 +16,7 @@
     <meta property="og:title" content="Arnavi Machines — European CNC Precision, Indian Expertise">
     <meta property="og:description"
         content="Exclusive Indian partner for Kimla, Houfek, Casadei-Industria & Fimal. 25+ years expertise in Fiber Laser, CNC Machining, and Sanding solutions.">
-    <meta property="og:image" content="https://www.arnavimachines.com/assets/img/kimla_extremecut_hero.png">
+    <meta property="og:image" content="https://www.arnavimachines.com/Manufacturer/KIMLA/img/kimla_extremecut_hero.png">
     <meta property="og:url" content="https://www.arnavimachines.com">
     <meta property="og:type" content="website">
 
@@ -25,7 +25,7 @@
     <meta name="twitter:title" content="Arnavi Machines — European CNC Precision, Indian Expertise">
     <meta name="twitter:description"
         content="Official Indian partner for Kimla, Houfek, Casadei-Industria, and Fimal. 25+ years of expertise.">
-    <meta name="twitter:image" content="https://www.arnavimachines.com/assets/img/kimla_extremecut_hero.png">
+    <meta name="twitter:image" content="https://www.arnavimachines.com/Manufacturer/KIMLA/img/kimla_extremecut_hero.png">
 
     <!-- JSON-LD Schema -->
     <script type="application/ld+json">
@@ -34,7 +34,7 @@
       "@type": "Organization",
       "name": "Arnavi Machines Pvt. Ltd.",
       "url": "https://www.arnavimachines.com",
-      "logo": "https://www.arnavimachines.com/assets/img/logo.png",
+      "logo": "https://www.arnavimachines.com/ARNAVI/logo.png",
       "sameAs": [
         "https://www.linkedin.com/company/arnavi-machines-pvt-ltd"
       ]
@@ -45,7 +45,7 @@
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
       "name": "Arnavi Machines Pvt. Ltd.",
-      "image": "https://www.arnavimachines.com/assets/img/logo.png",
+      "image": "https://www.arnavimachines.com/ARNAVI/logo.png",
       "@id": "https://www.arnavimachines.com",
       "url": "https://www.arnavimachines.com",
       "telephone": "+919886099002",
@@ -85,7 +85,7 @@
       "@context": "https://schema.org/",
       "@type": "Product",
       "name": "Kimla Fiber Laser Cutting Systems",
-      "image": "https://www.arnavimachines.com/assets/img/logo_kimla.png",
+      "image": "https://www.arnavimachines.com/Manufacturer/KIMLA/logo.png",
       "description": "High-speed Fiber Laser cutting systems with linear motors and extreme precision. Managed by Arnavi Machines in India.",
       "brand": {
         "@type": "Brand",
@@ -136,26 +136,31 @@
     }
     </script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="index.css?v=3.0">
+    <link rel="stylesheet" href="index.css?v=3.2">
     <style>
         :root {
-            --primary-blue: #1B5BA4;
-            --secondary-blue: #13447A;
-            --accent-blue: #E8A022; /* Keeping gold as a tiny accent for CTAs if needed, but primary is blue */
+            --primary-blue: #0D47A1;
+            --secondary-blue: #0A3D91;
+            --navy: #081521;
+            --navy2: #050E16;
+            --blue: #1976D2;
+            --blue-bright: #42A5F5;
+            --accent-blue: #FFC107;
             --white: #FFFFFF;
-            --off-white: #F0F7FF;
-            --gray-100: #EBF0F6;
-            --gray-400: #8A9BB0;
-            --gray-600: #4A5B72;
-            --gray-800: #2D2D2D;
-            --red: #C0392B;
-            --green: #1A7A4A;
+            --off-white: #F8FAFC;
+            --gray-100: #F1F5F9;
+            --gray-400: #94A3B8;
+            --gray-600: #475569;
+            --gray-800: #1A1A1A;
+            --gold: #FFC107;
+            --red: #D32F2F;
+            --green: #2E7D32;
             --font-display: 'Montserrat', sans-serif;
             --font-body: 'Inter', sans-serif;
             --nav-h: 84px;
             --radius: 8px;
-            --shadow: 0 4px 24px rgba(27, 91, 164, 0.1);
-            --shadow-lg: 0 12px 48px rgba(27, 91, 164, 0.15);
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 12px 48px rgba(0, 0, 0, 0.12);
         }
 
         *,
@@ -209,7 +214,7 @@
             padding: 0 32px;
             box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
             transition: background 0.3s;
-            border-bottom: 1px solid var(--gray-100);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
         }
 
         #navbar.scrolled {
@@ -237,7 +242,7 @@
         }
 
         .nav-logo-text span.subtext {
-            color: var(--text-secondary);
+            color: rgba(255,255,255,0.8);
             display: block;
             font-size: 12px;
             letter-spacing: 1px;
@@ -253,7 +258,7 @@
         }
 
         .nav-link {
-            color: var(--gray-800);
+            color: #475569;
             font-size: 14px;
             font-weight: 600;
             padding: 8px 14px;
@@ -262,6 +267,11 @@
             position: relative;
             cursor: pointer;
             white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-blue);
+            background: var(--gray-100);
         }
 
         .nav-link:hover,
@@ -350,6 +360,17 @@
             border-radius: 2px;
             transition: all 0.3s;
             display: block;
+        }
+
+        .pkg-pipeline.five-steps .pkg-step { min-width: 100px; }
+        .btn-gold {
+            background: #FFC107;
+            color: #1a1200;
+            border: 2px solid transparent;
+        }
+        .btn-gold:hover {
+            background: #e6a800;
+            transform: translateY(-2px);
         }
 
         @media (max-width: 900px) {
@@ -461,13 +482,36 @@
             color: var(--gray-600);
             margin-bottom: 48px;
             max-width: 620px;
-            line-height: 1.65;
+            line-height: 1.75;
         }
 
         .hero-actions {
             display: flex;
-            gap: 24px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 14px;
             margin-bottom: 80px;
+            width: fit-content;   /* shrink to row-1 width so Talk btn centres correctly */
+        }
+        .hero-actions-top {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        /* Centre "Talk to an Expert" under the two row-1 buttons */
+        .hero-actions > .btn-outline {
+            align-self: center;
+        }
+        /* Force identical height across all hero buttons regardless of tag type */
+        .hero-actions .btn,
+        .hero-actions .btn-solutions {
+            min-height: 54px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            line-height: 1;
         }
 
         .hero-stats {
@@ -623,6 +667,25 @@
                 padding: 20px;
             }
 
+            /* Trust Bar */
+            .trust-bar {
+                padding: 40px 0;
+            }
+            .trust-inner {
+                flex-direction: column;
+                gap: 32px;
+                text-align: center;
+            }
+            .trust-item {
+                border-right: none;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+                padding-bottom: 24px;
+                padding-right: 0;
+            }
+            .trust-item:last-child {
+                border-bottom: none;
+            }
+
             /* Finder Mobile Fix */
             .finder-steps {
                 grid-template-columns: 1fr;
@@ -662,7 +725,14 @@
             }
 
             .hero-actions {
+                align-items: stretch;
+            }
+            .hero-actions-top {
                 flex-direction: column;
+                width: 100%;
+            }
+            .hero-actions-top .btn-solutions-wrap,
+            .hero-actions-top .btn-solutions-wrap .btn-solutions {
                 width: 100%;
             }
 
@@ -702,6 +772,129 @@
             color: var(--white);
             text-transform: uppercase;
             letter-spacing: 1px;
+        }
+
+        .hero-stat-l {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .trust-bar {
+            background: #081521;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding: 80px 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .trust-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 40px;
+        }
+
+        .trust-item {
+            flex: 1;
+            padding-right: 40px;
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .trust-item:last-child {
+            border-right: none;
+        }
+
+        .trust-n {
+            font-family: var(--font-display);
+            font-size: 56px;
+            font-weight: 800;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+
+        .trust-l {
+            font-size: 15px;
+            color: #FFFFFF;
+            font-weight: 600;
+            line-height: 1.4;
+            opacity: 0.95;
+        }
+
+        /* BRAND GRID */
+        .brand-section {
+            padding: 80px 32px;
+            background: var(--white);
+        }
+
+        .brand-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .brand-card {
+            background: #F8FAFC;
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+            transition: all 0.15s ease-out;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 200px;
+            /* Keyboard Key Bevel */
+            border-top: 4px solid #FFFFFF;
+            border-left: 4px solid #FFFFFF;
+            border-right: 4px solid #CBD5E1;
+            border-bottom: 4px solid #94A3B8;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .brand-card:hover {
+            /* Pressed Key Effect */
+            border-top: 4px solid #CBD5E1;
+            border-left: 4px solid #CBD5E1;
+            border-right: 4px solid #FFFFFF;
+            border-bottom: 4px solid #FFFFFF;
+            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.1);
+            transform: translateY(4px);
+        }
+
+        .brand-card img {
+            height: 48px;
+            width: auto;
+            margin-bottom: 20px;
+            object-fit: contain;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .brand-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .brand-card-info {
+            font-size: 14px;
+            color: var(--gray-600);
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .brand-card-name {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-top: 12px;
+            text-transform: uppercase;
         }
 
         .finder-header p {
@@ -768,9 +961,9 @@
 
         .finder-result {
             padding: 32px 36px;
-            border-top: 3px solid var(--primary-blue);
+            border-top: 4px solid var(--gold);
             display: none;
-            background: var(--off-white);
+            background: var(--navy);
             flex: 1;
         }
 
@@ -885,7 +1078,7 @@
             border-radius: 8px;
             overflow: hidden;
             background: var(--white);
-            border: 1px solid var(--gray-100);
+            border: 3px outset var(--gray-100);
             box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
             transition: all 0.25s;
             cursor: pointer;
@@ -899,16 +1092,23 @@
         }
 
         .machine-card-img {
-            height: 200px;
+            height: 280px;
             overflow: hidden;
-            background: var(--gray-100);
+            background: #FFFFFF;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
         }
 
-        .machine-card-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.4s;
+        .machine-card-img img:not(.machine-card-logo) {
+            width: auto !important;
+            height: auto !important;
+            max-width: 100% !important;
+            max-height: 100% !important;
+            object-fit: contain !important;
+            transition: transform 0.3s ease;
         }
 
         .machine-card:hover .machine-card-img img {
@@ -1256,7 +1456,7 @@
         }
 
         .modal-cta-text {
-            color: rgba(255, 255, 255, 0.7);
+            color: rgba(255, 255, 255, 0.95);
             font-size: 14px;
         }
 
@@ -1900,345 +2100,6 @@
             }
         }
 
-        /* ─── AI CHATBOT ─── */
-        #chat-btn {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            z-index: 1000;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: var(--navy);
-            color: var(--white);
-            border: 2px solid var(--gold);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 26px;
-            cursor: pointer;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-            transition: all 0.2s;
-        }
-
-        /* ─── FLOATING WHATSAPP ─── */
-        .whatsapp-float {
-            position: fixed;
-            bottom: 104px;
-            right: 24px;
-            z-index: 1000;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: #25D366;
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 32px;
-            cursor: pointer;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-            transition: all 0.2s;
-            text-decoration: none;
-        }
-
-        .whatsapp-float:hover {
-            transform: scale(1.08);
-            background: #1DAA54;
-        }
-
-        .whatsapp-float svg {
-            width: 34px;
-            height: 34px;
-            fill: currentColor;
-        }
-
-        #chat-window {
-            position: fixed;
-            bottom: 96px;
-            right: 24px;
-            z-index: 900;
-            width: 380px;
-            max-height: 560px;
-            background: var(--white);
-            border-radius: 12px;
-            box-shadow: var(--shadow-lg);
-            border: 1px solid var(--gray-100);
-            display: none;
-            flex-direction: column;
-            overflow: hidden;
-        }
-
-        #chat-window.open {
-            display: flex;
-        }
-
-        .chat-header {
-            background: var(--navy);
-            padding: 16px 20px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .chat-header-avatar {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background: var(--gold);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            flex-shrink: 0;
-        }
-
-        .chat-header-info {
-            flex: 1;
-        }
-
-        .chat-header-info strong {
-            color: var(--white);
-            font-family: var(--font-display);
-            font-size: 16px;
-            font-weight: 700;
-            display: block;
-        }
-
-        .chat-header-info span {
-            color: rgba(255, 255, 255, 0.55);
-            font-size: 11px;
-        }
-
-        .chat-header-close {
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 20px;
-            cursor: pointer;
-            padding: 4px;
-        }
-
-        .chat-header-close:hover {
-            color: var(--white);
-        }
-
-        .chat-messages {
-            flex: 1;
-            overflow-y: auto;
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            min-height: 0;
-        }
-
-        .chat-msg {
-            max-width: 85%;
-        }
-
-        .chat-msg.bot {
-            align-self: flex-start;
-        }
-
-        .chat-msg.user {
-            align-self: flex-end;
-        }
-
-        .chat-bubble {
-            padding: 10px 14px;
-            border-radius: 12px;
-            font-size: 13px;
-            line-height: 1.6;
-        }
-
-        .chat-msg.bot .chat-bubble {
-            background: var(--off-white);
-            color: var(--gray-800);
-            border-bottom-left-radius: 4px;
-        }
-
-        .chat-msg.user .chat-bubble {
-            background: var(--navy);
-            color: var(--white);
-            border-bottom-right-radius: 4px;
-        }
-
-        .chat-bubble a {
-            color: var(--blue);
-            text-decoration: underline;
-        }
-
-        .chat-msg.bot .chat-bubble a {
-            color: var(--blue);
-        }
-
-        .chat-typing {
-            display: none;
-            align-items: center;
-            gap: 4px;
-            padding: 10px 14px;
-            background: var(--off-white);
-            border-radius: 12px;
-            border-bottom-left-radius: 4px;
-            align-self: flex-start;
-        }
-
-        .chat-typing.show {
-            display: flex;
-        }
-
-        .typing-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--gray-400);
-            animation: typing 1s infinite;
-        }
-
-        .typing-dot:nth-child(2) {
-            animation-delay: 0.2s;
-        }
-
-        .typing-dot:nth-child(3) {
-            animation-delay: 0.4s;
-        }
-
-        @keyframes typing {
-
-            0%,
-            60%,
-            100% {
-                opacity: 0.3;
-                transform: translateY(0);
-            }
-
-            30% {
-                opacity: 1;
-                transform: translateY(-4px);
-            }
-        }
-
-        .chat-lead-form {
-            background: var(--off-white);
-            border-radius: 8px;
-            padding: 12px;
-            margin: 4px 0;
-        }
-
-        .chat-lead-form p {
-            font-size: 12px;
-            color: var(--gray-600);
-            margin-bottom: 10px;
-        }
-
-        .chat-lead-form input {
-            width: 100%;
-            padding: 8px 12px;
-            border: 1.5px solid var(--gray-100);
-            border-radius: var(--radius);
-            font-size: 13px;
-            margin-bottom: 8px;
-            font-family: var(--font-body);
-        }
-
-        .chat-lead-form input:focus {
-            outline: none;
-            border-color: var(--blue);
-        }
-
-        .chat-lead-form button {
-            width: 100%;
-            padding: 9px;
-            background: var(--navy);
-            color: var(--white);
-            border-radius: var(--radius);
-            font-family: var(--font-display);
-            font-size: 14px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            cursor: pointer;
-            border: none;
-        }
-
-        .chat-quick-btns {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 8px;
-        }
-
-        .chat-quick-btn {
-            padding: 5px 12px;
-            border-radius: 16px;
-            border: 1.5px solid var(--blue);
-            color: var(--blue);
-            font-size: 12px;
-            font-weight: 600;
-            background: transparent;
-            cursor: pointer;
-            transition: all 0.15s;
-        }
-
-        .chat-quick-btn:hover {
-            background: var(--blue);
-            color: var(--white);
-        }
-
-        .chat-input-area {
-            padding: 12px 16px;
-            border-top: 1px solid var(--gray-100);
-            display: flex;
-            gap: 8px;
-        }
-
-        .chat-input {
-            flex: 1;
-            padding: 9px 14px;
-            border: 1.5px solid var(--gray-100);
-            border-radius: 20px;
-            font-family: var(--font-body);
-            font-size: 13px;
-            color: var(--gray-800);
-        }
-
-        .chat-input:focus {
-            outline: none;
-            border-color: var(--blue);
-        }
-
-        .chat-send {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: var(--navy);
-            color: var(--white);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: none;
-            cursor: pointer;
-            font-size: 16px;
-            flex-shrink: 0;
-            transition: background 0.2s;
-        }
-
-        .chat-send:hover {
-            background: var(--blue);
-        }
-
-        .chat-disclaimer {
-            font-size: 10px;
-            color: var(--gray-400);
-            text-align: center;
-            padding: 0 16px 8px;
-        }
-
-        @media (max-width: 420px) {
-            #chat-window {
-                width: calc(100vw - 32px);
-                right: 16px;
-                bottom: 90px;
-            }
-        }
 
         /* ─── FOOTER ─── */
         footer {
@@ -2349,13 +2210,18 @@
         }
 
         .animate-on-scroll {
-            opacity: 0;
-            transform: translateY(30px);
+            opacity: 1;
+            transform: translateY(0);
             transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
             will-change: opacity, transform;
         }
 
-        .animate-on-scroll.visible {
+        body.js-animations .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        body.js-animations .animate-on-scroll.visible {
             opacity: 1;
             transform: translateY(0);
         }
@@ -2758,6 +2624,383 @@
                 transform: translateX(-50%) translateY(0);
             }
         }
+        /* ── End-to-End Solutions dropdown button ───────────────────── */
+        .btn-solutions-wrap {
+            position: relative;
+            display: inline-block;
+        }
+        .btn-solutions {
+            background: #1b5e20;
+            color: #fff;
+            border: 2px solid #2e7d32;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            /* Match <a class="btn"> font rendering — browser resets button font */
+            font-size: 1rem;
+            line-height: 1.2;
+        }
+        .btn-solutions:hover {
+            background: #2e7d32;
+            border-color: #43a047;
+        }
+        .btn-solutions .arrow {
+            font-size: 11px;
+            transition: transform 0.2s;
+            display: inline-block;
+        }
+        .btn-solutions.open .arrow {
+            transform: rotate(180deg);
+        }
+        .solutions-dropdown {
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 0;
+            min-width: 220px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+            border: 1px solid rgba(0,0,0,0.08);
+            overflow: hidden;
+            display: none;
+            z-index: 200;
+        }
+        .solutions-dropdown.show { display: block; }
+        .solutions-dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--gray-800);
+            cursor: pointer;
+            transition: background 0.15s;
+            border-bottom: 1px solid var(--gray-100);
+            text-decoration: none;
+        }
+        .solutions-dropdown-item:last-child { border-bottom: none; }
+        .solutions-dropdown-item:hover { background: var(--gray-100); }
+        .solutions-dropdown-item .sol-icon {
+            font-size: 22px;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .sol-wood .sol-icon { background: #f1f8e9; }
+        .sol-metal .sol-icon { background: #e3f2fd; }
+        .solutions-dropdown-item .sol-text { display: flex; flex-direction: column; }
+        .solutions-dropdown-item .sol-title { font-size: 14px; font-weight: 700; color: var(--navy); }
+        .solutions-dropdown-item .sol-sub   { font-size: 11px; color: var(--gray-400); font-weight: 400; margin-top: 1px; }
+        .sol-metal { opacity: 0.55; cursor: default; pointer-events: none; }
+        .sol-metal .sol-sub::after { content: ' — Coming Soon'; }
+
+        @media (max-width: 640px) {
+            .solutions-dropdown { left: 50%; transform: translateX(-50%); min-width: 200px; }
+        }
+
+        /* ── Finder mode tabs ───────────────────────────────────────── */
+        .finder-mode-tabs {
+            display: flex;
+            gap: 6px;
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+        .finder-mode-btn {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 18px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            border-radius: 8px;
+            border: 2px solid rgba(255,255,255,0.25);
+            background: transparent;
+            color: rgba(255,255,255,0.65);
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .finder-mode-btn:hover {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+        .finder-mode-btn.active {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--navy);
+        }
+
+        /* ── Package pipeline pane ───────────────────────────────────── */
+        .finder-pane { display: block; }
+        .finder-pane.hidden { display: none; }
+
+        .pkg-grid {
+            padding: 32px 36px;
+            display: grid;
+            grid-template-columns: 1fr 260px;
+            gap: 20px;
+            background: var(--navy2);
+        }
+
+        /* Main package card */
+        .pkg-card {
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid rgba(0,0,0,0.10);
+            overflow: hidden;
+        }
+        .pkg-card-header {
+            padding: 22px 28px 18px;
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+        }
+        .pkg-badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: rgba(161,100,46,0.14);
+            color: #7A4520;
+            border: 1px solid rgba(161,100,46,0.40);
+            margin-bottom: 10px;
+        }
+        .pkg-badge.metal {
+            background: rgba(100,181,246,0.12);
+            color: #64b5f6;
+            border-color: rgba(100,181,246,0.3);
+        }
+        .pkg-card-header h3 {
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 800;
+            color: #081521;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+        .pkg-card-header p {
+            color: #4A5B72;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Pipeline flow */
+        .pkg-pipeline {
+            display: flex;
+            align-items: flex-start;
+            padding: 24px 28px;
+            gap: 0;
+            overflow-x: auto;
+        }
+        .pkg-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-width: 120px;
+            flex: 1;
+        }
+        .pkg-step-img {
+            width: 96px;
+            height: 86px;
+            object-fit: contain;
+            border-radius: 8px;
+            background: rgba(0,0,0,0.04);
+            padding: 6px;
+            margin-bottom: 10px;
+        }
+        .pkg-step-video {
+            object-fit: cover;
+            padding: 0;
+            background: #000;
+            cursor: pointer;
+        }
+
+        /* Video lightbox modal */
+        .video-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.88);
+            z-index: 4000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+        .video-modal-overlay.open { display: flex; }
+        .video-modal-box {
+            position: relative;
+            max-width: min(900px, 92vw);
+            width: 100%;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 24px 80px rgba(0,0,0,0.7);
+            background: #000;
+        }
+        .video-modal-player {
+            width: 100%;
+            max-height: 80vh;
+            display: block;
+        }
+        .video-modal-close {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.55);
+            border: 1px solid rgba(255,255,255,0.25);
+            color: #fff;
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            z-index: 1;
+        }
+        .video-modal-close:hover { background: rgba(255,255,255,0.2); }
+        .pkg-step-num {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #c17f24;
+            margin-bottom: 4px;
+        }
+        .pkg-step-process {
+            font-size: 12px;
+            font-weight: 700;
+            color: #081521;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 3px;
+        }
+        .pkg-step-brand {
+            font-size: 11px;
+            color: #5a6a7e;
+            margin-bottom: 2px;
+        }
+        .pkg-step-model {
+            font-size: 11px;
+            font-weight: 600;
+            color: #1B5BA4;
+        }
+        .pkg-connector {
+            flex-shrink: 0;
+            width: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 28px;
+            color: #c17f24;
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        .pkg-card-footer {
+            padding: 16px 28px 22px;
+            border-top: 1px solid rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .pkg-use {
+            font-size: 13px;
+            color: #4A5B72;
+            font-style: italic;
+        }
+        .pkg-use strong {
+            color: #081521;
+            font-style: normal;
+        }
+        .pkg-actions {
+            display: flex;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        /* Coming-soon sidebar card */
+        .pkg-coming-soon {
+            background: var(--navy);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.06);
+            padding: 28px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            opacity: 0.55;
+            grid-row: 1 / 3;
+            grid-column: 2;
+        }
+        .pkg-coming-soon h3 {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--white);
+            text-transform: uppercase;
+        }
+        .pkg-coming-soon p {
+            font-size: 13px;
+            color: var(--gray-400);
+            line-height: 1.6;
+        }
+        .pkg-soon-tag {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.06);
+            color: var(--gray-400);
+            border: 1px solid rgba(255,255,255,0.1);
+            width: fit-content;
+        }
+        .pkg-soon-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .pkg-soon-list li {
+            font-size: 12px;
+            color: var(--gray-400);
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .pkg-soon-list li::before {
+            content: '○';
+            color: var(--gray-400);
+            font-size: 10px;
+        }
+
+        @media (max-width: 900px) {
+            .pkg-grid {
+                grid-template-columns: 1fr;
+                padding: 20px 16px;
+            }
+            .pkg-pipeline { padding: 16px; gap: 0; }
+            .pkg-step { min-width: 90px; }
+            .finder-mode-tabs { margin-left: 0; }
+            .finder-header { flex-wrap: wrap; }
+        }
+
     </style>
 </head>
 
@@ -2768,7 +3011,7 @@
 
     <!-- NAV -->
     <nav id="navbar">
-        <a href="#" class="nav-logo" onclick="showSection('home')">
+        <a href="#" class="nav-logo" onclick="navScrollTo('hero'); return false;">
             <div class="nav-logo-text">ARNAVI<span class="dot"></span><span class="subtext">Machines Pvt. Ltd.</span>
             </div>
         </a>
@@ -2788,17 +3031,19 @@
                             (Kimla)</a>
                         <a class="nav-dropdown-item" onclick="openMachineModal('waterjet'); closeMenu()">Waterjet Cutter
                             (Kimla)</a>
-                        <a class="nav-dropdown-item" onclick="openMachineModal('router'); closeMenu()">Industrial CNC
+                        <a class="nav-dropdown-item" onclick="openMachineModal('milling_router'); closeMenu()">Industrial CNC
                             Router
                             (Kimla)</a>
                         <a class="nav-dropdown-item" onclick="openMachineModal('cutter'); closeMenu()">CNC Cutter
                             (Kimla)</a>
-                        <a class="nav-dropdown-item" onclick="openMachineModal('houfek'); closeMenu()">Sanding Systems
+                        <a class="nav-dropdown-item" onclick="openMachineModal('buldog9'); closeMenu()">Sanding Systems
                             (Houfek)</a>
-                        <a class="nav-dropdown-item" onclick="openMachineModal('casadei'); closeMenu()">Edge Banding
+                        <a class="nav-dropdown-item" onclick="openMachineModal('kronos'); closeMenu()">Edge Banding
                             (Casadei)</a>
-                        <a class="nav-dropdown-item" onclick="openMachineModal('fimal'); closeMenu()">Panel Saws
-                            (Fimal)</a>
+                        <a class="nav-dropdown-item" onclick="openMachineModal('fimal_concept'); closeMenu()">Panel Saws (Fimal)</a>
+                        <a class="nav-dropdown-item" onclick="location.href='Manufacturer/ITALPRESSE/index.html'; closeMenu()">Pressing Solutions (Italpresse)</a>
+                        <a class="nav-dropdown-item" onclick="location.href='Manufacturer/PUTSCH_MENICONI/index.html'; closeMenu()">Vertical Panel Saws (Putsch)</a>
+                        <a class="nav-dropdown-item" onclick="location.href='Manufacturer/VITAP/index.html'; closeMenu()">Boring Systems (Vitap)</a>
                     </div>
                 </div>
             </div>
@@ -2816,47 +3061,116 @@
             <div class="hero-content">
                 <div class="hero-tag">EUROPEAN PRECISION · INDIAN EXPERTISE</div>
                 <h1 class="hero-h1">The Right Machine.<br>For Your <em>Application.</em></h1>
-                <p class="hero-sub">Exclusive Indian sales and service partner for Kimla, Houfek, Casadei-Industria and Fimal. 25+ years of CNC expertise. 300+ machines installed.</p>
+                <p class="hero-sub">Exclusive Indian sales and service partner for Kimla, Houfek, Casadei-Industria, Fimal, Italpresse, Putsch Meniconi and Vitap. 25+ years of CNC expertise. 300+ machines installed.</p>
                 <div class="hero-actions">
-                    <a class="btn btn-primary" onclick="navScrollTo('finder')">Find Your Machine ↓</a>
+                    <div class="hero-actions-top">
+                    <a class="btn btn-primary" onclick="goToByProcess()">Find Your Machine ↓</a>
+
+                    <div class="btn-solutions-wrap" id="solutions-wrap">
+                        <button class="btn btn-solutions" id="btn-solutions"
+                            onclick="toggleSolutionsDropdown(event)">
+                            End to End Solutions <span class="arrow">▾</span>
+                        </button>
+                        <div class="solutions-dropdown" id="solutions-dropdown">
+                            <div class="solutions-dropdown-item sol-wood"
+                                onclick="goToProductionLines('wood')">
+                                <div class="sol-icon">🪵</div>
+                                <div class="sol-text">
+                                    <span class="sol-title">For Wood Work</span>
+                                    <span class="sol-sub">Panel, furniture & joinery lines</span>
+                                </div>
+                            </div>
+                            <div class="solutions-dropdown-item sol-metal">
+                                <div class="sol-icon">⚙️</div>
+                                <div class="sol-text">
+                                    <span class="sol-title">For Metal Work</span>
+                                    <span class="sol-sub">Sheet metal & machining lines</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div><!-- /hero-actions-top -->
+
                     <a class="btn btn-outline" onclick="navScrollTo('contact')">Talk to an Expert Today</a>
-                </div>
-                <div class="hero-stats">
-                    <div class="hero-stat">
-                        <div class="hero-stat-n">300+</div>
-                        <div class="hero-stat-l">Machines Installed</div>
-                    </div>
-                    <div class="hero-stat">
-                        <div class="hero-stat-n">25+</div>
-                        <div class="hero-stat-l">Years Experience</div>
-                    </div>
-                    <div class="hero-stat">
-                        <div class="hero-stat-n">70+</div>
-                        <div class="hero-stat-l">Cities Served</div>
-                    </div>
-                    <div class="hero-stat">
-                        <div class="hero-stat-n">4</div>
-                        <div class="hero-stat-l">European Brands</div>
-                    </div>
                 </div>
             </div>
             <div class="hero-image-side">
                 <div class="hero-image-card">
-                    <img class="hero-machine-img" src="assets/img/kimla_extremecut_hero.png" alt="Kimla ExtremeCut">
+                    <img class="hero-machine-img" src="Manufacturer/KIMLA/img/kimla_extremecut_hero.png" alt="Kimla ExtremeCut">
                 </div>
-                <div class="hero-brands">
-                    <div class="hero-brand-pill" onclick="location.href='kimla.html'" style="cursor: pointer;">
-                        <img src="assets/img/logo_kimla.png" alt="Kimla"> <span>— Laser, 5-Axis, Waterjet, CNC</span>
-                    </div>
-                    <div class="hero-brand-pill" onclick="location.href='houfek.html'" style="cursor: pointer;">
-                        <img src="assets/img/logo_houfek.png" alt="Houfek"> <span>— Industrial Sanding Systems</span>
-                    </div>
-                    <div class="hero-brand-pill" onclick="location.href='casadei.html'" style="cursor: pointer;">
-                        <img src="assets/img/logo_casadei.png" alt="Casadei"> <span>— Edge Banding</span>
-                    </div>
-                    <div class="hero-brand-pill" onclick="location.href='fimal.html'" style="cursor: pointer;">
-                        <img src="assets/img/logo_fimal.png" alt="Fimal" class="logo-fimal"> <span>— Panel Saws</span>
-                    </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST BAR -->
+    <section class="trust-bar">
+        <div class="trust-inner">
+            <div class="trust-item animate-on-scroll">
+                <div class="trust-n">300+</div>
+                <div class="trust-l">Machines Installed Across India</div>
+            </div>
+            <div class="trust-item animate-on-scroll">
+                <div class="trust-n">25+</div>
+                <div class="trust-l">Years of Technical CNC Expertise</div>
+            </div>
+            <div class="trust-item animate-on-scroll">
+                <div class="trust-n">70+</div>
+                <div class="trust-l">Industrial Cities Served</div>
+            </div>
+            <div class="trust-item animate-on-scroll">
+                <div class="trust-n">24/7</div>
+                <div class="trust-l">Technical Service Support</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GLOBAL PARTNERS -->
+    <section class="brand-section">
+        <div class="section-inner">
+            <div class="section-label text-center">World-Class Partners</div>
+            <h2 class="section-h2 text-center" style="margin-bottom: 60px;">Precision Engineering from Europe to India</h2>
+            
+            <div class="brand-grid">
+                <!-- KIMLA -->
+                <div class="brand-card animate-on-scroll" onclick="location.href='Manufacturer/KIMLA/index.html'">
+                    <img src="Manufacturer/KIMLA/logo.png" alt="Kimla">
+                    <div class="brand-card-info">Fiber Laser, 5-Axis CNC, Waterjet & Routers</div>
+                </div>
+
+                <!-- HOUFEK -->
+                <div class="brand-card animate-on-scroll" onclick="location.href='Manufacturer/HOUFEK/index.html'">
+                    <img src="Manufacturer/HOUFEK/logo.png" alt="Houfek">
+                    <div class="brand-card-info">Industrial Wide Belt & Edge Sanding Systems</div>
+                </div>
+
+                <!-- CASADEI -->
+                <div class="brand-card animate-on-scroll" onclick="location.href='Manufacturer/CASADEI_INDUSTRIA/index.html'">
+                    <img src="Manufacturer/CASADEI_INDUSTRIA/logo.png" alt="Casadei">
+                    <div class="brand-card-info">High-Performance Automatic Edge Banding</div>
+                </div>
+
+                <!-- FIMAL -->
+                <div class="brand-card animate-on-scroll" onclick="location.href='Manufacturer/FIMAL/index.html'">
+                    <img src="Manufacturer/FIMAL/logo.png" alt="Fimal">
+                    <div class="brand-card-info">Precision Panel Saws & Concept Saws</div>
+                </div>
+
+                <!-- ITALPRESSE -->
+                <div class="brand-card animate-on-scroll" onclick="location.href='Manufacturer/ITALPRESSE/index.html'">
+                    <img src="Manufacturer/ITALPRESSE/logo.png" alt="Italpresse">
+                    <div class="brand-card-info">Hydraulic & Membrane Pressing Solutions</div>
+                </div>
+
+                <!-- PUTSCH -->
+                <div class="brand-card animate-on-scroll" onclick="location.href='Manufacturer/PUTSCH_MENICONI/index.html'">
+                    <img src="Manufacturer/PUTSCH_MENICONI/logo.png" alt="Putsch Meniconi">
+                    <div class="brand-card-info">Vertical Panel Saws & Glass Cutting</div>
+                </div>
+
+                <!-- VITAP -->
+                <div class="brand-card animate-on-scroll" onclick="location.href='Manufacturer/VITAP/index.html'">
+                    <img src="Manufacturer/VITAP/logo.png" alt="Vitap">
+                    <div class="brand-card-info">Precision Boring & CNC Woodworking</div>
                 </div>
             </div>
         </div>
@@ -2866,9 +3180,22 @@
     <section id="finder">
         <div class="finder-header">
             <span class="finder-header-icon">🎯</span>
-            <h2>Find the Right Machine in 3 Steps</h2>
-            <p>Answer 3 quick questions → we show you the right machine</p>
+            <h2>Find the Right Machine</h2>
+            <div class="finder-mode-tabs">
+                <button class="finder-mode-btn active" id="tab-btn-machine"
+                    onclick="switchFinderMode('machine')">
+                    📦 By Process
+                </button>
+                <button class="finder-mode-btn" id="tab-btn-lines"
+                    onclick="switchFinderMode('lines')">
+                    🏭 Production Lines
+                </button>
+            </div>
+            <p id="finder-header-sub">Answer 3 quick questions → we show you the right machine</p>
         </div>
+
+        <!-- ── Pane 1: individual machine finder (existing) ── -->
+        <div class="finder-pane" id="pane-machine">
         <div class="finder-steps">
             <div class="finder-step">
                 <div class="finder-step-n">Step 1 — What material do you work with?</div>
@@ -2926,6 +3253,162 @@
                 <img id="finder-result-img" src="" alt="Recommended Machine">
             </div>
         </div>
+        </div><!-- /pane-machine -->
+
+        <!-- ── Pane 2: complete production lines ── -->
+        <div class="finder-pane hidden" id="pane-lines">
+            <div class="pkg-grid">
+
+                <!-- Wood Panel Processing Line -->
+                <div class="pkg-card">
+                    <div class="pkg-card-header">
+                        <div class="pkg-badge">🪵 WOOD</div>
+                        <h3>Panel Processing Line</h3>
+                        <p>Complete 4-machine sequence for panel-based furniture, modular kitchens and interior fit-out — from raw board to finished panel.</p>
+                    </div>
+                    <div class="pkg-pipeline">
+                        <div class="pkg-step">
+                            <video class="pkg-step-img pkg-step-video" autoplay muted loop playsinline onclick="openVideoModal(this)" title="Click to watch full video">
+                                <source src="Manufacturer/ITALPRESSE/img/italpresse_hotpress.mp4" type="video/mp4">
+                            </video>
+                            <div class="pkg-step-num">STEP 01</div>
+                            <div class="pkg-step-process">Hot Press</div>
+                            <div class="pkg-step-brand">Italpresse</div>
+                            <div class="pkg-step-model">XL Series</div>
+                        </div>
+                        <div class="pkg-connector">→</div>
+                        <div class="pkg-step">
+                            <video class="pkg-step-img pkg-step-video" autoplay muted loop playsinline onclick="openVideoModal(this)" title="Click to watch full video">
+                                <source src="Manufacturer/FIMAL/img/TableSaw.mp4" type="video/mp4">
+                            </video>
+                            <div class="pkg-step-num">STEP 02</div>
+                            <div class="pkg-step-process">Panel Saw</div>
+                            <div class="pkg-step-brand">Fimal</div>
+                            <div class="pkg-step-model">P350 Series</div>
+                        </div>
+                        <div class="pkg-connector">→</div>
+                        <div class="pkg-step">
+                            <video class="pkg-step-img pkg-step-video" autoplay muted loop playsinline onclick="openVideoModal(this)" title="Click to watch full video">
+                                <source src="Manufacturer/CASADEI_INDUSTRIA/img/EdgeBender E550.mp4" type="video/mp4">
+                            </video>
+                            <div class="pkg-step-num">STEP 03</div>
+                            <div class="pkg-step-process">Edge Bander</div>
+                            <div class="pkg-step-brand">Casadei Industria</div>
+                            <div class="pkg-step-model">E550 Series</div>
+                        </div>
+                        <div class="pkg-connector">→</div>
+                        <div class="pkg-step">
+                            <video class="pkg-step-img pkg-step-video" autoplay muted loop playsinline onclick="openVideoModal(this)" title="Click to watch full video">
+                                <source src="Manufacturer/VITAP/img/CNC Boring machine_2.mp4" type="video/mp4">
+                            </video>
+                            <div class="pkg-step-num">STEP 04</div>
+                            <div class="pkg-step-process">CNC Boring</div>
+                            <div class="pkg-step-brand">Vitap</div>
+                            <div class="pkg-step-model">KAIROS</div>
+                        </div>
+                    </div>
+                    <div class="pkg-card-footer">
+                        <p class="pkg-use"><strong>Ideal for:</strong> Furniture manufacturing · Modular kitchens · Interior panels · Board-on-board assembly</p>
+                        <div class="pkg-actions">
+                            <button class="btn btn-gold btn-sm" onclick="navScrollTo('contact')">Get a Quote for Full Line →</button>
+                            <button class="btn btn-outline btn-sm"
+                                style="border-color:#1B5BA4;color:#1B5BA4"
+                                onclick="navScrollTo('contact')">Talk to an Expert</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Solid Wood Processing Line -->
+                <div class="pkg-card">
+                    <div class="pkg-card-header">
+                        <div class="pkg-badge">&#127795; WOOD</div>
+                        <h3>Solid Wood Processing Line</h3>
+                        <p>Complete 5-machine sequence for solid wood furniture, joinery, doors &amp; windows &mdash; from rough-sawn timber to precision-finished surface.</p>
+                    </div>
+                    <div class="pkg-pipeline five-steps">
+                        <div class="pkg-step">
+                            <img class="pkg-step-img"
+                                src="Manufacturer/HOUFEK/img/houfek_surface_planar.png"
+                                onerror="this.onerror=null;this.style.opacity='0.35';this.src='Manufacturer/HOUFEK/img/logo_houfek.png'"
+                                alt="Surface Planar">
+                            <div class="pkg-step-num">STEP 01</div>
+                            <div class="pkg-step-process">Surface Planar</div>
+                            <div class="pkg-step-brand">Houfek</div>
+                            <div class="pkg-step-model">R Series</div>
+                        </div>
+                        <div class="pkg-connector">&#8594;</div>
+                        <div class="pkg-step">
+                            <img class="pkg-step-img"
+                                src="Manufacturer/HOUFEK/img/houfek_thicknesser.png"
+                                onerror="this.onerror=null;this.style.opacity='0.35';this.src='Manufacturer/HOUFEK/img/logo_houfek.png'"
+                                alt="Thicknesser">
+                            <div class="pkg-step-num">STEP 02</div>
+                            <div class="pkg-step-process">Thicknesser</div>
+                            <div class="pkg-step-brand">Houfek</div>
+                            <div class="pkg-step-model">A Series</div>
+                        </div>
+                        <div class="pkg-connector">&#8594;</div>
+                        <div class="pkg-step">
+                            <img class="pkg-step-img"
+                                src="Manufacturer/HOUFEK/img/houfek_spindle_moulder.png"
+                                onerror="this.onerror=null;this.style.opacity='0.35';this.src='Manufacturer/HOUFEK/img/logo_houfek.png'"
+                                alt="Spindle Moulder">
+                            <div class="pkg-step-num">STEP 03</div>
+                            <div class="pkg-step-process">Spindle Moulder</div>
+                            <div class="pkg-step-brand">Houfek</div>
+                            <div class="pkg-step-model">F 250 Series</div>
+                        </div>
+                        <div class="pkg-connector">&#8594;</div>
+                        <div class="pkg-step">
+                            <img class="pkg-step-img"
+                                src="Manufacturer/HOUFEK/img/houfek_brushing_machine.png"
+                                onerror="this.onerror=null;this.style.opacity='0.35';this.src='Manufacturer/HOUFEK/img/logo_houfek.png'"
+                                alt="Brushing Machine">
+                            <div class="pkg-step-num">STEP 04</div>
+                            <div class="pkg-step-process">Brushing Machine</div>
+                            <div class="pkg-step-brand">Houfek</div>
+                            <div class="pkg-step-model">Twingo Series</div>
+                        </div>
+                        <div class="pkg-connector">&#8594;</div>
+                        <div class="pkg-step">
+                            <img class="pkg-step-img"
+                                src="Manufacturer/HOUFEK/img/houfek_wide_belt_sander_buldog5.png"
+                                onerror="this.onerror=null;this.src='Manufacturer/HOUFEK/img/houfek_wide_belt_sander_premium_1776623455272.png'"
+                                alt="Wide Belt Sander">
+                            <div class="pkg-step-num">STEP 05</div>
+                            <div class="pkg-step-process">Wide Belt Sander</div>
+                            <div class="pkg-step-brand">Houfek</div>
+                            <div class="pkg-step-model">Buldog 5 Series</div>
+                        </div>
+                    </div>
+                    <div class="pkg-card-footer">
+                        <p class="pkg-use"><strong>Ideal for:</strong> Solid wood furniture &middot; Doors &amp; windows &middot; Joinery &amp; staircases &middot; Flooring &amp; panelling</p>
+                        <div class="pkg-actions">
+                            <button class="btn btn-gold btn-sm" onclick="navScrollTo('contact')">Get a Quote for Full Line &#8594;</button>
+                            <button class="btn btn-outline btn-sm"
+                                style="border-color:#1B5BA4;color:#1B5BA4"
+                                onclick="navScrollTo('contact')">Talk to an Expert</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coming soon sidebar -->
+                <div class="pkg-coming-soon">
+                    <div class="pkg-badge metal">⚙️ METAL</div>
+                    <h3>Metal Processing Lines</h3>
+                    <div class="pkg-soon-tag">COMING SOON</div>
+                    <p>Curated machine sequences for sheet metal, structural steel and precision machining workshops.</p>
+                    <ul class="pkg-soon-list">
+                        <li>Sheet Metal Fabrication Line</li>
+                        <li>Precision CNC Machining Line</li>
+                        <li>Laser + Bending + Forming Line</li>
+                    </ul>
+                    <button class="btn btn-outline btn-sm" style="border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.4);margin-top:8px;cursor:default" disabled>Notify Me When Available</button>
+                </div>
+
+            </div>
+        </div><!-- /pane-lines -->
+
     </section>
     <!-- INDUSTRIES WE SERVE -->
     <section id="industries" class="section section-dark" style="background:#081521; padding-bottom: 40px;">
@@ -2935,7 +3418,7 @@
             <div class="industry-grid">
                 <div class="industry-card animate-on-scroll">
                     <div class="industry-img">
-                        <img src="assets/img/kimla_5axis_cnc_premium_1776623368822.png" alt="Aerospace">
+                        <img src="Manufacturer/KIMLA/img/kimla_5axis_cnc_premium_1776623368822.png" alt="Aerospace">
                         <div class="industry-overlay"></div>
                     </div>
                     <div class="industry-content">
@@ -2951,7 +3434,7 @@
                 </div>
                 <div class="industry-card animate-on-scroll">
                     <div class="industry-img">
-                        <img src="assets/img/kimla_fiber_laser_premium_1776623353498.png" alt="Sheet Metal">
+                        <img src="Manufacturer/KIMLA/img/kimla_fiber_laser_premium_1776623353498.png" alt="Sheet Metal">
                         <div class="industry-overlay"></div>
                     </div>
                     <div class="industry-content">
@@ -2967,7 +3450,7 @@
                 </div>
                 <div class="industry-card animate-on-scroll">
                     <div class="industry-img">
-                        <img src="assets/img/casadei_woodworking_workshop_premium_1776623585358.png" alt="Furniture">
+                        <img src="Manufacturer/CASADEI_INDUSTRIA/img/casadei_woodworking_workshop_premium_1776623585358.png" alt="Furniture">
                         <div class="industry-overlay"></div>
                     </div>
                     <div class="industry-content">
@@ -2983,7 +3466,7 @@
                 </div>
                 <div class="industry-card animate-on-scroll">
                     <div class="industry-img">
-                        <img src="assets/img/houfek_maxx5_cnc_premium_1776623471982.png" alt="Automotive">
+                        <img src="Manufacturer/HOUFEK/img/houfek_maxx5_cnc_premium_1776623471982.png" alt="Automotive">
                         <div class="industry-overlay"></div>
                     </div>
                     <div class="industry-content">
@@ -3066,23 +3549,6 @@
                     </div>
                 </div>
             </div>
-            <div class="about-stats">
-                <div class="about-stat">
-                    <div class="about-stat-n">300+</div>
-                    <div class="about-stat-l">Machines Installed</div>
-                </div>
-                <div class="about-stat">
-                    <div class="about-stat-n">25+</div>
-                    <div class="about-stat-l">Years of Experience</div>
-                </div>
-                <div class="about-stat">
-                    <div class="about-stat-n">70+</div>
-                    <div class="about-stat-l">Cities Across India</div>
-                </div>
-                <div class="about-stat">
-                    <div class="about-stat-n">4</div>
-                    <div class="about-stat-l">Exclusive European Brands</div>
-                </div>
             </div>
         </div>
     </section>
@@ -3304,9 +3770,9 @@
                         <li><a onclick="openMachineModal('waterjet')">Waterjet Cutter</a></li>
                         <li><a onclick="openMachineModal('router')">Industrial CNC Router</a></li>
                         <li><a onclick="openMachineModal('cutter')">CNC Cutter</a></li>
-                        <li><a onclick="openMachineModal('houfek')">Houfek Sanding</a></li>
-                        <li><a onclick="openMachineModal('casadei')">Casadei Edge Banding</a></li>
-                        <li><a onclick="openMachineModal('fimal')">Fimal Panel Saws</a></li>
+                        <li><a onclick="openMachineModal('buldog9')">Houfek Sanding</a></li>
+                        <li><a onclick="openMachineModal('kronos')">Casadei Edge Banding</a></li>
+                        <li><a onclick="openMachineModal('fimal_concept')">Fimal Panel Saws</a></li>
                     </ul>
                 </div>
                 <div>
@@ -3336,57 +3802,15 @@
         </div>
     </footer>
 
-    <!-- AI CHAT BUTTON -->
-    <div id="chat-btn" onclick="toggleChat()">
-        💬
-        <span class="chat-badge">AI</span>
-    </div>
 
-    <!-- AI CHAT WINDOW -->
-    <div id="chat-window">
-        <div class="chat-header">
-            <div class="chat-header-avatar">🤖</div>
-            <div class="chat-header-info">
-                <strong>Arnavi Assistant</strong>
-                <span>Ask anything about our machines</span>
-            </div>
-            <span class="chat-header-close" onclick="toggleChat()">✕</span>
-        </div>
-        <div class="chat-messages" id="chat-messages">
-            <div class="chat-msg bot">
-                <div class="chat-bubble">Hi! I'm Arnavi's machine advisor. I can help you find the right CNC machine for
-                    your application, explain technical specs, or connect you with our team. What brings you here today?
-                </div>
-                <div class="chat-quick-btns">
-                    <button class="chat-quick-btn" onclick="sendQuick('I need a fiber laser cutter')">Fiber
-                        Laser</button>
-                    <button class="chat-quick-btn" onclick="sendQuick('I need a 5-axis CNC machine')">5-Axis
-                        CNC</button>
-                    <button class="chat-quick-btn" onclick="sendQuick('I need a waterjet cutter')">Waterjet</button>
-                    <button class="chat-quick-btn" onclick="sendQuick('Help me choose the right machine')">Help me
-                        choose</button>
-                </div>
-            </div>
-        </div>
-        <div class="chat-typing" id="chat-typing">
-            <div class="typing-dot"></div>
-            <div class="typing-dot"></div>
-            <div class="typing-dot"></div>
-        </div>
-        <div class="chat-input-area">
-            <input class="chat-input" id="chat-input" placeholder="Ask about machines, specs, pricing…"
-                onkeypress="if(event.key==='Enter')sendMessage()">
-            <button class="chat-send" onclick="sendMessage()">➤</button>
-        </div>
-        <div class="chat-disclaimer">Powered by Claude AI · Your info is kept confidential</div>
-    </div>
 
-    <!-- PRODUCT MODAL -->
+        <!-- PRODUCT MODAL -->
 
+    <script src="js/machines-data.js"></script>
     <script src="js/machines-core.js"></script>
     <script>
         // ─── MACHINE LIST FOR GRID ───
-        const MACHINE_LIST = ['laser', '5axis', 'waterjet', 'router', 'cutter', 'houfek_buldog5', 'casadei_compact', 'fimal_concept'];
+        const MACHINE_LIST = ['laser', '5axis', 'waterjet', 'cutter', 'buldog9', 'kronos', 'fimal_concept'];
 
         // ─── FINDER LOGIC ───
         window.addEventListener('scroll', () => {
@@ -3538,182 +3962,9 @@
             document.getElementById('subscribe-form').reset();
         }
 
-        // ─── AI CHAT ───
-        let chatLeadCaptured = false;
-        let chatLeadData = {};
-        let chatHistory = [];
-        let chatStep = 'open'; // open | capture-name | capture-phone | capture-email | capture-interest | done
 
-        function toggleChat() {
-            const w = document.getElementById('chat-window');
-            w.classList.toggle('open');
-        }
 
-        function sendQuick(text) { document.getElementById('chat-input').value = text; sendMessage(); }
-
-        async function sendMessage() {
-            const input = document.getElementById('chat-input');
-            const text = input.value.trim();
-            if (!text) return;
-            input.value = '';
-            appendMsg('user', text);
-            chatHistory.push({ role: 'user', content: text });
-            showTyping(true);
-
-            // Lead capture flow intercept
-            if (!chatLeadCaptured) {
-                const response = await handleChatWithLeadCapture(text);
-                showTyping(false);
-                appendMsg('bot', response);
-                return;
-            }
-
-            // Full AI response
-            try {
-                const res = await fetch('https://api.anthropic.com/v1/messages', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        model: 'claude-sonnet-4-20250514',
-                        max_tokens: 1000,
-                        system: ARNAVI_SYSTEM_PROMPT,
-                        messages: chatHistory
-                    })
-                });
-                const data = await res.json();
-                const reply = data.content?.[0]?.text || 'Sorry, I could not get a response. Please try again.';
-                showTyping(false);
-                chatHistory.push({ role: 'assistant', content: reply });
-                appendMsg('bot', reply);
-                if (shouldSuggestContact(reply)) appendContactNudge();
-            } catch (e) {
-                showTyping(false);
-                appendMsg('bot', 'I\'m having trouble connecting right now. Please call us at <a href="tel:+919886099002">+91 98860 99002</a> or send a WhatsApp message.');
-            }
-        }
-
-        async function handleChatWithLeadCapture(text) {
-            if (chatStep === 'open') {
-                // First, answer with AI, then prompt for details
-                chatLeadData.question = text;
-                chatHistory.push({ role: 'assistant', content: '' }); // placeholder
-                const aiReply = await getAIReply(text);
-                chatHistory[chatHistory.length - 1].content = aiReply;
-                chatStep = 'capture-name';
-                return aiReply + '\n\nTo give you more specific advice and connect you with our team, may I have your name?';
-            }
-            if (chatStep === 'capture-name') {
-                chatLeadData.name = text;
-                chatStep = 'capture-phone';
-                return `Thanks, ${text.split(' ')[0]}! What's your WhatsApp number?`;
-            }
-            if (chatStep === 'capture-phone') {
-                chatLeadData.phone = text;
-                chatStep = 'capture-email';
-                return `Got it. And your email address?`;
-            }
-            if (chatStep === 'capture-email') {
-                chatLeadData.email = text;
-                chatStep = 'capture-interest';
-                return `Perfect. Which machine or application are you most interested in?`;
-            }
-            if (chatStep === 'capture-interest') {
-                chatLeadData.interest = text;
-                chatLeadCaptured = true;
-                chatStep = 'done';
-                // Save lead
-                const ld = { fname: chatLeadData.name, lname: '', company: 'Via Chat', phone: chatLeadData.phone, email: chatLeadData.email, machine: chatLeadData.interest, message: chatLeadData.question, city: '', source: 'AI Chatbot', timestamp: new Date().toISOString() };
-                sendToBrevo(ld); notifyTeam(ld);
-                chatHistory.push({ role: 'user', content: `My name is ${chatLeadData.name}, phone ${chatLeadData.phone}, email ${chatLeadData.email}, interested in ${chatLeadData.interest}` });
-                return `Thank you! Our team will reach out to you on WhatsApp within one business day. Now, let me answer your questions — I'm fully briefed on all our machines. What would you like to know?`;
-            }
-            chatLeadCaptured = true;
-            return await getAIReply(text);
-        }
-
-        async function getAIReply(text) {
-            try {
-                const res = await fetch('https://api.anthropic.com/v1/messages', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        model: 'claude-sonnet-4-20250514',
-                        max_tokens: 1000,
-                        system: ARNAVI_SYSTEM_PROMPT,
-                        messages: [{ role: 'user', content: text }]
-                    })
-                });
-                const data = await res.json();
-                return data.content?.[0]?.text || 'Let me check on that — please hold.';
-            } catch (e) { return 'Please call us at +91 98860 99002 for immediate assistance.'; }
-        }
-
-        const ARNAVI_SYSTEM_PROMPT = `You are Arnavi Machines' expert product advisor chatbot. Arnavi is the exclusive Indian distributor for Kimla (Poland), Houfek (Czech Republic), Casadei-Industria (Italy), and Fimal (Italy).
-
-MACHINES YOU KNOW:
-1. KIMLA FIBER LASER CUTTER — World's fastest with linear drives. Renishaw 1nm positioning. 2kW–12kW. Models: FineCut, FlashCut, PowerCut, ExtremeCut. Working areas 1000×2000 to 2500×12000mm. Energy efficiency up to 35%. Ideal for: aerospace sheet metal, precision fabrication, turret punch replacement. Integrated part marking system.
-
-2. KIMLA 5-AXIS CNC MILLING — Simultaneous 5-axis. Harmonic Drive heads (backlash-free). 5kW–30kW spindles. Working area 1500mm to 24000mm length. A-axis ±130°, C-axis ±213°. Dynamic Vector Analysis control. Ideal for: aerospace moulds, composite structures, large jigs & fixtures.
-
-3. KIMLA WATERJET CUTTER (StreamCut) — Accustream 50HP pump (USA). Models: 2111, 3116, 4121, 6121. Max thickness 200mm. $1.25/hour maintenance. 5-axis cutting option. Cuts stone, glass, ceramics, composites, metal — no heat. ITM Gold Medal winner.
-
-4. KIMLA INDUSTRIAL CNC ROUTER — Large format 3+ axis. Wood, MDF, composites, aluminium. Multiple spindle and ATC options.
-
-5. KIMLA CNC CUTTER — World's first linear drive cutter. 1.7m/s max speed. Oscillating knife, drag knife, creasing wheel, milling spindle. Cuts foam, fabric, leather, rubber, composites, gaskets.
-
-6. HOUFEK SANDING SYSTEM — Czech Republic. Industrial sanding and calibrating for wood panels, MDF, veneered surfaces. Production line speed. Configurable heads.
-
-7. CASADEI-INDUSTRIA EDGE BANDER — Italian, 3 generations. CompactEdge series. PVC, ABS, veneer edges up to 3mm. EVA/PUR glue. For furniture and panel manufacturers.
-
-8. FIMAL PANEL SAW — Italian. Sliding table, electronic fence positioning, scoring blade. For furniture, cabinetry, joinery.
-
-ARNAVI KEY FACTS:
-- Headquarters: Peenya Industrial Estate, Bangalore
-- Founded by two mechanical engineers, 25+ years combined CNC expertise
-- 300+ machines installed, 10+ cities across India
-- Phone: +91 98860 99002 | Email: info@arnavimachines.com
-- Application-first approach: recommend based on material, accuracy, and production volume
-
-RESPONSE RULES:
-- Be concise and technically accurate. Never invent specs.
-- Always recommend based on application, not just product names.
-- For pricing: always say "Contact our team for a configuration-specific quote — price depends on working area, power, and options selected."
-- Suggest booking a demo or calling the team when the user seems ready to buy.
-- Keep responses under 150 words unless the question requires detailed technical comparison.
-- Use plain English — avoid unnecessary jargon.`;
-
-        function appendMsg(role, text) {
-            const msgs = document.getElementById('chat-messages');
-            const div = document.createElement('div');
-            div.className = `chat-msg ${role}`;
-            div.innerHTML = `<div class="chat-bubble">${text.replace(/\n/g, '<br>')}</div>`;
-            msgs.appendChild(div);
-            msgs.scrollTop = msgs.scrollHeight;
-        }
-
-        function appendContactNudge() {
-            const msgs = document.getElementById('chat-messages');
-            const div = document.createElement('div');
-            div.className = 'chat-msg bot';
-            div.innerHTML = `<div class="chat-bubble"><div class="chat-quick-btns"><button class="chat-quick-btn" onclick="closeModalDirect();navScrollTo('contact')">Request a Quote</button><a class="chat-quick-btn" href="https://wa.me/+919886099002" target="_blank">WhatsApp Us</a></div></div>`;
-            msgs.appendChild(div);
-            msgs.scrollTop = msgs.scrollHeight;
-        }
-
-        function shouldSuggestContact(text) {
-            const triggers = ['price', 'cost', 'quote', 'demo', 'visit', 'purchase', 'buy', 'order', 'delivery', 'timeline'];
-            return triggers.some(t => text.toLowerCase().includes(t));
-        }
-
-        function showTyping(show) {
-            const t = document.getElementById('chat-typing');
-            t.classList.toggle('show', show);
-            const msgs = document.getElementById('chat-messages');
-            if (show) msgs.appendChild(t);
-            msgs.scrollTop = msgs.scrollHeight;
-        }
-
-        // ─── TOAST ───
+                // ─── TOAST ───
         function showToast(msg, isError = false) {
             const t = document.getElementById('toast');
             t.textContent = msg;
@@ -3724,8 +3975,11 @@ RESPONSE RULES:
 
         // ─── INIT ───
         document.addEventListener('DOMContentLoaded', () => {
+            // Enable CSS animations only after JS is ready (progressive enhancement)
+            document.body.classList.add('js-animations');
             buildMachineGrid();
-            observeAnimations();
+            // Small delay to let DOM settle before observing
+            setTimeout(() => observeAnimations(), 50);
             // Keyboard close modal
             document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
 
@@ -3736,7 +3990,11 @@ RESPONSE RULES:
             }
         });
     </script>
-    <!-- FLOATING WHATSAPP -->
+    <script src="js/chatbot-widget.js"></script>
+
+
+
+        <!-- FLOATING WHATSAPP -->
     <a class="whatsapp-float"
         href="https://wa.me/+919886099002?text=Hi%2C%20I%20am%20interested%20in%20learning%20more%20about%20your%20CNC%20machines."
         target="_blank" title="Chat on WhatsApp">
@@ -3745,6 +4003,14 @@ RESPONSE RULES:
                 d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
         </svg>
     </a>
+    <!-- Video lightbox modal -->
+    <div class="video-modal-overlay" id="videoModalOverlay" onclick="closeVideoModal(event)">
+        <div class="video-modal-box" id="videoModalBox">
+            <button class="video-modal-close" onclick="closeVideoModal(null)" aria-label="Close">&times;</button>
+            <video class="video-modal-player" id="videoModalPlayer" controls playsinline></video>
+        </div>
+    </div>
+
 </body>
 
 </html>

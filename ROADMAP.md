@@ -1,43 +1,38 @@
-# Arnavi Machines: Revised Implementation Plan
+# Arnavi Machines — Development Roadmap
 
-Based on the latest business context and your feedback on the aesthetic direction, I have refined the development roadmap. We are shifting to a **Lighter, Professional Engineering** aesthetic that mimics the clean, high-contrast look of your inspiration sites.
+> See `PROJECT.md` for full architecture reference. This file tracks milestone status only.
 
-## Revised Design Pillars
-1. **Bright & Technical Clarity**: Predominantly white and light-grey backgrounds to emphasize precision and cleanliness. 
-2. **Corporate Blue & Professionalism**: Using Arnavi's specific blues and the "European Excellence" theme.
-3. **Manufacturer Hubs**: Information and design standards are now siloed by brand (KIMLA, HOUFEK, etc.) to ensure technical accuracy.
+## Completed ✅
 
-## Completed Milestones
-- [x] Initial Project Setup & root `SKILL.md`.
-- [x] Full Business Context Review (`arnavi_master_context_brief.docx`).
-- [x] Manufacturer Portfolio Mapping (`Machine Model.xlsx`).
-- [x] Brand Folder Structure & Logo Acquisition (7 Manufacturer Folders + ARNAVI).
-- [x] Establishment of `RULES.md` for contextual boundaries.
+- Homepage: hero, brand grid, machine finder, trust bar, contact form, AI chatbot
+- 7 manufacturer brand pages (KIMLA, HOUFEK, CASADEI, FIMAL, ITALPRESSE, PUTSCH, VITAP)
+- Machine modal system: overview, specs, gallery, features tabs
+- WhatsApp CTA on every machine card
+- Light theme (blue accents on white) across all pages
+- Centralized data pipeline: `machines.json` → `build_db.py` → `machines-data.js`
+- **Kimla Fiber Laser (pilot)**: scraped kimla.pl, 12 gallery images, 39 specs, translated from Polish
+- Bug fixes: nav crash (`showSection` undefined), wrong machine IDs, invisible brand cards
 
-## Upcoming Phases
+## In Progress 🔄
 
-### Phase 1: Global System Refactoring
-- [x] **Light Theme Pivot**: Update `index.css` to remove dark-mode defaults and implement a crisp, light-mode system with Action Blue accents.
-- [x] **Logo Integration**: Replace text-based brand placeholders with the captured high-quality logos.
+- Remaining 10 Kimla machines: need real images + specs from kimla.pl
+  - `5axis`, `waterjet`, `cutter`, `large_area_milling`, `multi_axis_cnc`, `hsm_cnc`, `linear_tool_cnc`, `universal_cutter`, `engraver`, `milling_router`
 
-### Phase 2: Arnavi Core Landing Page
-- [/] **Hero Experience**: Higher-contrast text on light overlays for machinery images.
-- [x] **Brand Trust Bar**: Multi-logo carousel using the captured `.png` assets.
-- [/] **Solution Vertical Maps**: Update image cards with a "lighter" card aesthetic (subtle shadows, white surfaces).
+## Backlog 📋
 
-### Phase 3: Brand Microsites & Brochures
-- [x] **KIMLA Microsite**: Full product catalog for Fiber Laser, 5-Axis, Waterjet.
-- [x] **CASADEI Microsite**: Edgebanding and panel processing solutions.
-- [x] **HOUFEK Microsite**: Sanding and calibration excellence.
-- [x] **FIMAL & ITALPRESSE**: Baseline microsites established with correct navigational integrity.
-- [x] **Brand Page Consistency**: Migrated all manufacturer pages to uniform folder structures (`BRAND/index.html`).
+### High Priority
+- [ ] Scrape remaining 10 Kimla machines (use `scrape_laser_v2.py` as template)
+- [ ] Enrich HOUFEK stubs (5 machines) from `houfek.cz/en`
+- [ ] Enrich CASADEI stubs (7 machines) from `casadei.com`
+- [ ] Enrich FIMAL stubs (3 machines) from `fimal.it`
 
-### Phase 4: Industrial Solutions & Training
-- [ ] **Solution Detail Pages**: Expand the "Aerospace", "Signage", etc. links into technical deep-dives.
-- [ ] **Training & Knowledge Hub**: Populate the "Resources" and "Articles" sections with actual training material.
+### Medium Priority
+- [ ] Solution detail pages (Aerospace, Furniture, Sheet Metal verticals)
+- [ ] Knowledge Zone / Articles section with real content
+- [ ] Firebase lead form integration (config already in `.env`)
+- [ ] Mobile responsive polish pass
 
-## User Review Required
-> [!IMPORTANT]
-> The root `SKILL.md` and `index.css` have been updated to the **Light Background** system. Please confirm if you have a specific color preference from the Arnavi logo beyond the Action Blue.
-
-You can view the new project rules here: [RULES.md](file:///d:/Krishna/Arnavi%20Machines/Arnavi%20Website%20V2/RULES.md)
+### Future
+- [ ] Production deployment to `arnavimachines.com`
+- [ ] Google Analytics / Search Console setup
+- [ ] SEO: structured data per machine page

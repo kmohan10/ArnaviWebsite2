@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P450 Circular Saw — 3-Axis Control</title>
+<style>
+  :root {
+    --primary: #0057b8;
+    --accent:  #f7a600;
+    --dark:    #1a1a2e;
+    --steel:   #cfd8dc;
+    --blade:   #90a4ae;
+    --red:     #e53935;
+    --green:   #43a047;
+    --surface: #eceff1;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--dark);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px 40px;
+  }
+
+  h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--accent);
+    margin-bottom: 4px;
+    text-align: center;
+  }
+  .subtitle {
+    font-size: 13px;
+    color: #90a4ae;
+    margin-bottom: 28px;
+    text-align: center;
+  }
+
+  /* ── Phase label ─────────────────────────────────────────────────── */
+  #phase-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 30px;
+    padding: 7px 22px;
+    margin-bottom: 22px;
+    transition: opacity 0.4s;
+    min-width: 260px;
+    text-align: center;
+  }
+
+  /* ── Main stage ──────────────────────────────────────────────────── */
+  .stage {
+    position: relative;
+    width: 600px;
+    height: 320px;
+    background: #16213e;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.08);
+    overflow: visible;
+    margin-bottom: 28px;
+  }
+
+  /* ── Table surface ───────────────────────────────────────────────── */
+  .table-top {
+    position: absolute;
+    bottom: 80px;
+    left: 60px;
+    right: 60px;
+    height: 18px;
+    background: linear-gradient(180deg, #b0bec5, #78909c);
+    border-radius: 4px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+  }
+  .table-leg {
+    position: absolute;
+    bottom: 0;
+    width: 28px;
+    height: 80px;
+    background: linear-gradient(180deg, #546e7a, #37474f);
+    border-radius: 4px 4px 0 0;
+  }
+  .table-leg.left  { left: 90px; }
+  .table-leg.right { right: 90px; }
+
+  /* ── Blade slot in table ──────────────────────────────────────────── */
+  .blade-slot {
+    position: absolute;
+    top: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 12px;
+    background: #37474f;
+    border-radius: 2px;
+  }
+
+  /* ── Blade assembly (tilts + rises) ─────────────────────────────── */
+  #blade-assembly {
+    position: absolute;
+    bottom: 97px;          /* sits on table */
+    left: 50%;
+    width: 0;
+    height: 0;
+    transform-origin: bottom center;
+    transform: translateX(-50%) rotate(0deg);
+    transition: transform 0.8s cubic-bezier(.4,0,.2,1), bottom 0.8s cubic-bezier(.4,0,.2,1);
+  }
+
+  .blade-disc {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: conic-gradient(
+      #78909c 0deg 20deg, #546e7a 20deg 40deg,
+      #78909c 40deg 60deg, #546e7a 60deg 80deg,
+      #78909c 80deg 100deg, #546e7a 100deg 120deg,
+      #78909c 120deg 140deg, #546e7a 140deg 160deg,
+      #78909c 160deg 180deg, #546e7a 180deg 200deg,
+      #78909c 200deg 220deg, #546e7a 220deg 240deg,
+      #78909c 240deg 260deg, #546e7a 260deg 280deg,
+      #78909c 280deg 300deg, #546e7a 300deg 320deg,
+      #78909c 320deg 340deg, #546e7a 340deg 360deg
+    );
+    border: 3px solid #90a4ae;
+    box-shadow: 0 0 20px rgba(144,164,174,0.3);
+    animation: spin 3s linear infinite;
+  }
+  .blade-hub {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    background: var(--accent);
+    border-radius: 50%;
+    border: 2px solid #fff;
+    z-index: 2;
+  }
+
+  @keyframes spin {
+    from { transform: translateX(-50%) rotate(0deg); }
+    to   { transform: translateX(-50%) rotate(360deg); }
+  }
+
+  /* ── Fence ───────────────────────────────────────────────────────── */
+  #fence {
+    position: absolute;
+    top: 52px;           /* relative to table-top bottom (which is at bottom:80px of stage → top = 320-80-18 = 222, minus fence height ~80 → fine) */
+    left: 340px;         /* starting position */
+    width: 14px;
+    height: 164px;
+    background: linear-gradient(90deg, #f7a600, #e65100);
+    border-radius: 4px;
+    box-shadow: 0 0 12px rgba(247,166,0,0.4);
+    transition: left 0.9s cubic-bezier(.4,0,.2,1);
+    z-index: 5;
+  }
+  .fence-label {
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── Axis annotation arrows ──────────────────────────────────────── */
+  .arrow-label {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none;
+  }
+  .arrow-label.show { opacity: 1; }
+  .arrow-label .dot {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  #arrow-fence  { top: 45px;  left: 310px; color: var(--accent); flex-direction: row-reverse; }
+  #arrow-fence .dot  { background: var(--accent); }
+
+  #arrow-height { top: 100px; left: 30px;  color: #64b5f6; }
+  #arrow-height .dot { background: #64b5f6; }
+
+  #arrow-tilt   { top: 230px; left: 230px; color: #a5d6a7; }
+  #arrow-tilt .dot   { background: #a5d6a7; }
+
+  /* ── Indicator strip (double-headed arrows on diagram) ───────────── */
+  .h-arrow {
+    position: absolute;
+    bottom: 73px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 18px;
+    color: var(--accent);
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none;
+  }
+  #ha-fence { left: 120px; }
+  .h-arrow.show { opacity: 1; }
+
+  .v-arrow {
+    position: absolute;
+    left: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 18px;
+    color: #64b5f6;
+    opacity: 0;
+    transition: opacity 0.5s;
+    top: 60px;
+  }
+  .v-arrow.show { opacity: 1; }
+
+  /* ── Control panels ─────────────────────────────────────────────── */
+  .panels {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .panel {
+    width: 160px;
+    background: #0d1b2a;
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 14px 12px;
+    text-align: center;
+    transition: border-color 0.4s, box-shadow 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .panel.active {
+    border-color: var(--accent);
+    box-shadow: 0 0 20px rgba(247,166,0,0.25);
+  }
+  .panel-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #78909c;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .panel.active .panel-title { color: var(--accent); }
+
+  .panel-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .panel-axis {
+    font-size: 12px;
+    font-weight: 600;
+    color: #b0bec5;
+    margin-bottom: 10px;
+  }
+
+  /* LED-style value display */
+  .panel-value {
+    font-family: 'Courier New', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    color: #43a047;
+    background: #000;
+    border-radius: 6px;
+    padding: 4px 8px;
+    letter-spacing: 2px;
+    min-height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .panel.active .panel-value { color: #69f0ae; }
+
+  /* animated progress bar under each panel */
+  .panel-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 2px;
+    margin-top: 10px;
+    overflow: hidden;
+  }
+  .panel-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.9s cubic-bezier(.4,0,.2,1);
+  }
+  #panel-fence  .panel-bar-fill { background: var(--accent); }
+  #panel-height .panel-bar-fill { background: #64b5f6; }
+  #panel-tilt   .panel-bar-fill { background: #a5d6a7; }
+
+  /* ── Nav buttons ─────────────────────────────────────────────────── */
+  .nav {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn:hover { background: #0069d9; transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn.accent { background: var(--accent); color: #1a1a2e; }
+  .btn.accent:hover { background: #ffb300; }
+  .btn:disabled { opacity: 0.35; cursor: default; transform: none; }
+
+  .step-dots {
+    display: flex;
+    gap: 6px;
+  }
+  .dot-step {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    transition: background 0.3s;
+  }
+  .dot-step.active { background: var(--accent); }
+
+  /* ── Step info card ───────────────────────────────────────────────── */
+  #step-info {
+    max-width: 560px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin-top: 20px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #cfd8dc;
+    text-align: center;
+  }
+  #step-info strong { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<h1>CASADEI P450 — 3-Axis CNC Control</h1>
+<p class="subtitle">How the saw controls Fence · Blade Height · Blade Tilt — independently and simultaneously</p>
+
+<div id="phase-label">Step 1 of 4 — Fence Position (X-Axis)</div>
+
+<!-- ── Stage ───────────────────────────────────────────────────── -->
+<div class="stage">
+
+  <!-- table legs -->
+  <div class="table-leg left"></div>
+  <div class="table-leg right"></div>
+
+  <!-- table surface -->
+  <div class="table-top">
+    <div class="blade-slot"></div>
+  </div>
+
+  <!-- Blade assembly -->
+  <div id="blade-assembly">
+    <div class="blade-disc"></div>
+    <div class="blade-hub"></div>
+  </div>
+
+  <!-- Fence -->
+  <div id="fence">
+    <div class="fence-label">FENCE</div>
+  </div>
+
+  <!-- Horizontal fence arrow -->
+  <div class="h-arrow" id="ha-fence">← &nbsp;FENCE TRAVELS&nbsp; →</div>
+
+  <!-- Vertical height arrow -->
+  <div class="v-arrow" id="va-height">
+    <span>▲</span><span style="font-size:10px;writing-mode:vertical-lr;transform:rotate(180deg);letter-spacing:2px;font-weight:700;color:#64b5f6;">HEIGHT</span><span>▼</span>
+  </div>
+
+  <!-- Annotation labels -->
+  <div class="arrow-label" id="arrow-fence">
+    <div class="dot"></div> ← Fence / Rip Guide
+  </div>
+  <div class="arrow-label" id="arrow-height">
+    <div class="dot"></div> Blade Height
+  </div>
+  <div class="arrow-label" id="arrow-tilt">
+    <div class="dot"></div> Blade Tilt (Bevel)
+  </div>
+
+</div><!-- /stage -->
+
+<!-- ── Control panels ──────────────────────────────────────────── -->
+<div class="panels">
+
+  <div class="panel" id="panel-fence">
+    <div class="panel-title">Display 1 — Fence</div>
+    <span class="panel-icon">↔</span>
+    <div class="panel-axis">X-Axis · Position</div>
+    <div class="panel-value" id="val-fence">350mm</div>
+    <div class="panel-bar"><div class="panel-bar-fill" id="bar-fence"></div></div>
+  </div>
+
+  <div class="panel" id="panel-height">
+    <div class="panel-title">Display 2 — Blade Height</div>
+    <span class="panel-icon">↕</span>
+    <div class="panel-axis">Z-Axis · Height</div>
+    <div class="panel-value" id="val-height">75mm</div>
+    <div class="panel-bar"><div class="panel-bar-fill" id="bar-height"></div></div>
+  </div>
+
+  <div class="panel" id="panel-tilt">
+    <div class="panel-title">Display 3 — Blade Tilt</div>
+    <span class="panel-icon">⟳</span>
+    <div class="panel-axis">A-Axis · Angle</div>
+    <div class="panel-value" id="val-tilt">0.0°</div>
+    <div class="panel-bar"><div class="panel-bar-fill" id="bar-tilt"></div></div>
+  </div>
+
+</div>
+
+<!-- ── Nav ─────────────────────────────────────────────────────── -->
+<div class="nav">
+  <button class="btn" id="btn-prev" onclick="changeStep(-1)" disabled>◀ Prev</button>
+  <div class="step-dots">
+    <div class="dot-step active" id="d0"></div>
+    <div class="dot-step" id="d1"></div>
+    <div class="dot-step" id="d2"></div>
+    <div class="dot-step" id="d3"></div>
+  </div>
+  <button class="btn accent" id="btn-next" onclick="changeStep(1)">Next ▶</button>
+</div>
+
+<div id="step-info">
+  The <strong>P450's first PLC display</strong> controls the <strong>fence (rip guide)</strong> — it slides
+  the fence across the full table width. Set any cut width precisely and the machine remembers it.
+</div>
+
+<script>
+// ── State ────────────────────────────────────────────────────────────
+let step = 0;
+const STEPS = 4;
+
+// animated counters
+let fenceVal   = 350;
+let heightVal  = 75;
+let tiltVal    = 0;
+let animFrame  = null;
+
+// ── Step definitions ─────────────────────────────────────────────────
+const steps = [
+  {
+    label:  'Step 1 of 4 — Fence Position (X-Axis)',
+    info:   'The <strong>P450\'s first PLC display</strong> controls the <strong>fence (rip guide)</strong> — it slides the fence across the full table width. Set any cut width precisely and the machine remembers it.',
+    panels: ['fence'],
+    fence:  { left: 340, val: 350, bar: 70 },
+    height: { bottom: 97, tilt: 0,  val: 75,  bar: 50 },
+    arrows: ['arrow-fence', 'ha-fence'],
+  },
+  {
+    label:  'Step 2 of 4 — Blade Height (Z-Axis)',
+    info:   'The <strong>second display</strong> controls <strong>blade height</strong> — how far the blade projects above the table. Lower for thin sheets, raise for thick stock. The blade can <em>fully retract below the table surface</em>.',
+    panels: ['height'],
+    fence:  { left: 340, val: 350, bar: 70 },
+    height: { bottom: 140, tilt: 0, val: 120, bar: 85 },
+    arrows: ['arrow-height', 'va-height'],
+  },
+  {
+    label:  'Step 3 of 4 — Blade Tilt / Bevel (A-Axis)',
+    info:   'The <strong>third display</strong> controls <strong>blade tilt</strong> — the angle for bevel cuts. As the blade tilts, the fence <em>automatically adjusts</em> its position to compensate and maintain the correct cut line.',
+    panels: ['tilt'],
+    fence:  { left: 310, val: 320, bar: 62 },
+    height: { bottom: 97, tilt: 25, val: 75, bar: 50 },
+    arrows: ['arrow-tilt'],
+  },
+  {
+    label:  '✦  All 3 Axes — Simultaneously',
+    info:   '<strong>All three PLC displays activate at once.</strong> The operator can move the fence, adjust blade height, and change the tilt angle <em>in a single command</em> — this is what the P450 demo shows at 1:52. Complete cutting programs can be saved and recalled instantly.',
+    panels: ['fence', 'height', 'tilt'],
+    fence:  { left: 260, val: 240, bar: 40 },
+    height: { bottom: 130, tilt: 20, val: 110, bar: 78 },
+    arrows: ['arrow-fence', 'arrow-height', 'arrow-tilt', 'ha-fence', 'va-height'],
+  },
+];
+
+// ── Render step ───────────────────────────────────────────────────────
+function renderStep(s) {
+  const def = steps[s];
+
+  // phase label
+  document.getElementById('phase-label').textContent = def.label;
+
+  // step info
+  document.getElementById('step-info').innerHTML = def.info;
+
+  // step dots
+  for (let i = 0; i < STEPS; i++) {
+    document.getElementById('d' + i).classList.toggle('active', i === s);
+  }
+
+  // nav buttons
+  document.getElementById('btn-prev').disabled = (s === 0);
+  document.getElementById('btn-next').disabled = (s === STEPS - 1);
+  document.getElementById('btn-next').textContent = s === STEPS - 1 ? '✓ Done' : 'Next ▶';
+
+  // panels active
+  ['fence','height','tilt'].forEach(p => {
+    document.getElementById('panel-' + p).classList.toggle('active', def.panels.includes(p));
+  });
+
+  // arrows
+  ['arrow-fence','arrow-height','arrow-tilt','ha-fence','va-height'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('show', def.arrows.includes(id));
+  });
+
+  // ── Animate blade assembly ──
+  const ba = document.getElementById('blade-assembly');
+  ba.style.bottom  = def.height.bottom + 'px';
+  ba.style.transform = `translateX(-50%) rotate(${def.height.tilt}deg)`;
+
+  // ── Animate fence ──
+  document.getElementById('fence').style.left = def.fence.left + 'px';
+
+  // ── Animate bars ──
+  document.getElementById('bar-fence').style.width  = def.fence.bar  + '%';
+  document.getElementById('bar-height').style.width = def.height.bar + '%';
+  document.getElementById('bar-tilt').style.width   = (def.height.tilt / 45 * 100) + '%';
+
+  // ── Animate counter values ──
+  cancelAnimationFrame(animFrame);
+  const targetFence  = def.fence.val;
+  const targetHeight = def.height.val;
+  const targetTilt   = def.height.tilt;
+  const startFence   = fenceVal;
+  const startHeight  = heightVal;
+  const startTilt    = tiltVal;
+  const duration     = 900;
+  const start        = performance.now();
+
+  function tick(now) {
+    const t = Math.min((now - start) / duration, 1);
+    const ease = t < 0.5 ? 2*t*t : -1+(4-2*t)*t;
+    fenceVal   = startFence  + (targetFence  - startFence)  * ease;
+    heightVal  = startHeight + (targetHeight - startHeight) * ease;
+    tiltVal    = startTilt   + (targetTilt   - startTilt)   * ease;
+
+    document.getElementById('val-fence').textContent  = Math.round(fenceVal)  + 'mm';
+    document.getElementById('val-height').textContent = Math.round(heightVal) + 'mm';
+    document.getElementById('val-tilt').textContent   = tiltVal.toFixed(1)    + '°';
+
+    if (t < 1) animFrame = requestAnimationFrame(tick);
+  }
+  animFrame = requestAnimationFrame(tick);
+}
+
+function changeStep(delta) {
+  step = Math.max(0, Math.min(STEPS - 1, step + delta));
+  renderStep(step);
+}
+
+// initial render
+renderStep(0);
+</script>
+
+</body>
+</html>

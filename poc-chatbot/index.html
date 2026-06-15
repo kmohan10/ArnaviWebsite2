@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arnavi AI Machine Advisor — POC Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Variables ────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:      #0D47A1;
+      --blue:         #1565C0;
+      --blue-light:   #1976D2;
+      --blue-bright:  #42A5F5;
+      --navy:         #081521;
+      --gold:         #FFC107;
+      --white:        #FFFFFF;
+      --off-white:    #F8FAFC;
+      --gray-50:      #F1F5F9;
+      --gray-100:     #E2E8F0;
+      --gray-400:     #94A3B8;
+      --gray-600:     #475569;
+      --gray-800:     #1E293B;
+      --green:        #16A34A;
+      --red:          #DC2626;
+      --radius:       12px;
+      --shadow:       0 4px 24px rgba(13,71,161,0.10);
+      --shadow-lg:    0 8px 40px rgba(13,71,161,0.16);
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Inter', sans-serif;
+      background: var(--off-white);
+      color: var(--gray-800);
+    }
+
+    /* ── POC Banner ───────────────────────────────────────────────────── */
+    .poc-banner {
+      background: linear-gradient(90deg, #0D47A1 0%, #1565C0 100%);
+      color: #fff;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+    .poc-banner span {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-right: 8px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* ── Header ───────────────────────────────────────────────────────── */
+    .site-header {
+      background: var(--navy);
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+    }
+    .site-header .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .site-header .logo-text {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      color: #fff;
+      letter-spacing: -0.3px;
+    }
+    .site-header .logo-text span { color: var(--gold); }
+    .site-header .header-sub {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      margin-left: 4px;
+    }
+    .site-header .scope-badge {
+      margin-left: auto;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .scope-pill {
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.20);
+      color: rgba(255,255,255,0.85);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.3px;
+    }
+
+    /* ── Main Layout ──────────────────────────────────────────────────── */
+    .main-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      height: calc(100vh - 94px);  /* subtract banner + header */
+      max-width: 1280px;
+      margin: 0 auto;
+      gap: 0;
+    }
+
+    /* ── Sidebar ──────────────────────────────────────────────────────── */
+    .sidebar {
+      background: var(--white);
+      border-right: 1px solid var(--gray-100);
+      padding: 24px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .sidebar-section h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gray-400);
+      margin-bottom: 12px;
+    }
+    .brand-card {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-100);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+    }
+    .brand-card .brand-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+    .brand-card .brand-origin {
+      font-size: 11px;
+      color: var(--gray-400);
+      margin-bottom: 6px;
+    }
+    .brand-card .brand-desc {
+      font-size: 12px;
+      color: var(--gray-600);
+      line-height: 1.5;
+    }
+
+    .sample-questions { display: flex; flex-direction: column; gap: 6px; }
+    .sample-q {
+      background: none;
+      border: 1px solid var(--gray-100);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-family: 'Inter', sans-serif;
+      color: var(--blue);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s;
+      line-height: 1.4;
+    }
+    .sample-q:hover {
+      background: var(--blue-bright);
+      color: var(--white);
+      border-color: var(--blue-bright);
+    }
+
+    .escalation-info {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-100);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .escalation-info p {
+      font-size: 12px;
+      color: var(--gray-600);
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+    .esc-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+      transition: filter 0.18s;
+      margin-bottom: 6px;
+    }
+    .esc-btn:last-child { margin-bottom: 0; }
+    .esc-btn.email   { background: var(--primary); color: #fff; }
+    .esc-btn.whatsapp{ background: #25D366; color: #fff; }
+    .esc-btn:hover   { filter: brightness(1.1); }
+
+    /* ── Chat Panel ───────────────────────────────────────────────────── */
+    .chat-panel {
+      display: flex;
+      flex-direction: column;
+      background: var(--off-white);
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ── Messages ─────────────────────────────────────────────────────── */
+    .msg-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      animation: fadeUp 0.25s ease;
+    }
+    .msg-row.user { flex-direction: row-reverse; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .msg-row.bot  .msg-avatar { background: var(--primary); }
+    .msg-row.user .msg-avatar { background: var(--gold); }
+
+    .msg-bubble {
+      max-width: 72%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .msg-row.bot  .msg-bubble {
+      background: var(--white);
+      color: var(--gray-800);
+      border: 1px solid var(--gray-100);
+      border-top-left-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .msg-row.user .msg-bubble {
+      background: var(--primary);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    /* Markdown-lite rendering inside bubbles */
+    .msg-bubble strong { font-weight: 600; }
+    .msg-bubble ul, .msg-bubble ol {
+      padding-left: 20px;
+      margin: 6px 0;
+    }
+    .msg-bubble li { margin-bottom: 3px; }
+    .msg-bubble p  { margin-bottom: 8px; }
+    .msg-bubble p:last-child { margin-bottom: 0; }
+    .msg-bubble a  { color: var(--blue-bright); text-decoration: underline; }
+    .msg-row.user .msg-bubble a { color: rgba(255,255,255,0.85); }
+    .msg-bubble h3 { font-size: 14px; font-weight: 700; margin: 10px 0 4px; color: var(--primary); }
+    .msg-bubble h4 { font-size: 13px; font-weight: 700; margin: 8px 0 3px; color: var(--gray-800); }
+    /* Option buttons rendered inside bot messages */
+    .option-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 10px 0 4px;
+    }
+    .option-btn {
+      background: var(--white);
+      border: 1.5px solid var(--blue-light);
+      color: var(--blue-light);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.15s;
+      line-height: 1.3;
+    }
+    .option-btn:hover {
+      background: var(--blue-light);
+      color: var(--white);
+    }
+    .option-btn.selected {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+    .option-btn:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+    .option-btn.selected:disabled {
+      opacity: 1;   /* keep selected answer fully visible */
+    }
+    .msg-bubble table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 13px;
+      margin: 8px 0;
+    }
+    .msg-bubble th {
+      background: var(--primary);
+      color: #fff;
+      padding: 7px 10px;
+      text-align: left;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .msg-bubble td {
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--gray-100);
+      vertical-align: top;
+    }
+    .msg-bubble tr:nth-child(even) td { background: var(--gray-50); }
+    .msg-row.user .msg-bubble table { color: #fff; }
+    .msg-row.user .msg-bubble th { background: rgba(255,255,255,0.25); }
+    .msg-row.user .msg-bubble td { border-color: rgba(255,255,255,0.15); }
+
+    /* Machine hyperlinks inside bot bubbles */
+    .machine-link {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px dashed var(--primary);
+    }
+    .machine-link:hover {
+      border-bottom-style: solid;
+    }
+
+    /* Team CTA strip below each bot message */
+    .team-cta {
+      font-size: 12px;
+      color: #888;
+      line-height: 1.6;
+      margin-top: 6px;
+      padding: 7px 12px;
+      border-left: 3px solid var(--primary);
+      background: var(--gray-50);
+      border-radius: 0 6px 6px 0;
+    }
+    .team-cta a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .team-cta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick reply chips */
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .quick-chip {
+      background: var(--gray-50);
+      border: 1px solid var(--blue-light);
+      color: var(--blue-light);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: 'Inter', sans-serif;
+    }
+    .quick-chip:hover {
+      background: var(--blue-light);
+      color: #fff;
+    }
+
+    /* Escalation card inside chat */
+    .escalation-card {
+      background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+      border: 1px solid #BFDBFE;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 10px;
+    }
+    .escalation-card p {
+      font-size: 13px;
+      color: var(--gray-600);
+      margin-bottom: 10px;
+    }
+    .escalation-card .esc-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .escalation-card .esc-btn {
+      flex: 1;
+      min-width: 130px;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    /* Typing indicator */
+    .typing-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .typing-bubble {
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-radius: 16px;
+      border-top-left-radius: 4px;
+      padding: 14px 18px;
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .typing-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--blue-bright);
+      animation: typingPulse 1.2s ease-in-out infinite;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes typingPulse {
+      0%,80%,100% { transform: scale(0.8); opacity: 0.5; }
+      40%         { transform: scale(1.1); opacity: 1; }
+    }
+    #typing-indicator { display: none; }
+    #typing-indicator.show { display: flex; }
+
+    /* Tool-use notice */
+    .tool-notice {
+      font-size: 12px;
+      color: var(--gray-400);
+      font-style: italic;
+      padding: 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ── Input Area ───────────────────────────────────────────────────── */
+    .chat-input-area {
+      padding: 16px 32px 20px;
+      background: var(--white);
+      border-top: 1px solid var(--gray-100);
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .chat-input {
+      flex: 1;
+      border: 1.5px solid var(--gray-100);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--gray-800);
+      background: var(--off-white);
+      resize: none;
+      min-height: 48px;
+      max-height: 120px;
+      outline: none;
+      transition: border-color 0.2s;
+      line-height: 1.5;
+      overflow-y: auto;
+    }
+    .chat-input:focus { border-color: var(--blue-light); background: #fff; }
+    .chat-input::placeholder { color: var(--gray-400); }
+    .send-btn {
+      width: 46px; height: 46px;
+      background: var(--primary);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s, transform 0.12s;
+      flex-shrink: 0;
+    }
+    .send-btn:hover  { background: var(--blue); }
+    .send-btn:active { transform: scale(0.94); }
+    .send-btn svg    { width: 20px; height: 20px; fill: #fff; }
+    .send-btn:disabled { background: var(--gray-100); cursor: not-allowed; }
+
+    .input-disclaimer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--gray-400);
+      padding: 4px 0 0;
+    }
+
+    /* ── Lead Capture Overlay ─────────────────────────────────────────── */
+    .lead-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8,21,33,0.55);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .lead-overlay.hidden { display: none; }
+    .lead-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 32px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+    }
+    .lead-card h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .lead-card p {
+      font-size: 14px;
+      color: var(--gray-600);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+    .lead-field {
+      margin-bottom: 14px;
+    }
+    .lead-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray-600);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .lead-field input {
+      width: 100%;
+      border: 1.5px solid var(--gray-100);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--gray-800);
+      outline: none;
+      transition: border-color 0.2s;
+      background: var(--off-white);
+    }
+    .lead-field input:focus { border-color: var(--blue-light); background: #fff; }
+    .lead-submit {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 13px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background 0.18s;
+    }
+    .lead-submit:hover { background: var(--blue); }
+    .lead-skip {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--gray-400);
+      font-size: 12px;
+      margin-top: 10px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+    .lead-skip:hover { color: var(--gray-600); }
+
+    /* ── Responsive ───────────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: calc(100vh - 94px);
+      }
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--gray-100);
+        max-height: 320px;
+      }
+      .chat-panel { min-height: 60vh; }
+      .chat-messages { padding: 20px 16px; }
+      .chat-input-area { padding: 12px 16px 16px; }
+      .msg-bubble { max-width: 88%; }
+      .site-header .scope-badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- POC Banner -->
+  <div class="poc-banner">
+    <span>POC Demo</span>
+    This is a Proof of Concept — knowledge base covers KIMLA and HOUFEK machines only.
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <a class="brand" href="#">
+      <div class="logo-text">ARNAVI <span>MACHINES</span></div>
+    </a>
+    <div class="header-sub">AI Machine Advisor</div>
+    <div class="scope-badge">
+      <div class="scope-pill">KIMLA · Poland</div>
+      <div class="scope-pill">HOUFEK · Czech Republic</div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <div class="main-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <h3>Brands in Scope</h3>
+        <div class="brand-card">
+          <div class="brand-name">KIMLA</div>
+          <div class="brand-origin">Poland · CNC Machines</div>
+          <div class="brand-desc">Fiber Laser Cutters, 5-Axis CNC, Waterjet, Routers, Engravers — 11 machine types</div>
+        </div>
+        <div class="brand-card">
+          <div class="brand-name">HOUFEK</div>
+          <div class="brand-origin">Czech Republic · Woodworking</div>
+          <div class="brand-desc">Wide Belt Sanders (BULDOG series), Brushing Machines, Thicknessers, Spindle Moulders and more</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Try Asking</h3>
+        <div class="sample-questions">
+          <button class="sample-q" onclick="sendSample(this)">What KIMLA machines do you offer?</button>
+          <button class="sample-q" onclick="sendSample(this)">I need a machine for sanding wood panels</button>
+          <button class="sample-q" onclick="sendSample(this)">Compare BULDOG 9 vs BULDOG 7</button>
+          <button class="sample-q" onclick="sendSample(this)">What is the best machine for cutting sheet metal?</button>
+          <button class="sample-q" onclick="sendSample(this)">Tell me about the Kimla Fiber Laser Cutter specs</button>
+          <button class="sample-q" onclick="sendSample(this)">Which machine suits furniture manufacturing?</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Speak to an Expert</h3>
+        <div class="escalation-info">
+          <p>Can't find what you need? Our product experts are available Mon–Sat, 9 am–6 pm IST.</p>
+          <a class="esc-btn email" href="mailto:info@arnavimachines.com?subject=Machine Enquiry">
+            ✉ Email Us
+          </a>
+          <a class="esc-btn whatsapp" href="https://wa.me/919886099002?text=Hi, I need help selecting a machine." target="_blank">
+            💬 WhatsApp
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Chat Panel -->
+    <div class="chat-panel">
+      <div class="chat-messages" id="chat-messages">
+        <!-- Welcome message injected by JS -->
+      </div>
+
+      <!-- Typing indicator -->
+      <div class="typing-row" id="typing-indicator" style="padding: 0 32px 8px;">
+        <div class="msg-avatar" style="background: var(--primary); font-size:16px;">🤖</div>
+        <div class="typing-bubble">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+      </div>
+
+      <!-- Input -->
+      <div class="chat-input-area">
+        <textarea
+          id="chat-input"
+          class="chat-input"
+          placeholder="Ask about machines, specs, applications…"
+          rows="1"
+          onkeydown="handleKey(event)"
+          oninput="autoResize(this)"
+        ></textarea>
+        <button class="send-btn" id="send-btn" onclick="sendMessage()" title="Send">
+          <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        </button>
+      </div>
+      <div class="input-disclaimer">Powered by Claude AI · Arnavi Machines POC</div>
+    </div>
+  </div>
+
+  <!-- Lead Capture Overlay -->
+  <div class="lead-overlay" id="lead-overlay">
+    <div class="lead-card">
+      <h2>Before we continue…</h2>
+      <p>To give you the best advice and connect you with our team if needed, please share your details. Takes 10 seconds.</p>
+      <div class="lead-field">
+        <label>Your Name *</label>
+        <input type="text" id="lc-name" placeholder="Ramesh Kumar" />
+      </div>
+      <div class="lead-field">
+        <label>WhatsApp Number *</label>
+        <input type="tel" id="lc-phone" placeholder="+91 98765 43210" />
+      </div>
+      <div class="lead-field">
+        <label>Email Address</label>
+        <input type="email" id="lc-email" placeholder="ramesh@company.com" />
+      </div>
+      <button class="lead-submit" onclick="submitLead()">Continue to Chat →</button>
+      <button class="lead-skip" onclick="skipLead()">Skip for now</button>
+    </div>
+  </div>
+
+  <script>
+    // ── State ──────────────────────────────────────────────────────────────
+    const API_URL      = 'http://localhost:8000/chat';
+    let chatHistory    = [];    // [{role, content}]
+    let leadCaptured   = false;
+    let leadData       = {};
+    let firstMessage   = true;  // show lead overlay on first message
+    let pendingMessage = '';    // message waiting for lead capture
+
+    // Multi-question option tracking
+    // { msgId: { totalGroups: N, selections: { groupIdx: value } } }
+    const _optionState = {};
+
+    // ── Init ───────────────────────────────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', () => {
+      // Hide lead overlay initially
+      document.getElementById('lead-overlay').classList.add('hidden');
+
+      // Welcome message
+      appendBotMessage(
+        "Hi! I'm Arnavi's AI machine advisor. I can help you find the right <strong>KIMLA</strong> or <strong>HOUFEK</strong> machine for your application, compare specs, or explain technical details.",
+        [
+          "What KIMLA machines do you offer?",
+          "I need a sanding machine",
+          "Help me choose the right machine"
+        ]
+      );
+    });
+
+    // ── Message helpers ────────────────────────────────────────────────────
+    function appendBotMessage(htmlText, chips = [], showEscalation = false) {
+      const msgId = Date.now();          // unique ID for option-group tracking
+      const container = document.getElementById('chat-messages');
+      const row = document.createElement('div');
+      row.className = 'msg-row bot';
+
+      let chipsHTML = '';
+      if (chips.length) {
+        chipsHTML = `<div class="quick-chips">${chips.map(c =>
+          `<button class="quick-chip" onclick="sendQuick('${c.replace(/'/g,"\\'")}')">
+            ${escHtml(c)}
+          </button>`
+        ).join('')}</div>`;
+      }
+
+      let escHTML = '';
+      if (showEscalation) {
+        escHTML = `
+          <div class="escalation-card">
+            <p>I'd recommend speaking with our product expert for a precise recommendation tailored to your requirements.</p>
+            <div class="esc-btns">
+              <a class="esc-btn email" href="mailto:info@arnavimachines.com?subject=Machine Selection Enquiry">✉ Email Us</a>
+              <a class="esc-btn whatsapp" href="https://wa.me/919886099002?text=Hi, I need help selecting a machine for my application." target="_blank">💬 WhatsApp</a>
+            </div>
+          </div>`;
+      }
+
+      const ctaHTML = `
+        <div class="team-cta">
+          Our team will be very happy to assist you in selecting the right machine and answering your questions.
+          <a href="https://wa.me/919886099002?text=Hi%2C%20I%20need%20help%20selecting%20a%20machine." target="_blank" rel="noopener">
+            Click here to reach our capable Arnavi Team →
+          </a>
+        </div>`;
+
+      row.innerHTML = `
+        <div class="msg-avatar">🤖</div>
+        <div>
+          <div class="msg-bubble">${renderMarkdown(htmlText, msgId)}${chipsHTML}</div>
+          ${ctaHTML}
+          ${escHTML}
+        </div>`;
+
+      container.appendChild(row);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function appendUserMessage(text) {
+      const container = document.getElementById('chat-messages');
+      const row = document.createElement('div');
+      row.className = 'msg-row user';
+      row.innerHTML = `
+        <div class="msg-avatar">👤</div>
+        <div class="msg-bubble">${escHtml(text)}</div>`;
+      container.appendChild(row);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function showTyping(show) {
+      const el = document.getElementById('typing-indicator');
+      el.classList.toggle('show', show);
+      if (show) document.getElementById('chat-messages').scrollTop = 9999;
+    }
+
+    function setSendEnabled(enabled) {
+      document.getElementById('send-btn').disabled = !enabled;
+    }
+
+    // ── Markdown renderer ──────────────────────────────────────────────────
+    function renderMarkdown(text, msgId = Date.now()) {
+
+      // 1. Tables — block of lines all starting with |
+      text = text.replace(/((?:\|.+\|[ \t]*\n?)+)/g, block => {
+        const rows = block.trim().split('\n').filter(r => r.trim());
+        const data = rows.filter(r => !/^\|[\s\-:|]+\|/.test(r));   // strip separator rows
+        if (data.length < 2) return block;
+        const cells = (tag, row) =>
+          '<tr>' + row.split('|').slice(1, -1)
+            .map(c => `<${tag}>${c.trim()}</${tag}>`).join('') + '</tr>';
+        return `<table><thead>${cells('th', data[0])}</thead><tbody>${
+          data.slice(1).map(r => cells('td', r)).join('')
+        }</tbody></table>`;
+      });
+
+      // 2. [OPTIONS: A | B | C] → grouped clickable buttons
+      //    All groups in one message share the same msgId.
+      //    Clicking sends only after every group has a selection.
+      const totalGroups = (text.match(/\[OPTIONS:/g) || []).length;
+      if (totalGroups > 0) {
+        _optionState[msgId] = { totalGroups, selections: {} };
+      }
+      let groupIdx = 0;
+      text = text.replace(/\[OPTIONS:\s*([^\]]+)\]/g, (_, opts) => {
+        const idx = groupIdx++;
+        const btns = opts.split('|').map(o => o.trim()).filter(Boolean).map(o =>
+          `<button class="option-btn" ` +
+          `onclick="selectOption(this,${msgId},${idx},'${o.replace(/'/g, "\\'")}')"` +
+          `>${escHtml(o)}</button>`
+        ).join('');
+        return `<div class="option-btns" id="og-${msgId}-${idx}">${btns}</div>`;
+      });
+
+      // 3. Headings
+      text = text.replace(/^### (.+)$/gm, '<h4>$1</h4>');
+      text = text.replace(/^## (.+)$/gm,  '<h3>$1</h3>');
+
+      // 4. Inline formatting
+      text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+      text = text.replace(/\*(.*?)\*/g,     '<em>$1</em>');
+
+      // 4b. Markdown links [text](url) → clickable anchor
+      text = text.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,
+        '<a href="$2" target="_blank" rel="noopener" class="machine-link">$1</a>');
+
+      // 5. Lists — line-by-line so consecutive items stay in ONE <ul>/<ol>
+      //    (fixes the "all show 1." bug caused by splitting into separate <ol>s)
+      const lines = text.split('\n');
+      const out   = [];
+      let inUl = false, inOl = false;
+      for (const line of lines) {
+        if (/^[-*] /.test(line)) {
+          if (inOl) { out.push('</ol>'); inOl = false; }
+          if (!inUl) { out.push('<ul>'); inUl = true; }
+          out.push(`<li>${line.replace(/^[-*] /, '')}</li>`);
+        } else if (/^\d+\. /.test(line)) {
+          if (inUl) { out.push('</ul>'); inUl = false; }
+          if (!inOl) { out.push('<ol>'); inOl = true; }
+          out.push(`<li>${line.replace(/^\d+\. /, '')}</li>`);
+        } else {
+          if (inUl) { out.push('</ul>'); inUl = false; }
+          if (inOl) { out.push('</ol>'); inOl = false; }
+          out.push(line);
+        }
+      }
+      if (inUl) out.push('</ul>');
+      if (inOl) out.push('</ol>');
+      text = out.join('\n');
+
+      // 6. Paragraphs / line breaks
+      const paras = text.split(/\n{2,}/);
+      if (paras.length > 1) {
+        text = paras.map(p => p.trim() ? `<p>${p.replace(/\n/g, '<br>')}</p>` : '').join('');
+      } else {
+        text = text.replace(/\n/g, '<br>');
+      }
+      return text;
+    }
+
+    function escHtml(s) {
+      return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    // ── Lead capture ───────────────────────────────────────────────────────
+    function showLeadOverlay(message) {
+      pendingMessage = message;
+      document.getElementById('lead-overlay').classList.remove('hidden');
+      document.getElementById('lc-name').focus();
+    }
+
+    function submitLead() {
+      const name  = document.getElementById('lc-name').value.trim();
+      const phone = document.getElementById('lc-phone').value.trim();
+      const email = document.getElementById('lc-email').value.trim();
+
+      if (!name || !phone) {
+        document.getElementById('lc-name').style.borderColor = name ? '' : 'var(--red)';
+        document.getElementById('lc-phone').style.borderColor = phone ? '' : 'var(--red)';
+        return;
+      }
+
+      leadData = { name, phone, email };
+      leadCaptured = true;
+
+      // Add user context to chat history so Claude knows who they are
+      chatHistory.push({
+        role: 'user',
+        content: `[User details: Name: ${name}, Phone: ${phone}${email ? ', Email: ' + email : ''}]`
+      });
+      chatHistory.push({
+        role: 'assistant',
+        content: `Thanks ${name.split(' ')[0]}! I have your details. Now let me answer your question.`
+      });
+
+      closeLeadOverlay();
+      if (pendingMessage) submitToAPI(pendingMessage);
+    }
+
+    function skipLead() {
+      leadCaptured = true;
+      closeLeadOverlay();
+      if (pendingMessage) submitToAPI(pendingMessage);
+    }
+
+    function closeLeadOverlay() {
+      document.getElementById('lead-overlay').classList.add('hidden');
+    }
+
+    // ── Send message ───────────────────────────────────────────────────────
+    function handleKey(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    }
+
+    function autoResize(el) {
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+    }
+
+    function sendQuick(text) {
+      document.getElementById('chat-input').value = text;
+      sendMessage();
+    }
+
+    // Called by every option button.
+    // Single-question responses: send immediately.
+    // Multi-question responses: collect all selections first, send once every group is answered.
+    function selectOption(btn, msgId, groupIdx, value) {
+      // 1. Highlight chosen button; lock all buttons in this group
+      const groupEl = document.getElementById(`og-${msgId}-${groupIdx}`);
+      groupEl.querySelectorAll('.option-btn').forEach(b => {
+        b.classList.remove('selected');
+        b.disabled = true;
+      });
+      btn.classList.add('selected');
+
+      // 2. Record the selection
+      const state = _optionState[msgId];
+      if (!state) { submitToAPI(value); return; }   // safety fallback
+      state.selections[groupIdx] = value;
+
+      // 3. Single-question shortcut — send immediately
+      if (state.totalGroups === 1) {
+        delete _optionState[msgId];
+        submitToAPI(value);
+        return;
+      }
+
+      // 4. Multi-question — only send once ALL groups have an answer
+      const answeredCount = Object.keys(state.selections).length;
+      if (answeredCount >= state.totalGroups) {
+        const combined = Object.entries(state.selections)
+          .sort(([a], [b]) => Number(a) - Number(b))
+          .map(([, v]) => v)
+          .join(', ');
+        delete _optionState[msgId];
+        submitToAPI(combined);
+      }
+      // else: still waiting for remaining groups — do nothing yet
+    }
+
+    function sendSample(btn) {
+      document.getElementById('chat-input').value = btn.textContent.trim();
+      sendMessage();
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById('chat-input');
+      const text  = input.value.trim();
+      if (!text) return;
+
+      input.value = '';
+      input.style.height = 'auto';
+      appendUserMessage(text);
+
+      // Show lead capture overlay on first real message
+      if (firstMessage) {
+        firstMessage = false;
+        if (!leadCaptured) {
+          showLeadOverlay(text);
+          return;
+        }
+      }
+
+      await submitToAPI(text);
+    }
+
+    async function submitToAPI(text) {
+      setSendEnabled(false);
+      showTyping(true);
+
+      chatHistory.push({ role: 'user', content: text });
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages: chatHistory })
+        });
+
+        if (!res.ok) throw new Error(`Server error ${res.status}`);
+        const data = await res.json();
+
+        showTyping(false);
+        chatHistory.push({ role: 'assistant', content: data.reply });
+        appendBotMessage(data.reply, [], data.escalate === true);
+
+      } catch (err) {
+        showTyping(false);
+        appendBotMessage(
+          "I'm having trouble connecting to the server. Please check that <code>server.py</code> is running, or contact our team directly.",
+          [],
+          true
+        );
+        console.error('Chat error:', err);
+      }
+
+      setSendEnabled(true);
+      document.getElementById('chat-input').focus();
+    }
+  </script>
+</body>
+</html>
