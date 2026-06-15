@@ -9,7 +9,8 @@
 (function () {
   'use strict';
 
-  const CHAT_URL = window.ARNAVI_CHAT_URL || 'http://localhost:8000/chat';
+  const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  const CHAT_URL = window.ARNAVI_CHAT_URL || (isLocal ? 'http://localhost:8000/chat' : '/api/chat');
   const WA_URL   = 'https://wa.me/919886099002?text=Hi%2C%20I%20need%20help%20selecting%20a%20machine.';
   const EMAIL_URL = 'mailto:info@arnavimachines.com?subject=Machine%20Enquiry';
 
