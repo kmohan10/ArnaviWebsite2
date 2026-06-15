@@ -34,3 +34,7 @@ tmp/
 __pycache__/
 index.html.bak
 
+# Specific Whitelists for Web Assets
+!**/logo.png
+!Manufacturer/**/*.png
+!ARNAVI/**/*.png
